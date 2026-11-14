@@ -1,23 +1,22 @@
 {
-  "generatedAt": "2026-11-14T17:22:39+01:00",
+  "generatedAt": "2026-11-14T17:36:19+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": [
-      "Rapid Sniper : pic 216 · 675 parties",
-      "9 871 minutes jouées · 20 nouveaux favoris",
-      "The Triangle : pic 6 · 10 parties",
-      "The Square et The Octagon : calmes hier"
-    ], "speech": "Hier, Rapid Sniper a encore été ta map star, avec un pic de deux cent seize joueurs et six cent soixante-quinze parties, pour presque dix mille minutes jouées. Vingt nouveaux joueurs l'ont mise en favori, bravo ! The Triangle a fait dix parties, et les deux autres maps étaient calmes."},
+      "Rapid Sniper : pic 216 · 622 joueurs uniques",
+      "675 parties · 9 871 minutes · 20 favoris",
+      "The Triangle : pic 6 · 9 joueurs · 1 favori",
+      "The Square et The Octagon : calmes"
+    ], "speech": "Rapid Sniper a bien tourné hier : six cent vingt-deux joueurs différents sont passés, avec un pic à deux cent seize en même temps. Ça fait six cent soixante-quinze parties et presque dix mille minutes de jeu, et vingt personnes l'ont ajoutée à leurs favoris. Beau boulot, créatrice ! The Triangle a eu neuf joueurs et un favori, et les deux autres maps ont dormi."},
     {"id": "foot", "icon": "⚽", "title": "Foot", "lines": [
-      "Real : victoire 3-0 à Valence",
+      "Real : 3-0 à Valence, 2e à 3 pts du Barça",
       "Prochain : Celta Vigo, sam. 21 à 21h",
-      "PSG : victoire 1-0 contre Troyes",
-      "Prochain : Nice, sam. 21 à 17h15",
-      "France : défaite 3-1 en Italie, Turquie demain 20h45"
-    ], "speech": "Côté foot, le Real a gagné trois à zéro à Valence, et il reçoit Vigo samedi prochain à vingt et une heures. Le PSG a battu Troyes un à zéro, prochain match à Nice samedi à dix-sept heures quinze. L'équipe de France a perdu trois à un en Italie, mais elle se rattrape demain soir à vingt heures quarante-cinq contre la Turquie."},
+      "PSG : 1-0 contre Troyes, toujours 1er (23 pts)",
+      "France : 1-3 en Italie, Turquie demain 20h45"
+    ], "speech": "Pour le foot, le Real a gagné trois-zéro à Valence, avec des buts de Valverde, de Güler, et de Mbappé qui conclut sur une passe de Güler. Il est deuxième, à trois points de Barcelone, et reçoit Vigo samedi prochain à vingt et une heures. Le PSG a battu Troyes un-zéro grâce à une tête de Zabarnyi sur une passe de Mayulu, et il reste premier avec vingt-trois points. Il va à Nice samedi prochain à dix-sept heures quinze. Les Bleus ont chuté trois à un en Italie malgré l'ouverture du score d'Olise, mais ils retrouvent la Turquie demain à vingt heures quarante-cinq."},
     {"id": "actus", "icon": "📰", "title": "Actus", "lines": [
-      "Manifestation du 14 novembre : tensions à Angers",
       "Panne géante : vols suspendus aux États-Unis",
-      "Gard et Bouches-du-Rhône en vigilance orange"
-    ], "speech": "Dans l'actu, des tensions ont éclaté à Angers pendant la manifestation du jour. Aux États-Unis, une panne géante a provoqué la suspension des vols. Et attention, le Gard et les Bouches-du-Rhône passent en vigilance orange pluie-inondation dès vingt heures ce soir."}
+      "Gard et Bouches-du-Rhône en vigilance orange",
+      "Zelensky évoque une offre américaine à l'Ukraine"
+    ], "speech": "Dans l'actualité, une panne géante a cloué des avions au sol aux États-Unis, avec des vols suspendus. Chez nous, le Gard et les Bouches-du-Rhône passent en vigilance orange pluie-inondation à partir de vingt heures ce soir. Et Zelensky affirme que Washington a proposé à l'Ukraine des concessions territoriales en échange d'une entrée dans l'Otan."}
   ]
 }
