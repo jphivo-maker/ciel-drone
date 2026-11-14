@@ -1,0 +1,8 @@
+{
+  "generatedAt": "2026-11-14T17:05:00+01:00",
+  "sections": [
+    {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Données Fortnite : indisponible"], "speech": ""},
+    {"id": "foot", "icon": "⚽", "title": "Foot", "lines": ["PSG : prochain match à Nice, sam. 21/11 à 16h15", "Real Madrid : indisponible", "Équipe de France : indisponible"], "speech": "Côté foot, le Paris Saint-Germain se déplace à Nice samedi prochain, le vingt et un novembre, pour un coup d'envoi à seize heures quinze."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Actus : indisponible"], "speech": ""}
+  ]
+}
