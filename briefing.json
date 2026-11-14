@@ -1,34 +1,23 @@
 {
-  "generatedAt": "2026-11-14T17:22:19+01:00",
+  "generatedAt": "2026-11-14T17:22:39+01:00",
   "sections": [
-    {
-      "id": "fortnite",
-      "icon": "🎮",
-      "title": "Tes maps Fortnite",
-      "lines": [
-        "Données Fortnite : indisponible"
-      ],
-      "speech": ""
-    },
-    {
-      "id": "foot",
-      "icon": "⚽",
-      "title": "Foot",
-      "lines": [
-        "PSG : prochain match à Nice, sam. 21/11 à 16h15",
-        "Real Madrid : indisponible",
-        "Équipe de France : indisponible"
-      ],
-      "speech": "Côté foot, le Paris Saint-Germain se déplace à Nice samedi prochain, le vingt et un novembre, pour un coup d'envoi à seize heures quinze."
-    },
-    {
-      "id": "actus",
-      "icon": "📰",
-      "title": "Actus",
-      "lines": [
-        "Actus : indisponible"
-      ],
-      "speech": ""
-    }
+    {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": [
+      "Rapid Sniper : pic 216 · 675 parties",
+      "9 871 minutes jouées · 20 nouveaux favoris",
+      "The Triangle : pic 6 · 10 parties",
+      "The Square et The Octagon : calmes hier"
+    ], "speech": "Hier, Rapid Sniper a encore été ta map star, avec un pic de deux cent seize joueurs et six cent soixante-quinze parties, pour presque dix mille minutes jouées. Vingt nouveaux joueurs l'ont mise en favori, bravo ! The Triangle a fait dix parties, et les deux autres maps étaient calmes."},
+    {"id": "foot", "icon": "⚽", "title": "Foot", "lines": [
+      "Real : victoire 3-0 à Valence",
+      "Prochain : Celta Vigo, sam. 21 à 21h",
+      "PSG : victoire 1-0 contre Troyes",
+      "Prochain : Nice, sam. 21 à 17h15",
+      "France : défaite 3-1 en Italie, Turquie demain 20h45"
+    ], "speech": "Côté foot, le Real a gagné trois à zéro à Valence, et il reçoit Vigo samedi prochain à vingt et une heures. Le PSG a battu Troyes un à zéro, prochain match à Nice samedi à dix-sept heures quinze. L'équipe de France a perdu trois à un en Italie, mais elle se rattrape demain soir à vingt heures quarante-cinq contre la Turquie."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": [
+      "Manifestation du 14 novembre : tensions à Angers",
+      "Panne géante : vols suspendus aux États-Unis",
+      "Gard et Bouches-du-Rhône en vigilance orange"
+    ], "speech": "Dans l'actu, des tensions ont éclaté à Angers pendant la manifestation du jour. Aux États-Unis, une panne géante a provoqué la suspension des vols. Et attention, le Gard et les Bouches-du-Rhône passent en vigilance orange pluie-inondation dès vingt heures ce soir."}
   ]
 }
