@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-11-15T06:07:08+01:00",
+  "generatedAt": "2026-11-15T12:01:47+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": [
-      "Rapid Sniper : pic 7 · 85 joueurs uniques",
-      "152 parties · 1 950 minutes · 1 favori",
-      "The Triangle : pic 2 · 7 joueurs · 1 favori",
+      "Rapid Sniper en tête : 152 parties hier",
+      "85 joueurs, pic à 7, 1 950 minutes, 1 favori",
+      "The Triangle : 7 parties, 1 nouveau favori",
       "The Square et The Octagon : calmes"
-    ], "speech": "Côté Fortnite, journée tranquille hier. Rapid Sniper reste ta map la plus jouée, avec quatre-vingt-cinq joueurs différents, cent cinquante-deux parties et un pic à sept joueurs en même temps. Elle a gagné un nouveau favori, c'est toujours ça de pris. The Triangle a eu sept joueurs et un favori aussi, et The Square et The Octagon sont restées calmes."},
+    ], "speech": "Petit bilan de tes maps. Rapid Sniper tient la barre : cent cinquante-deux parties hier, quatre-vingt-cinq joueurs différents et près de deux mille minutes passées dessus. Un nouveau joueur l'a même mise en favori, bravo. The Triangle a eu un petit coup de projecteur avec sept parties et un favori aussi, pendant que The Square et The Octagon font la sieste."},
     {"id": "foot", "icon": "⚽", "title": "Foot", "lines": [
       "Real : 3-0 à Valence, 2e à 3 pts du Barça",
       "Prochain : Celta Vigo, sam. 21 à 21h",
-      "PSG : 1-0 contre Troyes, 1er (23 pts)",
+      "PSG : 1-0 contre Troyes, leader (23 pts)",
       "France : 1-3 en Italie, Turquie ce soir 20h45"
-    ], "speech": "Passons au foot. Le Real est reparti de Valence avec une victoire trois-zéro : Valverde et Güler ont marqué en première période, puis Mbappé a fini le travail sur une offrande de Güler. Ils sont deuxièmes, à trois points de Barcelone, et reçoivent Vigo samedi à vingt et une heures. Le PSG, lui, a fait le job contre Troyes, un-zéro sur une tête de Zabarnyi, lancé par Mayulu. Il garde la première place avec vingt-trois points et file à Nice samedi à dix-sept heures quinze. Pour les Bleus, la soirée en Italie a été dure, trois à un malgré le but d'Olise, mais ils ont l'occasion de se racheter face à la Turquie ce soir à vingt heures quarante-cinq."},
+    ], "speech": "Allez, le foot. Le Real s'est baladé à Valence, trois-zéro, avec des buts de Valverde, de Güler, et de Mbappé servi par Güler. Madrid est deuxième, à trois points du Barça, et reçoit le Celta Vigo samedi à vingt et une heures. Au PSG, c'était plus serré : un-zéro contre Troyes, avec une tête de Zabarnyi sur une passe de Mayulu. Paris reste leader avec vingt-trois points, et se déplace à Nice samedi à dix-sept heures quinze. Et ce soir, les Bleus remettent ça face à la Turquie à vingt heures quarante-cinq, après leur défaite trois à un en Italie, où Olise avait ouvert le score."},
     {"id": "actus", "icon": "📰", "title": "Actus", "lines": [
-      "Trump, Poutine et Xi réunis le 19 novembre",
-      "Présidentielle 2027 : nouveau sondage BFMTV",
-      "Mortiers vendus en ligne : inquiétude des lycées"
-    ], "speech": "Dans l'actu, le Kremlin confirme une rencontre à trois entre Donald Trump, Vladimir Poutine et Xi Jinping, le dix-neuf novembre en Chine. Côté politique, un nouveau sondage sur la présidentielle de deux mille vingt-sept voit Jean-Luc Mélenchon continuer de monter. Et dans les lycées, on s'inquiète des mortiers d'artifice vendus sur les réseaux sociaux, que des spécialistes jugent très dangereux."}
+      "Intempéries dans l'Hérault : une femme disparue",
+      "Bas salaires : le coût estimé à 1 milliard d'euros",
+      "Vols annulés aux États-Unis : plus de 18 000"
+    ], "speech": "Côté actu, les intempéries dans l'Hérault ont laissé une septuagénaire disparue à Candillargues, les recherches continuent. Le gouvernement chiffre à un peu plus d'un milliard d'euros la hausse annoncée des plus bas salaires. Et aux États-Unis, plus de dix-huit mille vols ont été annulés vendredi et samedi, avec des perturbations qui persistent."}
   ]
 }
