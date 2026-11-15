@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-11-14T17:36:19+01:00",
+  "generatedAt": "2026-11-15T06:07:08+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": [
-      "Rapid Sniper : pic 216 · 622 joueurs uniques",
-      "675 parties · 9 871 minutes · 20 favoris",
-      "The Triangle : pic 6 · 9 joueurs · 1 favori",
+      "Rapid Sniper : pic 7 · 85 joueurs uniques",
+      "152 parties · 1 950 minutes · 1 favori",
+      "The Triangle : pic 2 · 7 joueurs · 1 favori",
       "The Square et The Octagon : calmes"
-    ], "speech": "Rapid Sniper a bien tourné hier : six cent vingt-deux joueurs différents sont passés, avec un pic à deux cent seize en même temps. Ça fait six cent soixante-quinze parties et presque dix mille minutes de jeu, et vingt personnes l'ont ajoutée à leurs favoris. Beau boulot, créatrice ! The Triangle a eu neuf joueurs et un favori, et les deux autres maps ont dormi."},
+    ], "speech": "Côté Fortnite, journée tranquille hier. Rapid Sniper reste ta map la plus jouée, avec quatre-vingt-cinq joueurs différents, cent cinquante-deux parties et un pic à sept joueurs en même temps. Elle a gagné un nouveau favori, c'est toujours ça de pris. The Triangle a eu sept joueurs et un favori aussi, et The Square et The Octagon sont restées calmes."},
     {"id": "foot", "icon": "⚽", "title": "Foot", "lines": [
       "Real : 3-0 à Valence, 2e à 3 pts du Barça",
       "Prochain : Celta Vigo, sam. 21 à 21h",
-      "PSG : 1-0 contre Troyes, toujours 1er (23 pts)",
-      "France : 1-3 en Italie, Turquie demain 20h45"
-    ], "speech": "Pour le foot, le Real a gagné trois-zéro à Valence, avec des buts de Valverde, de Güler, et de Mbappé qui conclut sur une passe de Güler. Il est deuxième, à trois points de Barcelone, et reçoit Vigo samedi prochain à vingt et une heures. Le PSG a battu Troyes un-zéro grâce à une tête de Zabarnyi sur une passe de Mayulu, et il reste premier avec vingt-trois points. Il va à Nice samedi prochain à dix-sept heures quinze. Les Bleus ont chuté trois à un en Italie malgré l'ouverture du score d'Olise, mais ils retrouvent la Turquie demain à vingt heures quarante-cinq."},
+      "PSG : 1-0 contre Troyes, 1er (23 pts)",
+      "France : 1-3 en Italie, Turquie ce soir 20h45"
+    ], "speech": "Passons au foot. Le Real est reparti de Valence avec une victoire trois-zéro : Valverde et Güler ont marqué en première période, puis Mbappé a fini le travail sur une offrande de Güler. Ils sont deuxièmes, à trois points de Barcelone, et reçoivent Vigo samedi à vingt et une heures. Le PSG, lui, a fait le job contre Troyes, un-zéro sur une tête de Zabarnyi, lancé par Mayulu. Il garde la première place avec vingt-trois points et file à Nice samedi à dix-sept heures quinze. Pour les Bleus, la soirée en Italie a été dure, trois à un malgré le but d'Olise, mais ils ont l'occasion de se racheter face à la Turquie ce soir à vingt heures quarante-cinq."},
     {"id": "actus", "icon": "📰", "title": "Actus", "lines": [
-      "Panne géante : vols suspendus aux États-Unis",
-      "Gard et Bouches-du-Rhône en vigilance orange",
-      "Zelensky évoque une offre américaine à l'Ukraine"
-    ], "speech": "Dans l'actualité, une panne géante a cloué des avions au sol aux États-Unis, avec des vols suspendus. Chez nous, le Gard et les Bouches-du-Rhône passent en vigilance orange pluie-inondation à partir de vingt heures ce soir. Et Zelensky affirme que Washington a proposé à l'Ukraine des concessions territoriales en échange d'une entrée dans l'Otan."}
+      "Trump, Poutine et Xi réunis le 19 novembre",
+      "Présidentielle 2027 : nouveau sondage BFMTV",
+      "Mortiers vendus en ligne : inquiétude des lycées"
+    ], "speech": "Dans l'actu, le Kremlin confirme une rencontre à trois entre Donald Trump, Vladimir Poutine et Xi Jinping, le dix-neuf novembre en Chine. Côté politique, un nouveau sondage sur la présidentielle de deux mille vingt-sept voit Jean-Luc Mélenchon continuer de monter. Et dans les lycées, on s'inquiète des mortiers d'artifice vendus sur les réseaux sociaux, que des spécialistes jugent très dangereux."}
   ]
 }
