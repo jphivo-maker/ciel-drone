@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-11-16T06:03:00+01:00",
+  "generatedAt": "2026-11-16T12:02:00+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": [
-      "Rapid Sniper seule en piste hier",
-      "73 parties, 51 joueurs, pic à 6 en même temps",
-      "1 003 minutes jouées au total",
+      "Rapid Sniper : seule map active hier",
+      "73 parties, 51 joueurs uniques, pic à 6",
+      "1 003 minutes jouées",
       "The Square, Triangle, Octagon : calmes"
-    ], "speech": "Passons à tes maps. Hier, c'est Rapid Sniper qui a tout porté : soixante-treize parties, cinquante et un joueurs différents, avec un pic à six en même temps. Ça fait plus de mille minutes passées dessus, pas mal pour une journée de dimanche. Les trois autres, The Square, The Triangle et The Octagon, sont restées calmes."},
+    ], "speech": "Côté Fortnite, seule Rapid Sniper a bougé hier. Elle a enchaîné soixante-treize parties pour cinquante et un joueurs différents, avec six personnes en même temps au plus fort. Plus de mille minutes de jeu, c'est une belle petite soirée de dimanche. Les trois autres maps restent calmes pour l'instant."},
     {"id": "foot", "icon": "⚽", "title": "Foot", "lines": [
-      "France : 2-1 contre la Turquie hier soir",
+      "Bleus : 2-1 contre la Turquie, Kroupi décisif",
       "Real : 2e à 3 pts du Barça, Celta sam. 21h",
-      "PSG : leader (23 pts), à Nice sam. à 17h15",
-      "Dernier : Real 3-0 à Valence, PSG 1-0 Troyes"
-    ], "speech": "Côté foot, les Bleus ont fini le boulot hier soir face à la Turquie, deux à un. Un but contre son camp des Turcs en seconde période, puis Kroupi qui double la mise à la quatre-vingtième sur une passe de Cherki. Les Turcs ont réduit le score en toute fin de match, de la tête, sur une offrande d'Arda Güler. Pour le Real, rappel de la dernière sortie : trois-zéro à Valence, avec Valverde, Güler, et Mbappé. Madrid est deuxième, à trois points du Barça, et reçoit le Celta Vigo samedi à vingt et une heures. Le PSG, lui, est toujours en tête avec vingt-trois points, après son un-zéro contre Troyes grâce à Zabarnyi. Prochaine étape : Nice, samedi à dix-sept heures quinze."},
+      "PSG : 1er avec 23 pts, à Nice sam. 17h15",
+      "Dernier : Real 3-0 Valence, PSG 1-0 Troyes"
+    ], "speech": "Pour le foot, les Bleus ont battu la Turquie deux à un hier soir. Les Turcs se sont marqué un but contre leur camp, puis Kroupi a assuré la victoire à la quatre-vingtième, sur une passe de Cherki. Arda Güler a quand même offert un but de la tête à Bardakçi pour la Turquie dans les dernières secondes. Le Real, lui, reste deuxième, à trois points du Barça, et reçoit le Celta Vigo samedi à vingt et une heures. Son dernier match, c'était trois-zéro à Valence, avec des buts de Valverde, Güler et Mbappé. Quant au PSG, il garde la tête avec vingt-trois points et file à Nice samedi à dix-sept heures quinze."},
     {"id": "actus", "icon": "📰", "title": "Actus", "lines": [
-      "Estonie : frontière fermée avec la Russie",
-      "Présidentielle : Macron intensifie sa campagne",
-      "Droite et centre : réunion autour de Larcher"
-    ], "speech": "Pour les actus, l'Estonie ferme ses frontières avec la Russie, après le bombardement d'une raffinerie russe. En politique, à cinq mois de la présidentielle, Emmanuel Macron multiplie les déplacements dans la campagne. Et Édouard Philippe accepte une réunion de la droite et du centre autour de Gérard Larcher, mais pas pour parler de primaire."}
+      "Grève nationale mardi 17 novembre",
+      "Mobilisation des lycéens qui continue",
+      "Présidentielle : premier débat sur TF1"
+    ], "speech": "Dans l'actu, une grève est prévue demain mardi, avec la fonction publique, les transports et les lycées concernés. Les lycéens, justement, poursuivent leur mobilisation. Et côté politique, un premier débat télé pour la présidentielle de deux mille vingt-sept se prépare sur TF1."}
   ]
 }
