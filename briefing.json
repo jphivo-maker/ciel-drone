@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-11-15T12:01:47+01:00",
+  "generatedAt": "2026-11-16T06:03:00+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": [
-      "Rapid Sniper en tête : 152 parties hier",
-      "85 joueurs, pic à 7, 1 950 minutes, 1 favori",
-      "The Triangle : 7 parties, 1 nouveau favori",
-      "The Square et The Octagon : calmes"
-    ], "speech": "Petit bilan de tes maps. Rapid Sniper tient la barre : cent cinquante-deux parties hier, quatre-vingt-cinq joueurs différents et près de deux mille minutes passées dessus. Un nouveau joueur l'a même mise en favori, bravo. The Triangle a eu un petit coup de projecteur avec sept parties et un favori aussi, pendant que The Square et The Octagon font la sieste."},
+      "Rapid Sniper seule en piste hier",
+      "73 parties, 51 joueurs, pic à 6 en même temps",
+      "1 003 minutes jouées au total",
+      "The Square, Triangle, Octagon : calmes"
+    ], "speech": "Passons à tes maps. Hier, c'est Rapid Sniper qui a tout porté : soixante-treize parties, cinquante et un joueurs différents, avec un pic à six en même temps. Ça fait plus de mille minutes passées dessus, pas mal pour une journée de dimanche. Les trois autres, The Square, The Triangle et The Octagon, sont restées calmes."},
     {"id": "foot", "icon": "⚽", "title": "Foot", "lines": [
-      "Real : 3-0 à Valence, 2e à 3 pts du Barça",
-      "Prochain : Celta Vigo, sam. 21 à 21h",
-      "PSG : 1-0 contre Troyes, leader (23 pts)",
-      "France : 1-3 en Italie, Turquie ce soir 20h45"
-    ], "speech": "Allez, le foot. Le Real s'est baladé à Valence, trois-zéro, avec des buts de Valverde, de Güler, et de Mbappé servi par Güler. Madrid est deuxième, à trois points du Barça, et reçoit le Celta Vigo samedi à vingt et une heures. Au PSG, c'était plus serré : un-zéro contre Troyes, avec une tête de Zabarnyi sur une passe de Mayulu. Paris reste leader avec vingt-trois points, et se déplace à Nice samedi à dix-sept heures quinze. Et ce soir, les Bleus remettent ça face à la Turquie à vingt heures quarante-cinq, après leur défaite trois à un en Italie, où Olise avait ouvert le score."},
+      "France : 2-1 contre la Turquie hier soir",
+      "Real : 2e à 3 pts du Barça, Celta sam. 21h",
+      "PSG : leader (23 pts), à Nice sam. à 17h15",
+      "Dernier : Real 3-0 à Valence, PSG 1-0 Troyes"
+    ], "speech": "Côté foot, les Bleus ont fini le boulot hier soir face à la Turquie, deux à un. Un but contre son camp des Turcs en seconde période, puis Kroupi qui double la mise à la quatre-vingtième sur une passe de Cherki. Les Turcs ont réduit le score en toute fin de match, de la tête, sur une offrande d'Arda Güler. Pour le Real, rappel de la dernière sortie : trois-zéro à Valence, avec Valverde, Güler, et Mbappé. Madrid est deuxième, à trois points du Barça, et reçoit le Celta Vigo samedi à vingt et une heures. Le PSG, lui, est toujours en tête avec vingt-trois points, après son un-zéro contre Troyes grâce à Zabarnyi. Prochaine étape : Nice, samedi à dix-sept heures quinze."},
     {"id": "actus", "icon": "📰", "title": "Actus", "lines": [
-      "Intempéries dans l'Hérault : une femme disparue",
-      "Bas salaires : le coût estimé à 1 milliard d'euros",
-      "Vols annulés aux États-Unis : plus de 18 000"
-    ], "speech": "Côté actu, les intempéries dans l'Hérault ont laissé une septuagénaire disparue à Candillargues, les recherches continuent. Le gouvernement chiffre à un peu plus d'un milliard d'euros la hausse annoncée des plus bas salaires. Et aux États-Unis, plus de dix-huit mille vols ont été annulés vendredi et samedi, avec des perturbations qui persistent."}
+      "Estonie : frontière fermée avec la Russie",
+      "Présidentielle : Macron intensifie sa campagne",
+      "Droite et centre : réunion autour de Larcher"
+    ], "speech": "Pour les actus, l'Estonie ferme ses frontières avec la Russie, après le bombardement d'une raffinerie russe. En politique, à cinq mois de la présidentielle, Emmanuel Macron multiplie les déplacements dans la campagne. Et Édouard Philippe accepte une réunion de la droite et du centre autour de Gérard Larcher, mais pas pour parler de primaire."}
   ]
 }
