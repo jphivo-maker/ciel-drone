@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-11-17T06:01:40+01:00",
+  "generatedAt": "2026-11-17T12:01:45+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": [
-      "Rapid Sniper : seule map active hier",
-      "15 parties, 15 joueurs uniques, pic à 3",
-      "309 minutes jouées, aucun nouveau favori",
-      "The Square, Triangle, Octagon : calmes"
-    ], "speech": "Pour tes maps, hier a été tranquille. Seule Rapid Sniper a tourné, avec quinze parties jouées par quinze joueurs différents, et trois personnes en même temps au maximum. Ça fait trois cent neuf minutes de jeu au total. The Square, The Triangle et The Octagon, elles, sont restées calmes."},
+      "Rapid Sniper : la seule qui a tourné hier",
+      "15 parties, 15 joueurs, pic à 3 en même temps",
+      "309 minutes jouées, 0 nouveau favori",
+      "Square, Triangle, Octagon : calme plat"
+    ], "speech": "Côté Fortnite, une seule de tes maps a eu de la visite hier : Rapid Sniper. Quinze joueurs sont passés, pour quinze parties, avec un pic à trois en simultané, et ça fait plus de trois cents minutes de jeu quand même. Pas de nouveau favori pour l'instant. The Square, The Triangle et The Octagon n'ont pas bougé."},
     {"id": "foot", "icon": "⚽", "title": "Foot", "lines": [
-      "Bleus : 2-1 contre la Turquie, Kroupi décisif",
-      "Real : 3-0 à Valence, 2e à 3 pts du Barça",
-      "Prochain : Real-Celta sam. 21h, Nice-PSG 17h15",
-      "PSG : 1-0 contre Troyes, Zabarnyi, 1er"
-    ], "speech": "Passons au foot. Les Bleus se sont imposés deux à un face à la Turquie dimanche : but contre son camp des Turcs, puis Kroupi à la quatre-vingtième sur une passe de Cherki. Côté Real, le dernier match remonte au sept novembre, un succès trois-zéro à Valence avec Valverde, Güler, et Mbappé servi par Güler. Le Real est deuxième, à trois points du Barça, et reçoit le Celta Vigo samedi à vingt et une heures. Le PSG, lui, avait battu Troyes un à zéro grâce à une tête de Zabarnyi sur un centre de Mayulu. Il est premier avec vingt-trois points et file à Nice samedi à dix-sept heures quinze."},
+      "Bleus : 2-1 face à la Turquie en Ligue des nations",
+      "Real : 3-0 à Valence, 2e à 3 points du Barça",
+      "PSG : 1-0 contre Troyes, leader avec 23 points",
+      "Sam. : Real-Celta 21h, Nice-PSG 17h15"
+    ], "speech": "Pour le foot, les Bleus ont gagné deux à un contre la Turquie en Ligue des nations : un but contre son camp, puis Kroupi, lancé par Cherki, avant un but turc dans les dernières secondes. Le Real, lui, avait pris le meilleur sur Valence trois à zéro, avec Valverde, Güler, puis Mbappé servi par Güler. Il est deuxième, à trois points du Barça, et reçoit le Celta Vigo samedi à vingt et une heures. Et le PSG est toujours en tête avec vingt-trois points, après son un à zéro contre Troyes sur une tête de Zabarnyi. Direction Nice samedi à dix-sept heures quinze."},
     {"id": "actus", "icon": "📰", "title": "Actus", "lines": [
-      "Présidentielle : débat entre les candidats",
-      "Renault supprime plus de 1 000 postes en France",
-      "Révolte sociale : mobilisation qui dure"
-    ], "speech": "Côté actus, les candidats à la présidentielle ont débattu, avec au programme les impôts, le logement et le smic. Renault annonce aussi qu'il va supprimer plus d'un millier de postes en France pour mieux affronter la concurrence chinoise. Et dans plusieurs villes comme Lyon, Toulouse, Lille ou Rennes, la mobilisation sociale continue de s'installer au fil des semaines."}
+      "Présidentielle : les candidats aux Restos du Cœur",
+      "Retraites : le gouvernement désavoué sur un texte",
+      "Ukraine : nouvelle attaque contre le pont de Crimée"
+    ], "speech": "Dans l'actu, plusieurs candidats à la présidentielle se sont exprimés sur la solidarité, devant les Restos du Cœur. Sur les retraites, le gouvernement est désavoué sur sa réforme concernant les familles nombreuses. Et en Ukraine, le pont de Crimée a été visé par une nouvelle attaque, ce qui a poussé Moscou à convoquer une réunion d'urgence."}
   ]
 }
