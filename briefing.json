@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-11-17T12:01:45+01:00",
+  "generatedAt": "2026-11-18T06:01:42+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": [
-      "Rapid Sniper : la seule qui a tourné hier",
-      "15 parties, 15 joueurs, pic à 3 en même temps",
-      "309 minutes jouées, 0 nouveau favori",
-      "Square, Triangle, Octagon : calme plat"
-    ], "speech": "Côté Fortnite, une seule de tes maps a eu de la visite hier : Rapid Sniper. Quinze joueurs sont passés, pour quinze parties, avec un pic à trois en simultané, et ça fait plus de trois cents minutes de jeu quand même. Pas de nouveau favori pour l'instant. The Square, The Triangle et The Octagon n'ont pas bougé."},
+      "Rapid Sniper : seule map active hier",
+      "13 parties, 9 joueurs, pic à 4 en même temps",
+      "177 minutes jouées, 2 nouveaux favoris",
+      "Square, Triangle, Octagon : calme"
+    ], "speech": "Pour tes maps, c'est Rapid Sniper qui a tenu la baraque hier : neuf joueurs différents, treize parties lancées, et jusqu'à quatre personnes en même temps. Ça fait cent soixante-dix-sept minutes de jeu, et en plus deux joueurs l'ont mise en favori, bravo ! Les trois autres, The Square, The Triangle et The Octagon, sont restées calmes."},
     {"id": "foot", "icon": "⚽", "title": "Foot", "lines": [
-      "Bleus : 2-1 face à la Turquie en Ligue des nations",
+      "Bleus : 2-1 contre la Turquie, Kroupi décisif",
       "Real : 3-0 à Valence, 2e à 3 points du Barça",
-      "PSG : 1-0 contre Troyes, leader avec 23 points",
+      "PSG : 1-0 contre Troyes, 1er avec 23 points",
       "Sam. : Real-Celta 21h, Nice-PSG 17h15"
-    ], "speech": "Pour le foot, les Bleus ont gagné deux à un contre la Turquie en Ligue des nations : un but contre son camp, puis Kroupi, lancé par Cherki, avant un but turc dans les dernières secondes. Le Real, lui, avait pris le meilleur sur Valence trois à zéro, avec Valverde, Güler, puis Mbappé servi par Güler. Il est deuxième, à trois points du Barça, et reçoit le Celta Vigo samedi à vingt et une heures. Et le PSG est toujours en tête avec vingt-trois points, après son un à zéro contre Troyes sur une tête de Zabarnyi. Direction Nice samedi à dix-sept heures quinze."},
+    ], "speech": "Côté foot, les Bleus se sont imposés deux à un face à la Turquie en Ligue des nations : un but contre son camp, puis Kroupi à la fin, sur une passe de Cherki. Le Real n'a pas tremblé à Valence, trois-zéro, avec Valverde, Güler, et Mbappé qui termine sur un service de Güler. Ça le garde deuxième, à trois points du Barça, et il reçoit Vigo samedi à vingt et une heures. Le PSG, lui, reste en tête avec vingt-trois points, grâce à une tête de Zabarnyi contre Troyes. Prochaine étape à Nice, samedi à dix-sept heures quinze."},
     {"id": "actus", "icon": "📰", "title": "Actus", "lines": [
-      "Présidentielle : les candidats aux Restos du Cœur",
-      "Retraites : le gouvernement désavoué sur un texte",
-      "Ukraine : nouvelle attaque contre le pont de Crimée"
-    ], "speech": "Dans l'actu, plusieurs candidats à la présidentielle se sont exprimés sur la solidarité, devant les Restos du Cœur. Sur les retraites, le gouvernement est désavoué sur sa réforme concernant les familles nombreuses. Et en Ukraine, le pont de Crimée a été visé par une nouvelle attaque, ce qui a poussé Moscou à convoquer une réunion d'urgence."}
+      "Retraites : la réforme du RN passée au crible",
+      "Barnier évoque une primaire fin janvier",
+      "Pluie-inondation : deux départements en orange"
+    ], "speech": "Un petit tour des infos. On décortique la réforme des retraites proposée par le Rassemblement national, avec les gagnants et les perdants. Michel Barnier, lui, parle d'une primaire fin janvier pour désigner un seul candidat. Et côté météo, deux départements sont en vigilance orange pour pluie et inondations."}
   ]
 }
