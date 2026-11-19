@@ -1,40 +1,40 @@
 {
-  "generatedAt": "2026-11-19T06:01:34+01:00",
+  "generatedAt": "2026-11-19T12:02:02+01:00",
   "sections": [
     {
       "id": "fortnite",
       "icon": "🎮",
       "title": "Tes maps Fortnite",
       "lines": [
-        "Rapid Sniper seule en piste hier",
-        "13 parties, 8 joueurs, pic à 3 en même temps",
-        "220 minutes jouées, plus que la veille",
-        "Square, Triangle, Octagon : calme plat"
+        "Rapid Sniper : seule map active hier",
+        "8 joueurs, 13 parties, pic à 3 en même temps",
+        "220 minutes jouées au total",
+        "Square, Triangle, Octagon : calme"
       ],
-      "speech": "Pour tes maps, seule Rapid Sniper a vécu hier. Huit joueurs différents ont lancé treize parties, avec un pic à trois en simultané. Ils ont quand même passé deux cent vingt minutes dessus, donc ça accroche bien ! The Square, The Triangle et The Octagon, elles, dorment tranquillement."
+      "speech": "Hier, tout s'est joué sur Rapid Sniper. Huit joueurs sont passés, ça fait treize parties, et trois d'entre eux étaient là en même temps au plus fort. Ça représente deux cent vingt minutes de jeu, pas mal pour une petite journée. Les trois autres maps, The Square, The Triangle et The Octagon, sont restées calmes."
     },
     {
       "id": "foot",
       "icon": "⚽",
       "title": "Foot",
       "lines": [
-        "Bleus : 2-1 contre la Turquie, Kroupi décisif",
+        "Bleus : 2-1 face à la Turquie en Ligue des nations",
         "Real : 3-0 à Valence, 2e à 3 points du Barça",
-        "PSG : 1-0 contre Troyes, 1er avec 23 points",
+        "PSG : 1-0 contre Troyes, leader avec 23 points",
         "Sam. : Real-Celta 21h, Nice-PSG 17h15"
       ],
-      "speech": "Côté ballon rond maintenant. Les Bleus ont battu la Turquie deux à un en Ligue des nations : un csc des Turcs, puis Kroupi qui marque à la quatre-vingtième sur une passe de Cherki. Le Real avait étrillé Valence trois à zéro, avec Valverde, Güler, et Mbappé qui finit le travail sur un service de Güler. Les Madrilènes sont deuxièmes, trente points, trois de moins que Barcelone, et recevront le Celta Vigo samedi à vingt et une heures. Le PSG reste en tête avec vingt-trois points grâce à sa petite victoire un à zéro contre Troyes, une tête de Zabarnyi sur une passe de Mayulu. Direction Nice samedi, coup d'envoi à dix-sept heures quinze."
+      "speech": "Du côté des Bleus, victoire deux à un contre la Turquie en Ligue des nations. Les Turcs ont marqué contre leur camp, puis Kroupi a fait la différence sur un caviar de Cherki. Le Real, lui, avait gagné trois à zéro à Valence : Valverde, Güler, et Mbappé pour finir sur une passe de Güler. Les Madrilènes sont deuxièmes avec trente points, derrière Barcelone qui en a trente-trois, et reçoivent le Celta Vigo samedi à vingt et une heures. Et le PSG, toujours leader avec vingt-trois points, s'était imposé un à zéro contre Troyes grâce à une tête de Zabarnyi. Prochaine étape samedi à Nice, à dix-sept heures quinze."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "Poutine à Shenzhen avec Trump et Xi",
-        "Intelligence artificielle : Anthropic devant OpenAI",
-        "GTA VI : les premiers tests sont dithyrambiques"
+        "Vigilance orange pluie-inondation, 4 départements",
+        "Édouard Philippe présente son projet",
+        "Décès de Bertrand Méheut, ex-patron de Canal+"
       ],
-      "speech": "Dans l'actu, Vladimir Poutine se retrouve au centre de la diplomatie mondiale à Shenzhen, aux côtés de Donald Trump et de Xi Jinping. Dans la tech, Le Monde raconte comment Anthropic a pris la place d'OpenAI en intelligence artificielle. Et petite nouvelle pour les joueuses : les premiers tests de GTA six sont ultra enthousiastes dans la presse internationale."
+      "speech": "Dans l'actu, attention à la météo : quatre départements sont en vigilance orange pour la pluie et les inondations, et la Corse est en alerte pour le vent et les crues. Côté politique, Édouard Philippe a présenté son projet, avec notamment la fin des trente-cinq heures. Et on a appris la mort de Bertrand Méheut, l'ancien patron de Canal plus."
     }
   ]
 }
