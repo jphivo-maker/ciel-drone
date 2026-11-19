@@ -1,22 +1,40 @@
 {
-  "generatedAt": "2026-11-18T12:01:51+01:00",
+  "generatedAt": "2026-11-19T06:01:34+01:00",
   "sections": [
-    {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": [
-      "Rapid Sniper : la seule qui tourne hier",
-      "13 parties, 9 joueurs, pic à 4 en même temps",
-      "177 minutes jouées, 2 nouveaux favoris",
-      "Square, Triangle, Octagon : calme plat"
-    ], "speech": "Côté Fortnite, il n'y a eu que Rapid Sniper d'active hier. Neuf joueurs sont passés, ça fait treize parties et cent soixante-dix-sept minutes de jeu, avec un pic à quatre joueurs en même temps. Deux personnes l'ont même ajoutée à leurs favoris, joli coup, c'est ta map après tout ! The Square, The Triangle et The Octagon n'ont pas bougé."},
-    {"id": "foot", "icon": "⚽", "title": "Foot", "lines": [
-      "Bleus : 2-1 contre la Turquie, Kroupi décisif",
-      "Real : 3-0 à Valence, 2e à 3 points du Barça",
-      "PSG : 1-0 contre Troyes, 1er avec 23 points",
-      "Sam. : Real-Celta 21h, Nice-PSG 17h15"
-    ], "speech": "Passons au foot. Pour les Bleus, victoire deux à un contre la Turquie en Ligue des nations : un but contre son camp, puis Kroupi à la quatre-vingtième minute sur une offrande de Cherki, avant que les Turcs ne réduisent le score tout à la fin. Le Real a gagné trois-zéro à Valence, avec des buts de Valverde, de Güler, et de Mbappé, servi par Güler. Il est deuxième avec trente points, à trois du Barça, et reçoit le Celta Vigo samedi à vingt et une heures. Quant au PSG, il garde la tête avec vingt-trois points après son un-zéro contre Troyes, but de Zabarnyi sur une passe de Mayulu, et file à Nice samedi à dix-sept heures quinze."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": [
-      "Philippe présente son programme pour 2027",
-      "Évaluations nationales : français en baisse",
-      "Pas-de-Calais et Somme : vigilance orange pluie"
-    ], "speech": "Pour les infos du jour : Édouard Philippe présente son programme pour la présidentielle de deux mille vingt-sept. Les évaluations nationales des élèves montrent une baisse en français et un niveau stable en mathématiques. Et le Pas-de-Calais et la Somme sont en vigilance orange pour pluie et inondations."}
+    {
+      "id": "fortnite",
+      "icon": "🎮",
+      "title": "Tes maps Fortnite",
+      "lines": [
+        "Rapid Sniper seule en piste hier",
+        "13 parties, 8 joueurs, pic à 3 en même temps",
+        "220 minutes jouées, plus que la veille",
+        "Square, Triangle, Octagon : calme plat"
+      ],
+      "speech": "Pour tes maps, seule Rapid Sniper a vécu hier. Huit joueurs différents ont lancé treize parties, avec un pic à trois en simultané. Ils ont quand même passé deux cent vingt minutes dessus, donc ça accroche bien ! The Square, The Triangle et The Octagon, elles, dorment tranquillement."
+    },
+    {
+      "id": "foot",
+      "icon": "⚽",
+      "title": "Foot",
+      "lines": [
+        "Bleus : 2-1 contre la Turquie, Kroupi décisif",
+        "Real : 3-0 à Valence, 2e à 3 points du Barça",
+        "PSG : 1-0 contre Troyes, 1er avec 23 points",
+        "Sam. : Real-Celta 21h, Nice-PSG 17h15"
+      ],
+      "speech": "Côté ballon rond maintenant. Les Bleus ont battu la Turquie deux à un en Ligue des nations : un csc des Turcs, puis Kroupi qui marque à la quatre-vingtième sur une passe de Cherki. Le Real avait étrillé Valence trois à zéro, avec Valverde, Güler, et Mbappé qui finit le travail sur un service de Güler. Les Madrilènes sont deuxièmes, trente points, trois de moins que Barcelone, et recevront le Celta Vigo samedi à vingt et une heures. Le PSG reste en tête avec vingt-trois points grâce à sa petite victoire un à zéro contre Troyes, une tête de Zabarnyi sur une passe de Mayulu. Direction Nice samedi, coup d'envoi à dix-sept heures quinze."
+    },
+    {
+      "id": "actus",
+      "icon": "📰",
+      "title": "Actus",
+      "lines": [
+        "Poutine à Shenzhen avec Trump et Xi",
+        "Intelligence artificielle : Anthropic devant OpenAI",
+        "GTA VI : les premiers tests sont dithyrambiques"
+      ],
+      "speech": "Dans l'actu, Vladimir Poutine se retrouve au centre de la diplomatie mondiale à Shenzhen, aux côtés de Donald Trump et de Xi Jinping. Dans la tech, Le Monde raconte comment Anthropic a pris la place d'OpenAI en intelligence artificielle. Et petite nouvelle pour les joueuses : les premiers tests de GTA six sont ultra enthousiastes dans la presse internationale."
+    }
   ]
 }
