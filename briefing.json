@@ -1,40 +1,40 @@
 {
-  "generatedAt": "2026-11-20T06:01:56+01:00",
+  "generatedAt": "2026-11-20T12:01:30+01:00",
   "sections": [
     {
       "id": "fortnite",
       "icon": "🎮",
       "title": "Tes maps Fortnite",
       "lines": [
-        "Rapid Sniper : seule map active hier",
-        "6 joueurs, 10 parties, pic à 2 en même temps",
-        "113 minutes jouées au total",
+        "Rapid Sniper : la seule map visitée hier",
+        "6 joueurs, 10 parties, pic à 2 connectés",
+        "113 minutes jouées en tout",
         "Square, Triangle, Octagon : calme"
       ],
-      "speech": "Journée tranquille côté maps. Seule Rapid Sniper a bougé : six joueurs différents, dix parties, et au maximum deux personnes connectées en même temps. Ça fait cent treize minutes de jeu en tout. The Square, The Triangle et The Octagon n'ont pas eu de visite."
+      "speech": "Hier, tout s'est passé sur Rapid Sniper. Six joueurs sont venus faire dix parties, avec deux personnes en même temps au plus fort du moment. Ça cumule cent treize minutes de jeu. Les trois autres maps, The Square, The Triangle et The Octagon, sont restées calmes."
     },
     {
       "id": "foot",
       "icon": "⚽",
       "title": "Foot",
       "lines": [
-        "Bleus : 2-1 contre la Turquie, Kroupi décisif",
+        "Bleus : 2-1 face à la Turquie",
         "Real : 3-0 à Valence, 2e à 3 points du Barça",
-        "PSG : 1-0 contre Troyes, leader avec 23 points",
-        "Sam. : Real-Celta 21h, Nice-PSG 17h15"
+        "PSG : 1-0 contre Troyes, 1er avec 23 points",
+        "Sam. : Nice-PSG 17h15, Real-Celta 21h"
       ],
-      "speech": "Pas de nouveau match depuis hier, mais ça repart demain. Rappel des derniers résultats : les Bleus se sont imposés deux à un face à la Turquie, avec un but de Kroupi sur une passe de Cherki. Le Real avait corrigé Valence trois à zéro, un but de Valverde, un de Güler, et Mbappé qui termine le travail. Les Madrilènes sont deuxièmes, à trois points de Barcelone. Le PSG a gagné un à zéro contre Troyes sur une tête de Zabarnyi et garde la première place avec vingt-trois points. Samedi, Nice-PSG à dix-sept heures quinze, puis Real-Celta Vigo à vingt et une heures."
+      "speech": "Côté foot, ça va bouger demain. En attendant, petit rappel : les Bleus ont battu la Turquie deux à un, le but décisif de Kroupi venant d'une passe de Cherki. Le Real, lui, s'était promené à Valence, trois à zéro, avec Valverde, Güler, et Mbappé qui finit sur une passe de Güler. Résultat, les Madrilènes sont deuxièmes, à trois points du Barça. Le PSG a sorti Troyes un à zéro grâce à une tête de Zabarnyi, et reste en tête avec vingt-trois points. Samedi, ils jouent à Nice à dix-sept heures quinze, et le Real reçoit Celta Vigo à vingt et une heures."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "Sommet inédit Trump, Xi Jinping et Poutine",
-        "Encadrement des loyers : le gouvernement contourne le RN",
-        "Inondations dans le Pas-de-Calais"
+        "Brexit : Londres veut se rapprocher de l'UE",
+        "Vents jusqu'à 160 km/h et pluies en France",
+        "Présidentielle : le PS stoppe les discussions"
       ],
-      "speech": "Du côté de l'actu, un sommet inédit a réuni Donald Trump, Xi Jinping et Vladimir Poutine, avec une photo qualifiée d'historique. En France, le gouvernement a trouvé un moyen d'empêcher le Rassemblement national de bloquer la prolongation de l'encadrement des loyers. Et dans le Pas-de-Calais, les inondations restent suivies de près."
+      "speech": "Pour l'actu, dix ans après le Brexit, le Royaume-Uni dit vouloir se rapprocher à nouveau de l'Union européenne. Attention à la météo en France, avec des vents qui peuvent monter jusqu'à cent soixante kilomètres par heure et de fortes pluies. Et côté politique, le Parti socialiste met fin aux discussions avec les Écologistes en vue de la présidentielle."
     }
   ]
 }
