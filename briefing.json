@@ -1,40 +1,40 @@
 {
-  "generatedAt": "2026-11-20T12:01:30+01:00",
+  "generatedAt": "2026-11-21T06:01:47+01:00",
   "sections": [
     {
       "id": "fortnite",
       "icon": "🎮",
       "title": "Tes maps Fortnite",
       "lines": [
-        "Rapid Sniper : la seule map visitée hier",
-        "6 joueurs, 10 parties, pic à 2 connectés",
-        "113 minutes jouées en tout",
+        "Rapid Sniper : seule map active hier",
+        "12 joueurs, 13 parties, pic à 3 connectés",
+        "119 minutes jouées, aucun nouveau favori",
         "Square, Triangle, Octagon : calme"
       ],
-      "speech": "Hier, tout s'est passé sur Rapid Sniper. Six joueurs sont venus faire dix parties, avec deux personnes en même temps au plus fort du moment. Ça cumule cent treize minutes de jeu. Les trois autres maps, The Square, The Triangle et The Octagon, sont restées calmes."
+      "speech": "Pour tes maps, la journée d'hier est restée tranquille. Seule Rapid Sniper a eu des visiteurs : douze joueurs différents, treize parties, et jusqu'à trois personnes connectées en même temps. Ça fait cent dix-neuf minutes de jeu au total. The Square, The Triangle et The Octagon n'ont pas bougé."
     },
     {
       "id": "foot",
       "icon": "⚽",
       "title": "Foot",
       "lines": [
-        "Bleus : 2-1 face à la Turquie",
-        "Real : 3-0 à Valence, 2e à 3 points du Barça",
-        "PSG : 1-0 contre Troyes, 1er avec 23 points",
-        "Sam. : Nice-PSG 17h15, Real-Celta 21h"
+        "PSG à Nice 17h15, 1er avec 23 points",
+        "Real-Celta Vigo 21h, 2e à 3 points du Barça",
+        "Bleus : 2-1 contre la Turquie",
+        "Prochain match des Bleus : Espagne, 25 mars"
       ],
-      "speech": "Côté foot, ça va bouger demain. En attendant, petit rappel : les Bleus ont battu la Turquie deux à un, le but décisif de Kroupi venant d'une passe de Cherki. Le Real, lui, s'était promené à Valence, trois à zéro, avec Valverde, Güler, et Mbappé qui finit sur une passe de Güler. Résultat, les Madrilènes sont deuxièmes, à trois points du Barça. Le PSG a sorti Troyes un à zéro grâce à une tête de Zabarnyi, et reste en tête avec vingt-trois points. Samedi, ils jouent à Nice à dix-sept heures quinze, et le Real reçoit Celta Vigo à vingt et une heures."
+      "speech": "Gros samedi de foot en perspective. Le Paris Saint-Germain se déplace à Nice à dix-sept heures quinze, avec la place de leader à défendre : vingt-trois points au compteur. Ce soir à vingt et une heures, le Real reçoit Celta Vigo. Les Madrilènes sont deuxièmes, à trois longueurs de Barcelone, et ils restent sur un trois-zéro à Valence avec un but de Valverde, un de Güler, et Mbappé qui termine sur une offrande de Güler. Les Bleus, eux, ont gagné deux à un contre la Turquie, Kroupi marquant sur une passe de Cherki, et ils retrouveront l'Espagne le vingt-cinq mars à vingt heures quarante-cinq."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "Brexit : Londres veut se rapprocher de l'UE",
-        "Vents jusqu'à 160 km/h et pluies en France",
-        "Présidentielle : le PS stoppe les discussions"
+        "Villepin candidat à la présidentielle 2027",
+        "Armes des forces de l'ordre : loi adoptée",
+        "Manifestation contre la vie chère à Paris"
       ],
-      "speech": "Pour l'actu, dix ans après le Brexit, le Royaume-Uni dit vouloir se rapprocher à nouveau de l'Union européenne. Attention à la météo en France, avec des vents qui peuvent monter jusqu'à cent soixante kilomètres par heure et de fortes pluies. Et côté politique, le Parti socialiste met fin aux discussions avec les Écologistes en vue de la présidentielle."
+      "speech": "Dans l'actualité, Dominique de Villepin vient d'annoncer officiellement sa candidature à la présidentielle de deux mille vingt-sept. Le Parlement a adopté définitivement la présomption d'usage légal des armes par les forces de l'ordre. Et aujourd'hui, une manifestation contre la vie chère défile à Paris, de République à Nation."
     }
   ]
 }
