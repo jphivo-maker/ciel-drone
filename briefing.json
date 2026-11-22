@@ -1,40 +1,40 @@
 {
-  "generatedAt": "2026-11-21T12:01:20+01:00",
+  "generatedAt": "2026-11-22T06:01:42+01:00",
   "sections": [
     {
       "id": "fortnite",
       "icon": "🎮",
       "title": "Tes maps Fortnite",
       "lines": [
-        "Rapid Sniper : la seule map qui a bougé hier",
-        "12 joueurs, 13 parties, pic à 3 en même temps",
-        "119 minutes jouées, aucun nouveau favori",
-        "Square, Triangle, Octagon : calme plat"
+        "Rapid Sniper : seule map active hier",
+        "8 joueurs différents, 11 parties lancées",
+        "Pic à 2 en même temps, 101 minutes jouées",
+        "Square, Triangle, Octagon : calme"
       ],
-      "speech": "Côté Fortnite, hier c'était un jour de repos pour tes maps. Rapid Sniper est la seule qui a eu de la visite : douze joueurs différents, treize parties lancées, et trois personnes en même temps au maximum. Ça fait cent dix-neuf minutes de jeu en tout. Pas de nouveau favori, et The Square, The Triangle et The Octagon sont restées calmes."
+      "speech": "Pour tes maps, la journée d'hier était tranquille. Seule Rapid Sniper a eu du monde : huit joueurs différents ont lancé onze parties, avec deux personnes en même temps au maximum. Ça fait cent une minutes de jeu au total, mais pas de nouveau favori. The Square, The Triangle et The Octagon, elles, sont restées calmes."
     },
     {
       "id": "foot",
       "icon": "⚽",
       "title": "Foot",
       "lines": [
-        "PSG à Nice à 17h15, leader avec 23 points",
-        "Real-Celta Vigo ce soir 21h, 2e à 3 points du Barça",
-        "Dernier match du Real : 3-0 à Valence",
-        "Bleus : 2-1 contre la Turquie, puis Espagne en mars"
+        "PSG 3-2 à Nice, toujours leader avec 26 points",
+        "Real 2-1 Celta Vigo, 2e à égalité avec le Barça",
+        "Real-PSV mardi 21h, PSG-Roma mercredi 21h",
+        "Bleus : 2-1 contre la Turquie, Espagne en mars"
       ],
-      "speech": "Passons au foot. Le Paris Saint-Germain joue à Nice cet après-midi, coup d'envoi à dix-sept heures quinze. Ils sont en tête du championnat avec vingt-trois points. Le Real reçoit Celta Vigo ce soir à vingt et une heures. Ils sont deuxièmes, à trois points de Barcelone, après leur victoire trois-zéro à Valence : Valverde et Güler ont marqué, puis Mbappé a fini le travail sur une passe de Güler. Et les Bleus se sont imposés deux à un face à la Turquie, avec un but de Kroupi servi par Cherki. Leur prochain rendez-vous, c'est l'Espagne le vingt-cinq mars."
+      "speech": "Du côté du foot, belle soirée pour Paris : victoire trois à deux à Nice. Mayulu a transformé un penalty, Doué a doublé la mise sur une passe de Hakimi, et Ferran Torres a fait la différence sur une passe de Dembélé. Le PSG reste en tête avec vingt-six points. Le Real a battu le Celta Vigo deux à un : Bellingham a égalisé sur une passe de Mbappé, puis Carlos Espí a offert la victoire. Les Madrilènes sont deuxièmes, à égalité de points avec Barcelone. En Ligue des champions, le Real reçoit le PSV Eindhoven mardi à vingt et une heures, et Paris accueille la Roma mercredi, même heure. Quant aux Bleus, ils ont gagné deux à un contre la Turquie, avec un but de Kroupi sur une passe de Cherki. Prochain rendez-vous : l'Espagne, le vingt-cinq mars."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "Manifestation à Paris contre la colère sociale",
-        "Loi sur la légitime défense des forces de l'ordre adoptée",
-        "Inondations : écoles fermées dans le Ternois"
+        "Manifestations en France contre la colère sociale",
+        "Ruffin retire sa candidature à la présidentielle",
+        "Landes : opération pour sauver un cargo échoué"
       ],
-      "speech": "Dans l'actualité maintenant. Une grande manifestation est attendue aujourd'hui à Paris, entre quinze et trente mille personnes selon les prévisions. Le Parlement a définitivement adopté la loi sur la présomption de légitime défense pour les forces de l'ordre. Et du côté du Pas-de-Calais, des inondations ont forcé la fermeture des écoles et des collèges du Ternois."
+      "speech": "Dans l'actu, il y a eu des manifestations partout en France contre la colère sociale : cent cinquante mille personnes selon l'Union étudiante, quatre-vingt-deux mille cinq cents selon le ministère de l'Intérieur. François Ruffin a retiré sa candidature à la présidentielle de deux mille vingt-sept. Et dans les Landes, une opération délicate est en cours pour sauver un cargo échoué sur une plage."
     }
   ]
 }
