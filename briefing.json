@@ -1,40 +1,40 @@
 {
-  "generatedAt": "2026-11-22T06:01:42+01:00",
+  "generatedAt": "2026-11-22T12:01:31+01:00",
   "sections": [
     {
       "id": "fortnite",
       "icon": "🎮",
       "title": "Tes maps Fortnite",
       "lines": [
-        "Rapid Sniper : seule map active hier",
-        "8 joueurs différents, 11 parties lancées",
-        "Pic à 2 en même temps, 101 minutes jouées",
+        "Rapid Sniper : seule map avec du monde hier",
+        "8 joueurs, 11 parties, pic à 2 en même temps",
+        "101 minutes jouées, aucun nouveau favori",
         "Square, Triangle, Octagon : calme"
       ],
-      "speech": "Pour tes maps, la journée d'hier était tranquille. Seule Rapid Sniper a eu du monde : huit joueurs différents ont lancé onze parties, avec deux personnes en même temps au maximum. Ça fait cent une minutes de jeu au total, mais pas de nouveau favori. The Square, The Triangle et The Octagon, elles, sont restées calmes."
+      "speech": "Côté maps, hier c'était plutôt zen. Rapid Sniper a été la seule à bouger : huit joueurs sont passés, pour onze parties lancées. Au plus fort, deux personnes jouaient en même temps, et ça fait cent une minutes au compteur. Pas de nouveau favori, et les trois autres, The Square, The Triangle et The Octagon, dorment tranquillement."
     },
     {
       "id": "foot",
       "icon": "⚽",
       "title": "Foot",
       "lines": [
-        "PSG 3-2 à Nice, toujours leader avec 26 points",
-        "Real 2-1 Celta Vigo, 2e à égalité avec le Barça",
+        "PSG 3-2 à Nice, leader avec 26 points",
+        "Real 2-1 Celta, 2e à égalité avec le Barça",
         "Real-PSV mardi 21h, PSG-Roma mercredi 21h",
         "Bleus : 2-1 contre la Turquie, Espagne en mars"
       ],
-      "speech": "Du côté du foot, belle soirée pour Paris : victoire trois à deux à Nice. Mayulu a transformé un penalty, Doué a doublé la mise sur une passe de Hakimi, et Ferran Torres a fait la différence sur une passe de Dembélé. Le PSG reste en tête avec vingt-six points. Le Real a battu le Celta Vigo deux à un : Bellingham a égalisé sur une passe de Mbappé, puis Carlos Espí a offert la victoire. Les Madrilènes sont deuxièmes, à égalité de points avec Barcelone. En Ligue des champions, le Real reçoit le PSV Eindhoven mardi à vingt et une heures, et Paris accueille la Roma mercredi, même heure. Quant aux Bleus, ils ont gagné deux à un contre la Turquie, avec un but de Kroupi sur une passe de Cherki. Prochain rendez-vous : l'Espagne, le vingt-cinq mars."
+      "speech": "Allez, le foot. Paris est allé gagner à Nice, trois-deux, mais il a fallu s'accrocher jusqu'au bout. Mayulu a transformé un penalty, Doué a enchaîné une minute après sur une passe de Hakimi, puis Ferran Torres a fait la différence, servi par Dembélé. Le PSG reste premier avec vingt-six points. Le Real, lui, a battu le Celta Vigo deux à un : Bellingham a marqué sur une offrande de Mbappé, et Carlos Espí a scellé le match. Les Madrilènes sont deuxièmes avec trente-trois points, comme Barcelone. Mardi à vingt et une heures, ils reçoivent le PSV en Ligue des champions, et mercredi à la même heure, Paris accueille la Roma. Pour les Bleus, dernière victoire deux-un contre la Turquie, avec Kroupi buteur sur une passe de Cherki, et rendez-vous en Espagne fin mars."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "Manifestations en France contre la colère sociale",
-        "Ruffin retire sa candidature à la présidentielle",
-        "Landes : opération pour sauver un cargo échoué"
+        "Le préfet Moutouh dénonce une chasse à l'homme",
+        "Vigilance orange crues dans l'Ain et le Jura",
+        "Présidentielle : Jadot quitte les Écologistes"
       ],
-      "speech": "Dans l'actu, il y a eu des manifestations partout en France contre la colère sociale : cent cinquante mille personnes selon l'Union étudiante, quatre-vingt-deux mille cinq cents selon le ministère de l'Intérieur. François Ruffin a retiré sa candidature à la présidentielle de deux mille vingt-sept. Et dans les Landes, une opération délicate est en cours pour sauver un cargo échoué sur une plage."
+      "speech": "Dans l'actualité, le préfet Hugues Moutouh, visé par des soupçons de fuites vers le Rassemblement national, dénonce une chasse à l'homme. Côté météo, l'Ain rejoint le Jura en vigilance orange pluie et inondations, et le Pas-de-Calais reste en alerte orange aux crues. Enfin, à la présidentielle de deux mille vingt-sept, le départ de Yannick Jadot fait monter les tensions chez les Écologistes."
     }
   ]
 }
