@@ -1,40 +1,40 @@
 {
-  "generatedAt": "2026-11-22T12:01:31+01:00",
+  "generatedAt": "2026-11-23T06:01:38+01:00",
   "sections": [
     {
       "id": "fortnite",
       "icon": "🎮",
       "title": "Tes maps Fortnite",
       "lines": [
-        "Rapid Sniper : seule map avec du monde hier",
-        "8 joueurs, 11 parties, pic à 2 en même temps",
-        "101 minutes jouées, aucun nouveau favori",
+        "Journée très calme hier sur tes maps",
+        "Rapid Sniper : 5 joueurs, 8 parties, pic à 1",
+        "18 minutes jouées, aucun nouveau favori",
         "Square, Triangle, Octagon : calme"
       ],
-      "speech": "Côté maps, hier c'était plutôt zen. Rapid Sniper a été la seule à bouger : huit joueurs sont passés, pour onze parties lancées. Au plus fort, deux personnes jouaient en même temps, et ça fait cent une minutes au compteur. Pas de nouveau favori, et les trois autres, The Square, The Triangle et The Octagon, dorment tranquillement."
+      "speech": "Pour tes maps, hier c'était vraiment tranquille. Seule Rapid Sniper a eu un peu de visite : cinq joueurs, huit parties, et une seule personne en même temps au maximum. Ça fait dix-huit minutes jouées en tout, sans nouveau favori. The Square, The Triangle et The Octagon, elles, n'ont pas bougé."
     },
     {
       "id": "foot",
       "icon": "⚽",
       "title": "Foot",
       "lines": [
-        "PSG 3-2 à Nice, leader avec 26 points",
-        "Real 2-1 Celta, 2e à égalité avec le Barça",
-        "Real-PSV mardi 21h, PSG-Roma mercredi 21h",
+        "Real 2-1 Celta, 2e à 3 points du Barça",
+        "PSG 3-2 à Nice, toujours leader avec 26 points",
+        "Real-PSV demain 21h, PSG-Roma mercredi 21h",
         "Bleus : 2-1 contre la Turquie, Espagne en mars"
       ],
-      "speech": "Allez, le foot. Paris est allé gagner à Nice, trois-deux, mais il a fallu s'accrocher jusqu'au bout. Mayulu a transformé un penalty, Doué a enchaîné une minute après sur une passe de Hakimi, puis Ferran Torres a fait la différence, servi par Dembélé. Le PSG reste premier avec vingt-six points. Le Real, lui, a battu le Celta Vigo deux à un : Bellingham a marqué sur une offrande de Mbappé, et Carlos Espí a scellé le match. Les Madrilènes sont deuxièmes avec trente-trois points, comme Barcelone. Mardi à vingt et une heures, ils reçoivent le PSV en Ligue des champions, et mercredi à la même heure, Paris accueille la Roma. Pour les Bleus, dernière victoire deux-un contre la Turquie, avec Kroupi buteur sur une passe de Cherki, et rendez-vous en Espagne fin mars."
+      "speech": "Passons au foot. Le Real a dû remonter un but encaissé dès la sixième minute contre le Celta Vigo. Bellingham a égalisé sur une passe de Mbappé, puis Carlos Espí a offert la victoire, deux à un. Les Madrilènes sont deuxièmes avec trente-trois points, à trois longueurs du Barça. Du côté de Paris, victoire trois-deux à Nice, avec un penalty de Mayulu, un but de Doué servi par Hakimi, et Ferran Torres sur une passe de Dembélé. Le PSG garde la tête avec vingt-six points. Demain à vingt et une heures, le Real reçoit le PSV en Ligue des champions, et mercredi à la même heure, Paris reçoit la Roma. Quant aux Bleus, ils s'étaient imposés deux à un face à la Turquie, avec un but de Kroupi après un service de Cherki. Prochain rendez-vous en Espagne, le vingt-cinq mars."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "Le préfet Moutouh dénonce une chasse à l'homme",
-        "Vigilance orange crues dans l'Ain et le Jura",
-        "Présidentielle : Jadot quitte les Écologistes"
+        "COP : fin sans accord et retard historique",
+        "Budget : Macron évoque une règle d'or",
+        "Ukraine : attaque sur la flotte russe de la Baltique"
       ],
-      "speech": "Dans l'actualité, le préfet Hugues Moutouh, visé par des soupçons de fuites vers le Rassemblement national, dénonce une chasse à l'homme. Côté météo, l'Ain rejoint le Jura en vigilance orange pluie et inondations, et le Pas-de-Calais reste en alerte orange aux crues. Enfin, à la présidentielle de deux mille vingt-sept, le départ de Yannick Jadot fait monter les tensions chez les Écologistes."
+      "speech": "Côté actus, la COP s'est terminée sans accord, avec un retard historique. Sur le budget, Emmanuel Macron envisage d'inscrire une règle d'or dans la Constitution. Et en Ukraine, l'armée ukrainienne a attaqué pour la première fois le quartier général de la flotte russe de la Baltique."
     }
   ]
 }
