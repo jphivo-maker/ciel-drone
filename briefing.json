@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-11-23T06:01:38+01:00",
+  "generatedAt": "2026-11-23T12:01:50+01:00",
   "sections": [
     {
       "id": "fortnite",
       "icon": "🎮",
       "title": "Tes maps Fortnite",
       "lines": [
-        "Journée très calme hier sur tes maps",
+        "Hier : très peu d'activité sur tes maps",
         "Rapid Sniper : 5 joueurs, 8 parties, pic à 1",
-        "18 minutes jouées, aucun nouveau favori",
+        "18 minutes jouées, 0 nouveau favori",
         "Square, Triangle, Octagon : calme"
       ],
-      "speech": "Pour tes maps, hier c'était vraiment tranquille. Seule Rapid Sniper a eu un peu de visite : cinq joueurs, huit parties, et une seule personne en même temps au maximum. Ça fait dix-huit minutes jouées en tout, sans nouveau favori. The Square, The Triangle et The Octagon, elles, n'ont pas bougé."
+      "speech": "Un petit tour sur tes maps : hier, ça dormait plutôt. Rapid Sniper est la seule à avoir eu des visiteurs, cinq joueurs pour huit parties, et jamais plus d'une personne en même temps. Pas de nouveau favori non plus. Les trois autres, The Square, The Triangle et The Octagon, sont restées calmes."
     },
     {
       "id": "foot",
@@ -19,22 +19,22 @@
       "title": "Foot",
       "lines": [
         "Real 2-1 Celta, 2e à 3 points du Barça",
-        "PSG 3-2 à Nice, toujours leader avec 26 points",
-        "Real-PSV demain 21h, PSG-Roma mercredi 21h",
+        "PSG 3-2 à Nice, leader avec 26 points",
+        "Real-PSV mardi 21h, PSG-Roma mercredi 21h",
         "Bleus : 2-1 contre la Turquie, Espagne en mars"
       ],
-      "speech": "Passons au foot. Le Real a dû remonter un but encaissé dès la sixième minute contre le Celta Vigo. Bellingham a égalisé sur une passe de Mbappé, puis Carlos Espí a offert la victoire, deux à un. Les Madrilènes sont deuxièmes avec trente-trois points, à trois longueurs du Barça. Du côté de Paris, victoire trois-deux à Nice, avec un penalty de Mayulu, un but de Doué servi par Hakimi, et Ferran Torres sur une passe de Dembélé. Le PSG garde la tête avec vingt-six points. Demain à vingt et une heures, le Real reçoit le PSV en Ligue des champions, et mercredi à la même heure, Paris reçoit la Roma. Quant aux Bleus, ils s'étaient imposés deux à un face à la Turquie, avec un but de Kroupi après un service de Cherki. Prochain rendez-vous en Espagne, le vingt-cinq mars."
+      "speech": "Côté foot, le Real a gagné deux à un contre le Celta Vigo, après avoir pris un but très tôt. C'est Bellingham qui a égalisé sur une passe de Mbappé, et Carlos Espí a fini le travail à la quatre-vingt-cinquième. Résultat, les Madrilènes sont deuxièmes avec trente-trois points, trois de moins que le Barça. Pour le PSG, grosse victoire à Nice, trois à deux, malgré un but niçois dans les arrêts de jeu. Mayulu a marqué sur penalty, Doué a doublé la mise sur une passe de Hakimi, et Ferran Torres a scoré sur un service de Dembélé. Paris reste premier avec vingt-six points. Rendez-vous mardi à vingt et une heures pour Real-PSV Eindhoven, puis mercredi à vingt et une heures pour Paris contre la Roma, tous les deux en Ligue des champions. Et pour les Bleus, dernière sortie gagnée deux à un face à la Turquie, avec Kroupi buteur sur une passe de Cherki. La suite, c'est en Espagne le vingt-cinq mars à vingt heures quarante-cinq."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "COP : fin sans accord et retard historique",
-        "Budget : Macron évoque une règle d'or",
-        "Ukraine : attaque sur la flotte russe de la Baltique"
+        "Macron évoque une règle d'or budgétaire",
+        "Ukraine : frappes sur Kiev, attaque de bateaux russes",
+        "Présidentielle 2027 : nouveau sondage"
       ],
-      "speech": "Côté actus, la COP s'est terminée sans accord, avec un retard historique. Sur le budget, Emmanuel Macron envisage d'inscrire une règle d'or dans la Constitution. Et en Ukraine, l'armée ukrainienne a attaqué pour la première fois le quartier général de la flotte russe de la Baltique."
+      "speech": "Pour finir, trois infos. Emmanuel Macron juge que la règle d'or budgétaire est une idée à explorer. En Ukraine, Zelensky revendique une attaque contre des bateaux russes, pendant que Kiev a subi de nouvelles frappes. Et un nouveau sondage sur la présidentielle de deux mille vingt-sept bouscule un peu les positions, avec Marine Le Pen en recul."
     }
   ]
 }
