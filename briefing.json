@@ -1,39 +1,35 @@
 {
-  "generatedAt": "2026-11-24T06:01:56+01:00",
+  "generatedAt": "2026-11-24T12:01:50+01:00",
   "sections": [
     {
       "id": "fortnite",
       "icon": "🎮",
       "title": "Tes maps Fortnite",
-      "lines": [
-        "Chiffres d'hier indisponibles pour le moment",
-        "Epic n'a pas encore publié les stats du jour",
-        "Rapid Sniper, Square, Triangle, Octagon : à revoir"
-      ],
-      "speech": "Pour tes maps, Epic n'a pas encore publié les chiffres d'hier, donc pas de score à te donner ce matin. On regardera ça au prochain briefing."
+      "lines": ["Stats d'hier indisponibles pour le moment"],
+      "speech": ""
     },
     {
       "id": "foot",
       "icon": "⚽",
       "title": "Foot",
       "lines": [
-        "Real-PSV ce soir à 21h, Real 2e à 3 pts du Barça",
-        "PSG-Roma demain à 21h, Paris leader (26 pts)",
-        "Bleus : 2-1 contre la Turquie le 15 novembre",
+        "Real-PSV ce soir 21h, Real 2e à 3 pts du Barça",
+        "PSG-Roma demain 21h, Paris leader avec 26 pts",
+        "Bleus : 2-1 contre la Turquie, Kroupi décisif",
         "Prochain match des Bleus : Espagne, 25 mars"
       ],
-      "speech": "Place au foot, et ça va chauffer cette semaine en Ligue des champions. Ce soir à vingt et une heures, le Real reçoit le PSV Eindhoven. Les Madrilènes arrivent après leur victoire deux à un contre le Celta Vigo, avec un but de Bellingham sur une passe de Mbappé. Ils sont deuxièmes de Liga avec trente-trois points, à trois longueurs du Barça. Demain, même heure, Paris reçoit la Roma. Le PSG a gagné trois à deux à Nice samedi, avec des buts de Mayulu sur penalty, de Doué après une passe de Hakimi, et de Ferran Torres servi par Dembélé. Il est toujours leader de Ligue un avec vingt-six points. Côté Bleus, dernière sortie gagnée deux à un face à la Turquie, avec Kroupi qui marque sur une offrande de Cherki. Prochain rendez-vous en Espagne, le vingt-cinq mars."
+      "speech": "Du foot ce soir, la Ligue des champions reprend. À vingt et une heures, le Real accueille le PSV Eindhoven. Il vient de battre le Celta Vigo deux à un, Bellingham a marqué sur une passe de Mbappé, puis Espí a scellé la victoire. Résultat, les Madrilènes sont deuxièmes de Liga, à trois points du Barça. Demain soir, toujours à vingt et une heures, c'est Paris contre la Roma. Le PSG sort d'un match fou à Nice, trois à deux, avec un penalty de Mayulu, un but de Doué et un autre de Ferran Torres sur une offrande de Dembélé. Paris reste en tête de Ligue un avec vingt-six points. Et les Bleus ont battu la Turquie deux à un, Kroupi a marqué sur une passe de Cherki. Prochaine étape, l'Espagne le vingt-cinq mars à vingt heures quarante-cinq."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "COP31 : échec, la presse s'inquiète pour le climat",
-        "Présidentielle : débat sur les dates du scrutin",
-        "Froid : presque toute la France sous zéro"
+        "Présidentielle 2027 : Lisnard devance Philippe",
+        "Landes : course contre la montre pour un cargo échoué",
+        "Sondage : le futur président suscitera du rejet"
       ],
-      "speech": "Dans l'actu maintenant. La COP31 s'est soldée par un échec, et la presse internationale se demande ce que deviennent les sommets sur le climat. En politique, un débat agite la classe politique : faut-il changer les dates de la présidentielle ? Et question météo, couvre-toi bien, car presque toute la France passe sous zéro degré cette semaine."
+      "speech": "Pour finir, trois infos. Côté présidentielle deux mille vingt-sept, un sondage place David Lisnard devant Édouard Philippe. Un autre sondage dit que le futur vainqueur devrait susciter plus de rejet que d'adhésion. Et dans les Landes, les équipes essaient de déséchouer un cargo, une tentative est prévue cet après-midi."
     }
   ]
 }
