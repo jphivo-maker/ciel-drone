@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T12:01:50+01:00",
+  "generatedAt": "2026-11-25T06:02:00+01:00",
   "sections": [
     {
       "id": "fortnite",
@@ -13,23 +13,23 @@
       "icon": "⚽",
       "title": "Foot",
       "lines": [
-        "Real-PSV ce soir 21h, Real 2e à 3 pts du Barça",
-        "PSG-Roma demain 21h, Paris leader avec 26 pts",
-        "Bleus : 2-1 contre la Turquie, Kroupi décisif",
-        "Prochain match des Bleus : Espagne, 25 mars"
+        "Real 5-1 PSV, doublé de Mbappé, Real 2e à 3 pts",
+        "Prochain Real : Alavés samedi 21h",
+        "PSG-Roma ce soir 21h, Paris leader (26 pts)",
+        "Bleus : 2-1 Turquie, prochain match Espagne 25 mars"
       ],
-      "speech": "Du foot ce soir, la Ligue des champions reprend. À vingt et une heures, le Real accueille le PSV Eindhoven. Il vient de battre le Celta Vigo deux à un, Bellingham a marqué sur une passe de Mbappé, puis Espí a scellé la victoire. Résultat, les Madrilènes sont deuxièmes de Liga, à trois points du Barça. Demain soir, toujours à vingt et une heures, c'est Paris contre la Roma. Le PSG sort d'un match fou à Nice, trois à deux, avec un penalty de Mayulu, un but de Doué et un autre de Ferran Torres sur une offrande de Dembélé. Paris reste en tête de Ligue un avec vingt-six points. Et les Bleus ont battu la Turquie deux à un, Kroupi a marqué sur une passe de Cherki. Prochaine étape, l'Espagne le vingt-cinq mars à vingt heures quarante-cinq."
+      "speech": "Gros carton du Real en Ligue des champions hier soir : cinq à un contre le PSV Eindhoven ! Mbappé s'offre un doublé, avec deux passes de Güler et de Brahim Díaz, et Valverde, Bellingham et Vinícius ont aussi marqué. En Liga, les Madrilènes sont deuxièmes, à trois points du Barça, et reçoivent Alavés samedi à vingt et une heures. Ce soir, c'est au tour de Paris, qui accueille la Roma à vingt et une heures. Le PSG avait gagné trois à deux à Nice, avec un penalty de Mayulu, un but de Doué et la victoire signée Ferran Torres sur une passe de Dembélé. Paris est toujours leader de Ligue un avec vingt-six points. Côté Bleus, victoire deux à un contre la Turquie, Kroupi a marqué sur une passe de Cherki, et le prochain rendez-vous est en Espagne le vingt-cinq mars."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "Présidentielle 2027 : Lisnard devance Philippe",
-        "Landes : course contre la montre pour un cargo échoué",
-        "Sondage : le futur président suscitera du rejet"
+        "Retraite : un Français sur deux part avant l'âge légal",
+        "Landes : le cargo échoué a repris le large",
+        "Sénat : l'abattement de 10% des retraités sauvé"
       ],
-      "speech": "Pour finir, trois infos. Côté présidentielle deux mille vingt-sept, un sondage place David Lisnard devant Édouard Philippe. Un autre sondage dit que le futur vainqueur devrait susciter plus de rejet que d'adhésion. Et dans les Landes, les équipes essaient de déséchouer un cargo, une tentative est prévue cet après-midi."
+      "speech": "Côté actus, la Cour des comptes révèle qu'un Français sur deux part à la retraite avant l'âge légal. Dans les Landes, le cargo qui s'était échoué a repris le large, tiré par un remorqueur. Et le Sénat a sauvé l'abattement de dix pour cent des retraités, mais en réduisant fortement son plafond."
     }
   ]
 }
