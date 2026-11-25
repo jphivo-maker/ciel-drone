@@ -1,11 +1,13 @@
 {
-  "generatedAt": "2026-11-25T06:02:00+01:00",
+  "generatedAt": "2026-11-25T12:01:36+01:00",
   "sections": [
     {
       "id": "fortnite",
       "icon": "🎮",
       "title": "Tes maps Fortnite",
-      "lines": ["Stats d'hier indisponibles pour le moment"],
+      "lines": [
+        "Stats d'hier indisponibles pour le moment"
+      ],
       "speech": ""
     },
     {
@@ -13,23 +15,23 @@
       "icon": "⚽",
       "title": "Foot",
       "lines": [
-        "Real 5-1 PSV, doublé de Mbappé, Real 2e à 3 pts",
-        "Prochain Real : Alavés samedi 21h",
-        "PSG-Roma ce soir 21h, Paris leader (26 pts)",
-        "Bleus : 2-1 Turquie, prochain match Espagne 25 mars"
+        "Real 5-1 PSV : Mbappé double, Valverde, Bellingham, Vini",
+        "Real 2e, 3 pts du Barça ; Alavés samedi 21h",
+        "PSG-Roma ce soir 21h ; Paris leader avec 26 pts",
+        "Bleus : 2-1 Turquie ; Espagne le 25 mars à 20h45"
       ],
-      "speech": "Gros carton du Real en Ligue des champions hier soir : cinq à un contre le PSV Eindhoven ! Mbappé s'offre un doublé, avec deux passes de Güler et de Brahim Díaz, et Valverde, Bellingham et Vinícius ont aussi marqué. En Liga, les Madrilènes sont deuxièmes, à trois points du Barça, et reçoivent Alavés samedi à vingt et une heures. Ce soir, c'est au tour de Paris, qui accueille la Roma à vingt et une heures. Le PSG avait gagné trois à deux à Nice, avec un penalty de Mayulu, un but de Doué et la victoire signée Ferran Torres sur une passe de Dembélé. Paris est toujours leader de Ligue un avec vingt-six points. Côté Bleus, victoire deux à un contre la Turquie, Kroupi a marqué sur une passe de Cherki, et le prochain rendez-vous est en Espagne le vingt-cinq mars."
+      "speech": "Mardi soir de gala pour le Real : cinq à un face au PSV Eindhoven en Ligue des champions ! Mbappé claque un doublé, avec une passe de Güler puis une de Brahim Díaz, et Valverde, Bellingham et Vinícius ont aussi fait trembler les filets. En Liga, les Madrilènes sont deuxièmes, à trois points du Barça, et reçoivent Alavés samedi à vingt et une heures. Et ce soir, grosse soirée pour Paris : la Roma arrive au Parc à vingt et une heures. Pour rappel, le PSG s'était imposé trois à deux à Nice, avec un penalty de Mayulu, un but de Doué sur une offrande d'Hakimi, et Ferran Torres qui a envoyé la victoire sur une passe de Dembélé. Paris est leader de Ligue un avec vingt-six points. Quant aux Bleus, ils ont battu la Turquie deux à un, et ils retrouveront l'Espagne le vingt-cinq mars."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "Retraite : un Français sur deux part avant l'âge légal",
-        "Landes : le cargo échoué a repris le large",
-        "Sénat : l'abattement de 10% des retraités sauvé"
+        "Perquisition au siège du RN : enquête annoncée",
+        "Mobilisation lycéenne : premier rapport officiel",
+        "Alpes-Maritimes et Var en vigilance orange"
       ],
-      "speech": "Côté actus, la Cour des comptes révèle qu'un Français sur deux part à la retraite avant l'âge légal. Dans les Landes, le cargo qui s'était échoué a repris le large, tiré par un remorqueur. Et le Sénat a sauvé l'abattement de dix pour cent des retraités, mais en réduisant fortement son plafond."
+      "speech": "Côté actus, après la présence d'un procureur lors d'une perquisition au siège du Rassemblement national, Gérald Darmanin saisit l'inspection générale de la justice pour faire toute la lumière. Les lycées sont toujours mobilisés, et l'inspection générale de l'éducation nationale publie une première analyse avec des recommandations. Et attention dans le Sud : les Alpes-Maritimes et le Var sont en vigilance orange, donc prudence si tu dois te déplacer."
     }
   ]
 }
