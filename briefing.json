@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T12:01:36+01:00",
+  "generatedAt": "2026-11-26T06:01:22+01:00",
   "sections": [
     {
       "id": "fortnite",
@@ -15,23 +15,23 @@
       "icon": "⚽",
       "title": "Foot",
       "lines": [
-        "Real 5-1 PSV : Mbappé double, Valverde, Bellingham, Vini",
+        "PSG 2-2 Roma : Zabarnyi, Dembélé sur penalty",
+        "Paris leader, 26 pts ; Lorient samedi 20h45",
         "Real 2e, 3 pts du Barça ; Alavés samedi 21h",
-        "PSG-Roma ce soir 21h ; Paris leader avec 26 pts",
-        "Bleus : 2-1 Turquie ; Espagne le 25 mars à 20h45"
+        "Bleus : 2-1 Turquie ; Espagne le 25 mars"
       ],
-      "speech": "Mardi soir de gala pour le Real : cinq à un face au PSV Eindhoven en Ligue des champions ! Mbappé claque un doublé, avec une passe de Güler puis une de Brahim Díaz, et Valverde, Bellingham et Vinícius ont aussi fait trembler les filets. En Liga, les Madrilènes sont deuxièmes, à trois points du Barça, et reçoivent Alavés samedi à vingt et une heures. Et ce soir, grosse soirée pour Paris : la Roma arrive au Parc à vingt et une heures. Pour rappel, le PSG s'était imposé trois à deux à Nice, avec un penalty de Mayulu, un but de Doué sur une offrande d'Hakimi, et Ferran Torres qui a envoyé la victoire sur une passe de Dembélé. Paris est leader de Ligue un avec vingt-six points. Quant aux Bleus, ils ont battu la Turquie deux à un, et ils retrouveront l'Espagne le vingt-cinq mars."
+      "speech": "Pas de victoire pour Paris hier soir : deux partout face à la Roma au Parc. Zabarnyi a égalisé de la tête sur une passe de Mayulu, et Dembélé a remis Paris devant sur penalty, mais la Roma a répondu aussi sur penalty en fin de match. Le PSG reste quand même leader de Ligue un avec vingt-six points, et il reçoit Lorient samedi à vingt heures quarante-cinq. Côté Real, ils sont deuxièmes de Liga, à trois points de Barcelone, et enchaînent avec Alavés samedi à vingt et une heures. Et les Bleus, qui avaient battu la Turquie deux à un, retrouveront l'Espagne le vingt-cinq mars."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "Perquisition au siège du RN : enquête annoncée",
-        "Mobilisation lycéenne : premier rapport officiel",
-        "Alpes-Maritimes et Var en vigilance orange"
+        "Ukraine : lourd bilan humain côté russe révélé",
+        "Congrès des maires : Riner sur la guerre en Ukraine",
+        "Procureur au siège du RN : saisine de la justice"
       ],
-      "speech": "Côté actus, après la présence d'un procureur lors d'une perquisition au siège du Rassemblement national, Gérald Darmanin saisit l'inspection générale de la justice pour faire toute la lumière. Les lycées sont toujours mobilisés, et l'inspection générale de l'éducation nationale publie une première analyse avec des recommandations. Et attention dans le Sud : les Alpes-Maritimes et le Var sont en vigilance orange, donc prudence si tu dois te déplacer."
+      "speech": "Pour les actus, une enquête révèle le très lourd bilan humain que la Russie espérait garder secret dans la guerre en Ukraine. Au Congrès des maires de France, Teddy Riner a aussi fait parler de lui avec une prise de position sur ce conflit. Et sur le plan politique, Gérald Darmanin a saisi l'Inspection générale de la justice après la présence d'un procureur lors d'une perquisition au siège du Rassemblement national."
     }
   ]
 }
