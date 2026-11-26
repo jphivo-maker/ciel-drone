@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T06:01:22+01:00",
+  "generatedAt": "2026-11-26T12:01:50+01:00",
   "sections": [
     {
       "id": "fortnite",
@@ -15,23 +15,23 @@
       "icon": "⚽",
       "title": "Foot",
       "lines": [
-        "PSG 2-2 Roma : Zabarnyi, Dembélé sur penalty",
-        "Paris leader, 26 pts ; Lorient samedi 20h45",
+        "Real 5-1 PSV : Mbappé double, Vinicius, Bellingham",
         "Real 2e, 3 pts du Barça ; Alavés samedi 21h",
+        "PSG 2-2 Roma ; Lorient samedi 20h45, Paris 1er",
         "Bleus : 2-1 Turquie ; Espagne le 25 mars"
       ],
-      "speech": "Pas de victoire pour Paris hier soir : deux partout face à la Roma au Parc. Zabarnyi a égalisé de la tête sur une passe de Mayulu, et Dembélé a remis Paris devant sur penalty, mais la Roma a répondu aussi sur penalty en fin de match. Le PSG reste quand même leader de Ligue un avec vingt-six points, et il reçoit Lorient samedi à vingt heures quarante-cinq. Côté Real, ils sont deuxièmes de Liga, à trois points de Barcelone, et enchaînent avec Alavés samedi à vingt et une heures. Et les Bleus, qui avaient battu la Turquie deux à un, retrouveront l'Espagne le vingt-cinq mars."
+      "speech": "Gros carton du Real en Ligue des champions : cinq à un contre le PSV Eindhoven. Valverde ouvre le score sur une passe de Güler, Bellingham enchaîne avec une volée servie par Mbappé, puis Mbappé s'offre un doublé, avec Güler et Brahim Díaz à la passe. Vinícius ferme la marche. En Liga, le Real est deuxième, à trois points de Barcelone, et reçoit Alavés samedi à vingt et une heures. Du côté de Paris, match nul deux partout contre la Roma. Zabarnyi a marqué de la tête sur un centre de Mayulu, Dembélé a transformé un penalty, mais la Roma a égalisé sur penalty aussi. Le PSG reste premier du championnat avec vingt-six points et affronte Lorient samedi à vingt heures quarante-cinq. Quant aux Bleus, dernière sortie victorieuse face à la Turquie, deux à un, et prochain rendez-vous contre l'Espagne le vingt-cinq mars."
     },
     {
       "id": "actus",
       "icon": "📰",
       "title": "Actus",
       "lines": [
-        "Ukraine : lourd bilan humain côté russe révélé",
-        "Congrès des maires : Riner sur la guerre en Ukraine",
-        "Procureur au siège du RN : saisine de la justice"
+        "Règle d'or : quel président a creusé le déficit ?",
+        "Lisnard refuse le débat avec Édouard Philippe",
+        "Lycées : plus de 400 exclusions définitives"
       ],
-      "speech": "Pour les actus, une enquête révèle le très lourd bilan humain que la Russie espérait garder secret dans la guerre en Ukraine. Au Congrès des maires de France, Teddy Riner a aussi fait parler de lui avec une prise de position sur ce conflit. Et sur le plan politique, Gérald Darmanin a saisi l'Inspection générale de la justice après la présence d'un procureur lors d'une perquisition au siège du Rassemblement national."
+      "speech": "Dans l'actu, on parle beaucoup de la règle d'or voulue par Emmanuel Macron, avec la question de savoir sous quel président le déficit s'est le plus creusé. En politique toujours, David Lisnard refuse le débat avec Édouard Philippe. Et côté lycées, plus de quatre cents élèves ont été exclus définitivement de leur établissement après des violences pendant la mobilisation lycéenne."
     }
   ]
 }
