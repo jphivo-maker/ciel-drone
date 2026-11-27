@@ -1,12 +1,11 @@
 {
-  "generatedAt": "2026-11-27T06:01:58+01:00",
+  "generatedAt": "2026-11-27T12:01:29+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats d'hier indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["Real 5-1 PSV : Mbappé double, Vinicius, Bellingham", "Real 2e à 3 pts du Barça ; Alavés samedi 21h", "PSG 2-2 Roma ; Lorient samedi 20h45", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Le Real s'est bien régalé mardi soir : cinq-un face au PSV en Ligue des champions. Mbappé claque un doublé, Güler est impliqué sur deux buts, et Bellingham, Valverde et Vinícius y vont aussi de leur but. Samedi, le Real reçoit Alavés à vingt et une heures, deuxième de Liga à trois points de Barcelone. Pour Paris, soirée frustrante : deux partout contre la Roma, avec un but de la tête de Zabarnyi et un penalty de Dembélé. Le PSG reste quand même leader avec vingt-six points, et accueille Lorient samedi à vingt heures quarante-cinq. Chez les Bleus, la dernière victoire, deux-un contre la Turquie, et le prochain match, c'est en Espagne le vingt-cinq mars."},
-    {"id": "actus", "icon": "📰", "title": "Actus",
-     "lines": ["Présidentielle 2027 : Le Pen en tête d'un sondage", "Budget de l'UE : Macron veut un accord plus ambitieux", "Depardieu : où en est sa carrière"],
-     "speech": "Côté actu, un nouveau sondage pour la présidentielle de deux mille vingt-sept place Marine Le Pen en tête, avec David Lisnard qui monte à la troisième place. Sur le budget de l'Union européenne, Emmanuel Macron met la pression pour trouver un accord plus ambitieux. Et on fait le point sur la carrière de Gérard Depardieu après l'affaire qui le concerne."}
+     "lines": ["Real 5-1 PSV : Mbappé double, Güler 2 passes", "Real 2e, 3 pts du Barça ; Alavés sam. 21h", "PSG 2-2 Roma ; Lorient sam. 20h45", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Mardi soir, le Real n'a fait qu'une bouchée du PSV : cinq-un en Ligue des champions. Mbappé s'offre un doublé, Güler envoie deux passes décisives, et Valverde, Bellingham et Vinícius ont aussi marqué. Samedi à vingt et une heures, Alavés débarque à Madrid, et le Real est deuxième de Liga, à trois points de Barcelone. Côté Paris, un match nul deux-deux contre la Roma, avec un penalty de Dembélé et une tête de Zabarnyi. Le PSG reste premier du championnat avec vingt-six points, et reçoit Lorient samedi à vingt heures quarante-cinq. Les Bleus, eux, ont gagné deux-un face à la Turquie, et reviennent en Espagne le vingt-cinq mars."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Budget de l'UE : Le Pen et Macron s'écharpent", "Espagne : élections demain, Sanchez y croit", "RSF saisit l'Arcom au sujet de CNews"],
+     "speech": "Dans l'actu, la polémique sur le budget de l'Union européenne s'envenime, avec Marine Le Pen et Emmanuel Macron qui se répondent sèchement. En Espagne, les élections ont lieu demain, et Pedro Sanchez espère encore une remontada. Et Reporters sans frontières veut faire reconnaître officiellement un problème autour de la chaîne CNews."}
   ]
 }
