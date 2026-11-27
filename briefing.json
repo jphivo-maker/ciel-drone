@@ -1,37 +1,12 @@
 {
-  "generatedAt": "2026-11-26T12:01:50+01:00",
+  "generatedAt": "2026-11-27T06:01:58+01:00",
   "sections": [
-    {
-      "id": "fortnite",
-      "icon": "🎮",
-      "title": "Tes maps Fortnite",
-      "lines": [
-        "Stats d'hier indisponibles pour le moment"
-      ],
-      "speech": ""
-    },
-    {
-      "id": "foot",
-      "icon": "⚽",
-      "title": "Foot",
-      "lines": [
-        "Real 5-1 PSV : Mbappé double, Vinicius, Bellingham",
-        "Real 2e, 3 pts du Barça ; Alavés samedi 21h",
-        "PSG 2-2 Roma ; Lorient samedi 20h45, Paris 1er",
-        "Bleus : 2-1 Turquie ; Espagne le 25 mars"
-      ],
-      "speech": "Gros carton du Real en Ligue des champions : cinq à un contre le PSV Eindhoven. Valverde ouvre le score sur une passe de Güler, Bellingham enchaîne avec une volée servie par Mbappé, puis Mbappé s'offre un doublé, avec Güler et Brahim Díaz à la passe. Vinícius ferme la marche. En Liga, le Real est deuxième, à trois points de Barcelone, et reçoit Alavés samedi à vingt et une heures. Du côté de Paris, match nul deux partout contre la Roma. Zabarnyi a marqué de la tête sur un centre de Mayulu, Dembélé a transformé un penalty, mais la Roma a égalisé sur penalty aussi. Le PSG reste premier du championnat avec vingt-six points et affronte Lorient samedi à vingt heures quarante-cinq. Quant aux Bleus, dernière sortie victorieuse face à la Turquie, deux à un, et prochain rendez-vous contre l'Espagne le vingt-cinq mars."
-    },
-    {
-      "id": "actus",
-      "icon": "📰",
-      "title": "Actus",
-      "lines": [
-        "Règle d'or : quel président a creusé le déficit ?",
-        "Lisnard refuse le débat avec Édouard Philippe",
-        "Lycées : plus de 400 exclusions définitives"
-      ],
-      "speech": "Dans l'actu, on parle beaucoup de la règle d'or voulue par Emmanuel Macron, avec la question de savoir sous quel président le déficit s'est le plus creusé. En politique toujours, David Lisnard refuse le débat avec Édouard Philippe. Et côté lycées, plus de quatre cents élèves ont été exclus définitivement de leur établissement après des violences pendant la mobilisation lycéenne."
-    }
+    {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats d'hier indisponibles pour le moment"], "speech": ""},
+    {"id": "foot", "icon": "⚽", "title": "Foot",
+     "lines": ["Real 5-1 PSV : Mbappé double, Vinicius, Bellingham", "Real 2e à 3 pts du Barça ; Alavés samedi 21h", "PSG 2-2 Roma ; Lorient samedi 20h45", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Le Real s'est bien régalé mardi soir : cinq-un face au PSV en Ligue des champions. Mbappé claque un doublé, Güler est impliqué sur deux buts, et Bellingham, Valverde et Vinícius y vont aussi de leur but. Samedi, le Real reçoit Alavés à vingt et une heures, deuxième de Liga à trois points de Barcelone. Pour Paris, soirée frustrante : deux partout contre la Roma, avec un but de la tête de Zabarnyi et un penalty de Dembélé. Le PSG reste quand même leader avec vingt-six points, et accueille Lorient samedi à vingt heures quarante-cinq. Chez les Bleus, la dernière victoire, deux-un contre la Turquie, et le prochain match, c'est en Espagne le vingt-cinq mars."},
+    {"id": "actus", "icon": "📰", "title": "Actus",
+     "lines": ["Présidentielle 2027 : Le Pen en tête d'un sondage", "Budget de l'UE : Macron veut un accord plus ambitieux", "Depardieu : où en est sa carrière"],
+     "speech": "Côté actu, un nouveau sondage pour la présidentielle de deux mille vingt-sept place Marine Le Pen en tête, avec David Lisnard qui monte à la troisième place. Sur le budget de l'Union européenne, Emmanuel Macron met la pression pour trouver un accord plus ambitieux. Et on fait le point sur la carrière de Gérard Depardieu après l'affaire qui le concerne."}
   ]
 }
