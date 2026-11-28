@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-27T12:01:29+01:00",
+  "generatedAt": "2026-11-28T06:01:51+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats d'hier indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["Real 5-1 PSV : Mbappé double, Güler 2 passes", "Real 2e, 3 pts du Barça ; Alavés sam. 21h", "PSG 2-2 Roma ; Lorient sam. 20h45", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Mardi soir, le Real n'a fait qu'une bouchée du PSV : cinq-un en Ligue des champions. Mbappé s'offre un doublé, Güler envoie deux passes décisives, et Valverde, Bellingham et Vinícius ont aussi marqué. Samedi à vingt et une heures, Alavés débarque à Madrid, et le Real est deuxième de Liga, à trois points de Barcelone. Côté Paris, un match nul deux-deux contre la Roma, avec un penalty de Dembélé et une tête de Zabarnyi. Le PSG reste premier du championnat avec vingt-six points, et reçoit Lorient samedi à vingt heures quarante-cinq. Les Bleus, eux, ont gagné deux-un face à la Turquie, et reviennent en Espagne le vingt-cinq mars."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Budget de l'UE : Le Pen et Macron s'écharpent", "Espagne : élections demain, Sanchez y croit", "RSF saisit l'Arcom au sujet de CNews"],
-     "speech": "Dans l'actu, la polémique sur le budget de l'Union européenne s'envenime, avec Marine Le Pen et Emmanuel Macron qui se répondent sèchement. En Espagne, les élections ont lieu demain, et Pedro Sanchez espère encore une remontada. Et Reporters sans frontières veut faire reconnaître officiellement un problème autour de la chaîne CNews."}
+     "lines": ["Real 5-1 PSV : Mbappé double, Güler 2 passes", "Ce soir 21h : Real - Alavés (2e, 3 pts du Barça)", "PSG 2-2 Roma ; ce soir 20h45 : PSG - Lorient", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Côté foot, ça sent le gros samedi soir. Le Real vient de coller cinq-un au PSV en Ligue des champions : Mbappé a planté deux buts, Güler a offert deux passes décisives, et Valverde, Bellingham et Vinícius ont aussi fait trembler les filets. Ce soir à vingt et une heures, Alavés se pointe à Madrid, avec le Real deuxième de Liga à trois points de Barcelone. Pour Paris, mardi, c'était un deux-deux contre la Roma, avec un penalty de Dembélé et une tête de Zabarnyi. Le PSG est toujours en tête avec vingt-six points, et reçoit Lorient ce soir à vingt heures quarante-cinq. Quant aux Bleus, ils ont battu la Turquie deux-un, et leur prochain rendez-vous, c'est en Espagne le vingt-cinq mars."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["S&P menace de dégrader encore la note de la France", "La rougeole flambe dans de nombreux pays", "Pas-de-Calais inondé : la colère des sinistrés"],
+     "speech": "Un coup d'œil sur l'actu : l'agence de notation S&P menace d'abaisser encore la note de la France, qui est entrée en récession. Autre sujet, la rougeole, la maladie la plus contagieuse qu'on connaisse, repart à la hausse dans plusieurs pays. Et dans le Pas-de-Calais, après les inondations, les habitants sinistrés disent leur ras-le-bol."}
   ]
 }
