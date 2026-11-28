@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-28T06:01:51+01:00",
+  "generatedAt": "2026-11-28T12:01:26+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats d'hier indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["Real 5-1 PSV : Mbappé double, Güler 2 passes", "Ce soir 21h : Real - Alavés (2e, 3 pts du Barça)", "PSG 2-2 Roma ; ce soir 20h45 : PSG - Lorient", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Côté foot, ça sent le gros samedi soir. Le Real vient de coller cinq-un au PSV en Ligue des champions : Mbappé a planté deux buts, Güler a offert deux passes décisives, et Valverde, Bellingham et Vinícius ont aussi fait trembler les filets. Ce soir à vingt et une heures, Alavés se pointe à Madrid, avec le Real deuxième de Liga à trois points de Barcelone. Pour Paris, mardi, c'était un deux-deux contre la Roma, avec un penalty de Dembélé et une tête de Zabarnyi. Le PSG est toujours en tête avec vingt-six points, et reçoit Lorient ce soir à vingt heures quarante-cinq. Quant aux Bleus, ils ont battu la Turquie deux-un, et leur prochain rendez-vous, c'est en Espagne le vingt-cinq mars."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["S&P menace de dégrader encore la note de la France", "La rougeole flambe dans de nombreux pays", "Pas-de-Calais inondé : la colère des sinistrés"],
-     "speech": "Un coup d'œil sur l'actu : l'agence de notation S&P menace d'abaisser encore la note de la France, qui est entrée en récession. Autre sujet, la rougeole, la maladie la plus contagieuse qu'on connaisse, repart à la hausse dans plusieurs pays. Et dans le Pas-de-Calais, après les inondations, les habitants sinistrés disent leur ras-le-bol."}
+     "lines": ["Real 5-1 PSV : Mbappé 2 buts, Güler 2 passes", "Ce soir 21h : Real - Alavés (2e, à 3 pts du Barça)", "PSG 2-2 Roma ; ce soir 20h45 : PSG - Lorient", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Passons au foot, avec un samedi bien chargé. Le Real a déroulé contre le PSV, cinq à un : Mbappé s'offre un doublé, Güler sert deux fois, et Valverde, Bellingham et Vinícius y vont aussi de leur but. Ce soir à vingt et une heures, les Madrilènes reçoivent Alavés et visent de recoller à Barcelone, qui garde trois points d'avance. Du côté de Paris, match nul deux-deux contre la Roma, avec un penalty de Dembélé et une tête de Zabarnyi. Le PSG reste leader avec vingt-six points et affronte Lorient ce soir à vingt heures quarante-cinq. Et pour les Bleus, victoire deux à un contre la Turquie, avant un déplacement en Espagne le vingt-cinq mars."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Ukraine : Kiev assume l'extension du conflit", "Manif contre les violences faites aux femmes", "Plongée dans le monde des IA débridées"],
+     "speech": "Côté actu, en Ukraine, Kiev assume d'étendre le conflit sur de nouveaux fronts. À Paris, aujourd'hui, une manifestation contre les violences faites aux femmes, avec les associations féministes qui défilent en deux cortèges. Enfin, un reportage sur les intelligences artificielles débridées, ces IA sans garde-fous qui inquiètent."}
   ]
 }
