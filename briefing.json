@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-28T12:01:26+01:00",
+  "generatedAt": "2026-11-29T06:01:16+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats d'hier indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["Real 5-1 PSV : Mbappé 2 buts, Güler 2 passes", "Ce soir 21h : Real - Alavés (2e, à 3 pts du Barça)", "PSG 2-2 Roma ; ce soir 20h45 : PSG - Lorient", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Passons au foot, avec un samedi bien chargé. Le Real a déroulé contre le PSV, cinq à un : Mbappé s'offre un doublé, Güler sert deux fois, et Valverde, Bellingham et Vinícius y vont aussi de leur but. Ce soir à vingt et une heures, les Madrilènes reçoivent Alavés et visent de recoller à Barcelone, qui garde trois points d'avance. Du côté de Paris, match nul deux-deux contre la Roma, avec un penalty de Dembélé et une tête de Zabarnyi. Le PSG reste leader avec vingt-six points et affronte Lorient ce soir à vingt heures quarante-cinq. Et pour les Bleus, victoire deux à un contre la Turquie, avant un déplacement en Espagne le vingt-cinq mars."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Ukraine : Kiev assume l'extension du conflit", "Manif contre les violences faites aux femmes", "Plongée dans le monde des IA débridées"],
-     "speech": "Côté actu, en Ukraine, Kiev assume d'étendre le conflit sur de nouveaux fronts. À Paris, aujourd'hui, une manifestation contre les violences faites aux femmes, avec les associations féministes qui défilent en deux cortèges. Enfin, un reportage sur les intelligences artificielles débridées, ces IA sans garde-fous qui inquiètent."}
+     "lines": ["Real 1-2 Alavés : Mbappé (passe de Bellingham)", "Real 3e à 3 pts du Barça ; mer. 19h à la Sociedad", "PSG 2-0 Lorient : Mayulu, Dembélé ; 1er, 29 pts", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Côté foot, soirée frustrante pour le Real : défaite un à deux à domicile contre Alavés. Mbappé a sauvé l'honneur à la soixante-neuvième minute sur une passe de Bellingham, mais c'était trop tard. Les Madrilènes sont troisièmes avec trente-trois points, à trois longueurs de Barcelone, et ils retournent sur le terrain mercredi à dix-neuf heures chez la Real Sociedad. Beaucoup mieux pour Paris, qui a battu Lorient deux à zéro : Mayulu ouvre le score sur une passe de Dro Fernández, puis Dembélé double la mise sur un service de Godts. Le PSG reste leader avec vingt-neuf points et joue vendredi à vingt heures quarante-cinq à Toulouse. Et les Bleus, eux, ont battu la Turquie deux à un en novembre, avant de filer en Espagne le vingt-cinq mars."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Banquet du Canon français à Biarritz", "Procès d'Émilie König : l'accusée interrogée", "Sondage présidentielle 2027 à droite et au centre"],
+     "speech": "Dans l'actu, à Biarritz, un grand banquet du Canon français a réuni beaucoup plus de monde que prévu. Au tribunal, le procès d'Émilie König se poursuit, avec l'accusée longuement interrogée. Et côté politique, un sondage sur la présidentielle de deux mille vingt-sept montre que chez les sympathisants de droite et du centre, David Lisnard devance Édouard Philippe."}
   ]
 }
