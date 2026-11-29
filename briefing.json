@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-29T06:01:16+01:00",
+  "generatedAt": "2026-11-29T12:01:45+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats d'hier indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["Real 1-2 Alavés : Mbappé (passe de Bellingham)", "Real 3e à 3 pts du Barça ; mer. 19h à la Sociedad", "PSG 2-0 Lorient : Mayulu, Dembélé ; 1er, 29 pts", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Côté foot, soirée frustrante pour le Real : défaite un à deux à domicile contre Alavés. Mbappé a sauvé l'honneur à la soixante-neuvième minute sur une passe de Bellingham, mais c'était trop tard. Les Madrilènes sont troisièmes avec trente-trois points, à trois longueurs de Barcelone, et ils retournent sur le terrain mercredi à dix-neuf heures chez la Real Sociedad. Beaucoup mieux pour Paris, qui a battu Lorient deux à zéro : Mayulu ouvre le score sur une passe de Dro Fernández, puis Dembélé double la mise sur un service de Godts. Le PSG reste leader avec vingt-neuf points et joue vendredi à vingt heures quarante-cinq à Toulouse. Et les Bleus, eux, ont battu la Turquie deux à un en novembre, avant de filer en Espagne le vingt-cinq mars."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Banquet du Canon français à Biarritz", "Procès d'Émilie König : l'accusée interrogée", "Sondage présidentielle 2027 à droite et au centre"],
-     "speech": "Dans l'actu, à Biarritz, un grand banquet du Canon français a réuni beaucoup plus de monde que prévu. Au tribunal, le procès d'Émilie König se poursuit, avec l'accusée longuement interrogée. Et côté politique, un sondage sur la présidentielle de deux mille vingt-sept montre que chez les sympathisants de droite et du centre, David Lisnard devance Édouard Philippe."}
+     "lines": ["Real 1-2 Alavés ; Mbappé (passe Bellingham)", "Real 3e, à 3 pts du Barça ; mer. 19h à San Sebastián", "PSG 2-0 Lorient ; 1er, 29 pts ; ven. 20h45 Toulouse", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Pour le foot, le Real a chuté hier soir à domicile, un à deux contre Alavés. Mbappé a réduit l'écart en fin de match sur une passe de Bellingham, mais ça n'a pas suffi. Les Madrilènes sont troisièmes avec trente-trois points, à trois longueurs du Barça, et ils vont chez la Real Sociedad mercredi à dix-neuf heures. Du côté de Paris, victoire tranquille deux à zéro contre Lorient, avec un but de Mayulu servi par Dro Fernández, puis Dembélé sur une offrande de Godts. Le PSG garde la tête avec vingt-neuf points et file à Toulouse vendredi à vingt heures quarante-cinq. Quant aux Bleus, rendez-vous en mars en Espagne, après leur deux à un contre la Turquie."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Législatives en Espagne, crainte d'une percée de l'extrême droite", "Israël : négociations pour un gouvernement d'union", "Sarkozy : décision en appel lundi (Libye)"],
+     "speech": "Dans l'actualité, l'Espagne vote et l'on s'interroge sur une possible entrée de l'extrême droite au gouvernement. En Israël, Nétanyahou et Eisenkot ont commencé à discuter d'un gouvernement d'union nationale. Et en France, la cour d'appel rend lundi sa décision sur le dossier du financement libyen visant Nicolas Sarkozy."}
   ]
 }
