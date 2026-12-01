@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-01T06:01:43+01:00",
+  "generatedAt": "2026-12-01T12:02:05+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["Real 1-2 Alavés, but de Mbappé ; 3e, 33 pts", "Real : mer. 19h00 chez la Real Sociedad", "PSG 2-0 Lorient ; 1er, 29 pts ; ven. 20h45 Toulouse", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Côté foot, le Real a trébuché samedi soir contre Alavés, un à deux. Mbappé a bien réduit l'écart à la soixante-neuvième sur une offrande de Bellingham, mais ça n'a pas suffi. Madrid est troisième avec trente-trois points, six de moins que le Barça, et ça repart mercredi à dix-neuf heures sur le terrain de la Real Sociedad. Paris, lui, a assuré contre Lorient, deux-zéro : Mayulu d'abord, servi par Dro Fernández, puis Dembélé sur une passe de Godts. Le PSG reste en tête avec vingt-neuf points et file à Toulouse vendredi, vingt heures quarante-cinq. Les Bleus, eux, avaient battu la Turquie deux à un mi-novembre, avec un but de Kroupi sur une passe de Cherki, et leur prochain match est en Espagne le vingt-cinq mars."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Sarkozy : procès en appel du financement libyen", "Tondelier ouvre la voie à un retrait en 2027", "Pedro Sánchez se retire de la vie politique"],
-     "speech": "Dans l'actu, le procès en appel du financement libyen de la campagne de Nicolas Sarkozy continue, avec des réquisitions très sévères sur la gravité des faits. Marine Tondelier laisse entendre qu'elle pourrait renoncer à la présidentielle de deux mille vingt-sept. Et en Espagne, Pedro Sánchez annonce qu'il se retire de la vie politique."}
+     "lines": ["Real 1-2 Alavés, Mbappé buteur ; 3e, 33 pts", "Real : mer. 19h00 à la Real Sociedad", "PSG 2-0 Lorient ; 1er, 29 pts ; ven. 20h45 Toulouse", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Du côté du foot, petite soirée ratée pour le Real samedi : défaite deux à un à domicile face à Alavés, malgré le but de Mbappé servi par Bellingham. Madrid est troisième, à six points du Barça, et se déplace mercredi à dix-neuf heures chez la Real Sociedad pour se refaire. Le PSG, lui, a tranquillement battu Lorient deux à zéro, avec des buts de Mayulu et de Dembélé. Il garde la tête du classement avec vingt-neuf points et va à Toulouse vendredi, à vingt heures quarante-cinq. Quant aux Bleus, ils ont gagné deux à un contre la Turquie en novembre, et on les reverra le vingt-cinq mars face à l'Espagne."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Condamnation de Nicolas Sarkozy : la justice passe", "Cure d'austérité annoncée au CNRS", "Vivre au smic : le quotidien de calculs permanents"],
+     "speech": "Pour l'actu, on parle beaucoup de la condamnation de Nicolas Sarkozy, que Le Monde résume par la formule : la justice passe. Côté recherche, le CNRS va devoir se serrer la ceinture avec une cure d'austérité budgétaire annoncée. Et un reportage raconte la vie au smic, entre calculs permanents et peur de l'imprévu."}
   ]
 }
