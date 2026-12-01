@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-30T12:02:00+01:00",
+  "generatedAt": "2026-12-01T06:01:43+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["Real 1-2 Alavés ; Mbappé (passe Bellingham)", "Real 3e, 6 pts derrière Barcelone ; mer. 19h", "PSG 2-0 Lorient, leader ; ven. 20h45 à Toulouse", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Petite déception au Real : ils ont perdu un à deux à domicile contre Alavés, malgré un but de Mbappé sur une passe de Bellingham. Ils restent troisièmes avec trente-trois points, à six longueurs de Barcelone, et ils se déplacent mercredi à dix-neuf heures chez la Real Sociedad. Du côté de Paris, victoire tranquille deux à zéro contre Lorient : Mayulu a ouvert le score sur une passe de Dro Fernández, et Dembélé a doublé la mise, servi par Godts. Le PSG garde la première place avec vingt-neuf points, et c'est Toulouse vendredi à vingt heures quarante-cinq. Quant aux Bleus, ils s'étaient imposés deux à un face à la Turquie, et leur prochain rendez-vous est en Espagne le vingt-cinq mars."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Rima Hassan condamnée avec sursis", "Espagne : la droite gagne les législatives", "Sarkozy : décision de la cour d'appel"],
-     "speech": "Pour les infos : l'eurodéputée Rima Hassan a été condamnée à six mois de prison avec sursis, sans inéligibilité. En Espagne, la droite remporte les élections législatives, et Alberto Núñez Feijóo devient le probable futur Premier ministre. Et à Paris, la cour d'appel rend sa décision dans le procès du financement libyen concernant Nicolas Sarkozy."}
+     "lines": ["Real 1-2 Alavés, but de Mbappé ; 3e, 33 pts", "Real : mer. 19h00 chez la Real Sociedad", "PSG 2-0 Lorient ; 1er, 29 pts ; ven. 20h45 Toulouse", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Côté foot, le Real a trébuché samedi soir contre Alavés, un à deux. Mbappé a bien réduit l'écart à la soixante-neuvième sur une offrande de Bellingham, mais ça n'a pas suffi. Madrid est troisième avec trente-trois points, six de moins que le Barça, et ça repart mercredi à dix-neuf heures sur le terrain de la Real Sociedad. Paris, lui, a assuré contre Lorient, deux-zéro : Mayulu d'abord, servi par Dro Fernández, puis Dembélé sur une passe de Godts. Le PSG reste en tête avec vingt-neuf points et file à Toulouse vendredi, vingt heures quarante-cinq. Les Bleus, eux, avaient battu la Turquie deux à un mi-novembre, avec un but de Kroupi sur une passe de Cherki, et leur prochain match est en Espagne le vingt-cinq mars."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Sarkozy : procès en appel du financement libyen", "Tondelier ouvre la voie à un retrait en 2027", "Pedro Sánchez se retire de la vie politique"],
+     "speech": "Dans l'actu, le procès en appel du financement libyen de la campagne de Nicolas Sarkozy continue, avec des réquisitions très sévères sur la gravité des faits. Marine Tondelier laisse entendre qu'elle pourrait renoncer à la présidentielle de deux mille vingt-sept. Et en Espagne, Pedro Sánchez annonce qu'il se retire de la vie politique."}
   ]
 }
