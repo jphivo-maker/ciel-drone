@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-01T12:02:05+01:00",
+  "generatedAt": "2026-12-02T06:01:31+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["Real 1-2 Alavés, Mbappé buteur ; 3e, 33 pts", "Real : mer. 19h00 à la Real Sociedad", "PSG 2-0 Lorient ; 1er, 29 pts ; ven. 20h45 Toulouse", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Du côté du foot, petite soirée ratée pour le Real samedi : défaite deux à un à domicile face à Alavés, malgré le but de Mbappé servi par Bellingham. Madrid est troisième, à six points du Barça, et se déplace mercredi à dix-neuf heures chez la Real Sociedad pour se refaire. Le PSG, lui, a tranquillement battu Lorient deux à zéro, avec des buts de Mayulu et de Dembélé. Il garde la tête du classement avec vingt-neuf points et va à Toulouse vendredi, à vingt heures quarante-cinq. Quant aux Bleus, ils ont gagné deux à un contre la Turquie en novembre, et on les reverra le vingt-cinq mars face à l'Espagne."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Condamnation de Nicolas Sarkozy : la justice passe", "Cure d'austérité annoncée au CNRS", "Vivre au smic : le quotidien de calculs permanents"],
-     "speech": "Pour l'actu, on parle beaucoup de la condamnation de Nicolas Sarkozy, que Le Monde résume par la formule : la justice passe. Côté recherche, le CNRS va devoir se serrer la ceinture avec une cure d'austérité budgétaire annoncée. Et un reportage raconte la vie au smic, entre calculs permanents et peur de l'imprévu."}
+     "lines": ["Real 1-2 Alavés ; 3e, 6 pts derrière le Barça", "Real : ce soir 19h00 à la Real Sociedad", "PSG 2-0 Lorient ; ven. 20h45 à Toulouse", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Pour le foot, ce soir c'est jour de match pour le Real : coup d'envoi à dix-neuf heures chez la Real Sociedad. Ils veulent vite oublier la défaite à domicile contre Alavés, un-deux, où Bellingham avait servi Mbappé pour l'unique but. Madrid est troisième, six points derrière le Barça. Côté parisien, Lorient a pris deux à zéro, avec Mayulu lancé par Dro Fernández, puis Dembélé sur une offrande de Godts. Le PSG est toujours leader et file à Toulouse vendredi à vingt heures quarante-cinq. Et pour les Bleus, victoire deux à un contre la Turquie en novembre, avec un but de Kroupi sur une passe de Cherki. Prochain rendez-vous le vingt-cinq mars, en Espagne."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Sarkozy-Kadhafi : les extraits de l'arrêt", "5,6 millions de pauvres en France, +50% en 20 ans", "Présidentielle 2027 : nouveau sondage à droite"],
+     "speech": "Côté actualité, la cour d'appel a rendu son arrêt dans l'affaire Sarkozy-Kadhafi, et les principaux extraits sont publiés. Une étude montre aussi que la France compte cinq millions six cent mille personnes pauvres, presque la moitié de plus qu'il y a vingt ans. Et pour la présidentielle de deux mille vingt-sept, un nouveau sondage s'intéresse à une union de la droite et du centre."}
   ]
 }
