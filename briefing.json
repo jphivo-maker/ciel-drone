@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-02T12:01:57+01:00",
+  "generatedAt": "2026-12-03T06:01:43+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["Real 1-2 Alavés ; 3e, à 6 pts du Barça", "Real : ce soir 19h à la Real Sociedad", "PSG 2-0 Lorient ; ven. 20h45 à Toulouse", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Alors, le foot. Ce soir à dix-neuf heures, le Real se déplace chez la Real Sociedad, et il a une revanche à prendre après sa défaite un-deux contre Alavés, malgré un but de Mbappé servi par Bellingham. Madrid est troisième avec trente-trois points, le Barça est devant avec trente-neuf. Le PSG, lui, reste en tête avec vingt-neuf points après son deux-zéro contre Lorient : Mayulu a ouvert le score, Dembélé a doublé sur une passe de Godts. Prochaine sortie à Toulouse vendredi, vingt heures quarante-cinq. Et les Bleus ont battu la Turquie deux à un, avec Kroupi qui conclut après une passe de Cherki. Rendez-vous en Espagne le vingt-cinq mars."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Lecornu évoque une loi spéciale pour le budget", "Présidentielle 2027 : la droite cherche son candidat", "Un test génétique d'embryons en débat au Parlement"],
-     "speech": "Côté actus, le Premier ministre Sébastien Lecornu ouvre la porte à une loi spéciale pour garantir un budget avant Noël, avec un déficit visé à cinq pour cent. La présidentielle de deux mille vingt-sept occupe aussi le terrain, notamment à droite, où on cherche encore une candidature unique. Et une proposition de loi voudrait autoriser en France un test génétique des embryons."}
+     "lines": ["Real 4-0 Real Sociedad ; 2e, à 6 pts du Barça", "Real : dim. 16h15 à l'Athletic Club", "PSG : ven. 20h45 à Toulouse ; leader, 29 pts", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Le Real a fait le ménage à Saint-Sébastien : quatre-zéro contre la Real Sociedad. Camavinga ouvre le score, Rüdiger double de la tête, et Güler plante un coup franc avant de servir Vinícius pour le quatrième. Ça fait une soirée de folie pour Arda Güler. Madrid est deuxième avec trente-six points, à six du Barça, et jouera dimanche à seize heures quinze sur la pelouse de l'Athletic Club. Pour le PSG, rendez-vous vendredi à vingt heures quarante-cinq à Toulouse, avec la place de leader et vingt-neuf points à défendre. Et chez les Bleus, la dernière victoire remonte à la Turquie, deux à un, avec Kroupi qui conclut sur un service de Cherki. Prochain match en Espagne, le vingt-cinq mars."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Présidentielle 2027 : le camp Philippe se fissure", "Crans-Montana : le combat des rescapés", "Macron sûr de battre Le Pen en 2027 ?"],
+     "speech": "Côté actus, la présidentielle de deux mille vingt-sept reste au centre du jeu : le camp d'Édouard Philippe montre des signes de fissure, pendant que Marine Le Pen réagit aux propos d'Emmanuel Macron, qui se dit certain de pouvoir la battre. Et près d'un an après l'incendie de Crans-Montana, des rescapés racontent leur long chemin pour se reconstruire."}
   ]
 }
