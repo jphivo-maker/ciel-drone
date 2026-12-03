@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-03T06:01:43+01:00",
+  "generatedAt": "2026-12-03T12:02:30+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["Real 4-0 Real Sociedad ; 2e, à 6 pts du Barça", "Real : dim. 16h15 à l'Athletic Club", "PSG : ven. 20h45 à Toulouse ; leader, 29 pts", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Le Real a fait le ménage à Saint-Sébastien : quatre-zéro contre la Real Sociedad. Camavinga ouvre le score, Rüdiger double de la tête, et Güler plante un coup franc avant de servir Vinícius pour le quatrième. Ça fait une soirée de folie pour Arda Güler. Madrid est deuxième avec trente-six points, à six du Barça, et jouera dimanche à seize heures quinze sur la pelouse de l'Athletic Club. Pour le PSG, rendez-vous vendredi à vingt heures quarante-cinq à Toulouse, avec la place de leader et vingt-neuf points à défendre. Et chez les Bleus, la dernière victoire remonte à la Turquie, deux à un, avec Kroupi qui conclut sur un service de Cherki. Prochain match en Espagne, le vingt-cinq mars."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Présidentielle 2027 : le camp Philippe se fissure", "Crans-Montana : le combat des rescapés", "Macron sûr de battre Le Pen en 2027 ?"],
-     "speech": "Côté actus, la présidentielle de deux mille vingt-sept reste au centre du jeu : le camp d'Édouard Philippe montre des signes de fissure, pendant que Marine Le Pen réagit aux propos d'Emmanuel Macron, qui se dit certain de pouvoir la battre. Et près d'un an après l'incendie de Crans-Montana, des rescapés racontent leur long chemin pour se reconstruire."}
+     "lines": ["Real 4-0 Real Sociedad ; 2e, 36 pts", "Real : dim. 16h15 à l'Athletic Club", "PSG : ven. 20h45 à Toulouse ; 1er, 29 pts", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Mardi soir, le Real a tranquillement plié l'affaire chez la Real Sociedad, quatre à zéro. Camavinga ouvre le score, Rüdiger double de la tête, puis Güler enchaîne avec un coup franc et une passe pour Vinícius. Madrid reste deuxième avec trente-six points, six de moins que Barcelone, et se déplace dimanche à seize heures quinze chez l'Athletic Club. Le PSG est toujours en tête avec vingt-neuf points, après son deux à zéro contre Lorient, un but de Mayulu et un de Dembélé sur une offrande de Godts. Prochaine sortie vendredi à vingt heures quarante-cinq à Toulouse. Les Bleus, eux, restent sur une victoire deux à un contre la Turquie, et retrouvent l'Espagne le vingt-cinq mars."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Présidentielle : Le Pen et la Palestine", "Macron se dit capable de battre Le Pen", "Lisnard : « il se passe quelque chose »"],
+     "speech": "Dans l'actualité, tout tourne autour de la présidentielle de deux mille vingt-sept. Marine Le Pen annonce qu'elle reviendrait sur la reconnaissance d'un État de Palestine si elle était élue. Emmanuel Macron affirme qu'il pourrait la battre à nouveau s'il avait le droit de se représenter. Et on s'interroge sur la dynamique autour de Lisnard."}
   ]
 }
