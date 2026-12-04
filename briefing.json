@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-04T06:01:30+01:00",
+  "generatedAt": "2026-12-04T12:01:20+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["PSG : ce soir 20h45 à Toulouse ; 1er, 29 pts", "PSG a battu Lorient 2-0 (Mayulu, Dembélé)", "Real : 4-0 à Saint-Sébastien ; dim. 16h15", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Ce soir, gros rendez-vous pour le PSG : coup d'envoi à vingt heures quarante-cinq sur la pelouse de Toulouse. Paris arrive en tête du championnat avec vingt-neuf points, et sur un succès deux à zéro contre Lorient, avec Mayulu qui ouvre le score et Dembélé qui finit le travail après une passe de Godts. Côté Real, belle démonstration à la Real Sociedad : quatre à zéro, et Güler a été partout, un coup franc, une passe pour Rüdiger et une autre pour Vinícius. Madrid est deuxième, à six points de Barcelone, et joue dimanche à seize heures quinze contre l'Athletic Club. Pour les Bleus, rendez-vous le vingt-cinq mars en Espagne, après leur victoire deux à un contre la Turquie."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Présidentielle 2027 : sondage sur le front républicain", "Logement : pas d'accord entre députés et sénateurs", "Philippe tacle Macron"],
-     "speech": "Côté actualité, un nouveau sondage sur la présidentielle de deux mille vingt-sept suggère que le rejet du Rassemblement national progresse. Au Parlement, députés et sénateurs n'ont pas réussi à s'entendre sur le projet de loi relance logement. Et Édouard Philippe a lancé une petite pique à Emmanuel Macron qui fait pas mal parler."}
+     "lines": ["PSG : ce soir 20h45 à Toulouse ; 1er, 29 pts", "PSG 2-0 Lorient (Mayulu, Dembélé)", "Real : 4-0 Sociedad ; Athletic dim. 16h15", "Bleus : 2-1 Turquie (Kroupi) ; Espagne 25 mars"],
+     "speech": "Pour le foot, commençons par le Real : quatre-zéro sur la pelouse de la Real Sociedad, avec un but de Camavinga, une tête de Rüdiger, un coup franc de Güler et la cerise de Vinícius. Madrid est deuxième, six points derrière Barcelone, et retrouve l'Athletic Club dimanche à seize heures quinze. Le PSG, lui, est en tête avec vingt-neuf points et se déplace à Toulouse ce soir à vingt heures quarante-cinq, après son deux-zéro contre Lorient, Mayulu et Dembélé aux buts. Quant aux Bleus, ils ont battu la Turquie deux à un grâce à Kroupi, lancé par Cherki, et on les reverra le vingt-cinq mars en Espagne."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["El Niño : les inquiétudes des scientifiques", "Bardella chahuté en Guadeloupe, plaintes annoncées", "Téléthon : l'histoire de Joseph, 6 ans"],
+     "speech": "Dans l'actualité, les climatologues s'inquiètent de l'épisode d'El Niño qui s'annonce, comparé à un Godzilla climatique. En Guadeloupe, Jordan Bardella a été chahuté lors de son déplacement et annonce déposer des plaintes. Et pour finir sur une note plus douce, Téléthon oblige, le témoignage de Joseph, six ans, qui espère beaucoup de la recherche."}
   ]
 }
