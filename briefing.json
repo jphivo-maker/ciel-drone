@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-05T06:01:09+01:00",
+  "generatedAt": "2026-12-05T12:01:15+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["PSG 2-0 Toulouse ; 1er, 32 pts ; Aston Villa mar. 21h", "Real : 4-0 Sociedad ; 2e, Athletic dim. 16h15", "Güler : 1 but, 2 passes décisives pour le Real", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Côté foot, le Real a fait le job à la Real Sociedad : quatre-zéro, avec Camavinga, Rüdiger de la tête, Vinícius, et surtout Arda Güler, qui met un coup franc et offre deux passes décisives. Madrid est deuxième avec trente-six points, à six longueurs de Barcelone, et file à l'Athletic Club dimanche à seize heures quinze. Le PSG a gagné deux-zéro à Toulouse, un but contre son camp puis une volée de Ferran Torres sur une passe de Nuno Mendes. Paris reste leader avec trente-deux points et jouera mardi soir à vingt et une heures à Aston Villa en Ligue des champions. Les Bleus, eux, ont battu la Turquie deux à un en novembre, et ils retrouvent l'Espagne le vingt-cinq mars."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Sarkozy réagit après sa condamnation en appel", "Russie : incendie sur un site nucléaire, 5 morts", "Hommage à Malik Oussekine, 40 ans après"],
-     "speech": "Dans l'actualité, Nicolas Sarkozy s'exprime pour la première fois quatre jours après sa condamnation en appel. En Russie, un incendie sur un site nucléaire a fait cinq morts. Et à Paris, un hommage va être rendu à Malik Oussekine, quarante ans après sa mort."}
+     "lines": ["PSG 2-0 Toulouse ; 1er, 32 pts ; Villa mar. 21h", "Real : 4-0 Sociedad ; 2e à 6 pts du Barça", "Torres (passe de Nuno Mendes) pour le PSG", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Pour le foot, gros match du Real sur la pelouse de la Real Sociedad : quatre à zéro, avec Camavinga pour ouvrir le score, un but de la tête de Rüdiger, puis Güler qui score sur coup franc avant de servir Vinícius pour le dernier. Ça fait deux passes décisives pour lui, pas mal. Madrid est deuxième avec trente-six points, six de moins que Barcelone, et se déplace à Bilbao dimanche à seize heures quinze. Côté Paris, victoire deux à zéro à Toulouse, avec un csc en début de match puis une jolie volée de Ferran Torres servie par Nuno Mendes. Le PSG garde la tête avec trente-deux points et file à Aston Villa mardi à vingt et une heures en Ligue des champions. Et pour les Bleus, rendez-vous le vingt-cinq mars en Espagne, après leur succès deux à un contre la Turquie."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Sarkozy réagit après sa condamnation en appel", "Trump nomme Mike Waltz porte-parole", "Pilote de F-16 secouru près du détroit d'Ormuz"],
+     "speech": "Côté actus, Nicolas Sarkozy a réagi pour la première fois, quatre jours après sa condamnation en appel. Aux États-Unis, Donald Trump a nommé Mike Waltz porte-parole de la Maison Blanche. Et un pilote américain de F-16 a été secouru après un crash près du détroit d'Ormuz."}
   ]
 }
