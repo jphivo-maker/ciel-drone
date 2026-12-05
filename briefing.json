@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-04T12:01:20+01:00",
+  "generatedAt": "2026-12-05T06:01:09+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["PSG : ce soir 20h45 à Toulouse ; 1er, 29 pts", "PSG 2-0 Lorient (Mayulu, Dembélé)", "Real : 4-0 Sociedad ; Athletic dim. 16h15", "Bleus : 2-1 Turquie (Kroupi) ; Espagne 25 mars"],
-     "speech": "Pour le foot, commençons par le Real : quatre-zéro sur la pelouse de la Real Sociedad, avec un but de Camavinga, une tête de Rüdiger, un coup franc de Güler et la cerise de Vinícius. Madrid est deuxième, six points derrière Barcelone, et retrouve l'Athletic Club dimanche à seize heures quinze. Le PSG, lui, est en tête avec vingt-neuf points et se déplace à Toulouse ce soir à vingt heures quarante-cinq, après son deux-zéro contre Lorient, Mayulu et Dembélé aux buts. Quant aux Bleus, ils ont battu la Turquie deux à un grâce à Kroupi, lancé par Cherki, et on les reverra le vingt-cinq mars en Espagne."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["El Niño : les inquiétudes des scientifiques", "Bardella chahuté en Guadeloupe, plaintes annoncées", "Téléthon : l'histoire de Joseph, 6 ans"],
-     "speech": "Dans l'actualité, les climatologues s'inquiètent de l'épisode d'El Niño qui s'annonce, comparé à un Godzilla climatique. En Guadeloupe, Jordan Bardella a été chahuté lors de son déplacement et annonce déposer des plaintes. Et pour finir sur une note plus douce, Téléthon oblige, le témoignage de Joseph, six ans, qui espère beaucoup de la recherche."}
+     "lines": ["PSG 2-0 Toulouse ; 1er, 32 pts ; Aston Villa mar. 21h", "Real : 4-0 Sociedad ; 2e, Athletic dim. 16h15", "Güler : 1 but, 2 passes décisives pour le Real", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
+     "speech": "Côté foot, le Real a fait le job à la Real Sociedad : quatre-zéro, avec Camavinga, Rüdiger de la tête, Vinícius, et surtout Arda Güler, qui met un coup franc et offre deux passes décisives. Madrid est deuxième avec trente-six points, à six longueurs de Barcelone, et file à l'Athletic Club dimanche à seize heures quinze. Le PSG a gagné deux-zéro à Toulouse, un but contre son camp puis une volée de Ferran Torres sur une passe de Nuno Mendes. Paris reste leader avec trente-deux points et jouera mardi soir à vingt et une heures à Aston Villa en Ligue des champions. Les Bleus, eux, ont battu la Turquie deux à un en novembre, et ils retrouvent l'Espagne le vingt-cinq mars."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Sarkozy réagit après sa condamnation en appel", "Russie : incendie sur un site nucléaire, 5 morts", "Hommage à Malik Oussekine, 40 ans après"],
+     "speech": "Dans l'actualité, Nicolas Sarkozy s'exprime pour la première fois quatre jours après sa condamnation en appel. En Russie, un incendie sur un site nucléaire a fait cinq morts. Et à Paris, un hommage va être rendu à Malik Oussekine, quarante ans après sa mort."}
   ]
 }
