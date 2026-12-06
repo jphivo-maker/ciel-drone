@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-05T12:01:15+01:00",
+  "generatedAt": "2026-12-06T06:01:05+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["PSG 2-0 Toulouse ; 1er, 32 pts ; Villa mar. 21h", "Real : 4-0 Sociedad ; 2e à 6 pts du Barça", "Torres (passe de Nuno Mendes) pour le PSG", "Bleus : 2-1 Turquie ; Espagne le 25 mars"],
-     "speech": "Pour le foot, gros match du Real sur la pelouse de la Real Sociedad : quatre à zéro, avec Camavinga pour ouvrir le score, un but de la tête de Rüdiger, puis Güler qui score sur coup franc avant de servir Vinícius pour le dernier. Ça fait deux passes décisives pour lui, pas mal. Madrid est deuxième avec trente-six points, six de moins que Barcelone, et se déplace à Bilbao dimanche à seize heures quinze. Côté Paris, victoire deux à zéro à Toulouse, avec un csc en début de match puis une jolie volée de Ferran Torres servie par Nuno Mendes. Le PSG garde la tête avec trente-deux points et file à Aston Villa mardi à vingt et une heures en Ligue des champions. Et pour les Bleus, rendez-vous le vingt-cinq mars en Espagne, après leur succès deux à un contre la Turquie."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Sarkozy réagit après sa condamnation en appel", "Trump nomme Mike Waltz porte-parole", "Pilote de F-16 secouru près du détroit d'Ormuz"],
-     "speech": "Côté actus, Nicolas Sarkozy a réagi pour la première fois, quatre jours après sa condamnation en appel. Aux États-Unis, Donald Trump a nommé Mike Waltz porte-parole de la Maison Blanche. Et un pilote américain de F-16 a été secouru après un crash près du détroit d'Ormuz."}
+     "lines": ["Real : 4-0 Sociedad ; 2e, 9 pts du Barça", "Real à Bilbao aujourd'hui à 16h15", "PSG : 2-0 Toulouse ; 1er, 32 pts", "PSG à Aston Villa mardi 21h ; Bleus le 25 mars"],
+     "speech": "Passons au foot. Le Real est reparti de San Sébastien avec un quatre-zéro, et Arda Güler a été partout : une passe pour Rüdiger, un coup franc dans la lucarne, puis une passe pour Vinícius. Madrid est deuxième avec trente-six points, neuf de moins que Barcelone, et joue cet après-midi à Bilbao à seize heures quinze. Pour Paris, la soirée à Toulouse s'est réglée vite, deux-zéro, avec un but contre son camp puis une volée de Ferran Torres sur un service de Nuno Mendes. Le PSG est toujours en tête avec trente-deux points, et il file à Aston Villa mardi à vingt et une heures. Les Bleus, eux, attendent le vingt-cinq mars pour affronter l'Espagne."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Téléthon ce week-end : astuce sur les dons", "Nidal Hasan fusillé par l'armée américaine", "Andreas Malm : retour en France refusé"],
+     "speech": "Dans l'actualité, c'est le week-end du Téléthon, et on rappelle qu'un don de cinquante euros ne coûte que dix-sept euros après déduction fiscale, à une condition. Aux États-Unis, Nidal Hasan, l'auteur d'un attentat, a été exécuté par l'armée, une première depuis plus de quatre-vingts ans. Et en France, la justice a refusé que l'universitaire suédois Andreas Malm revienne sur le territoire après son expulsion."}
   ]
 }
