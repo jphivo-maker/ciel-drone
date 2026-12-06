@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-06T06:01:05+01:00",
+  "generatedAt": "2026-12-06T12:01:07+01:00",
   "sections": [
     {"id": "fortnite", "icon": "🎮", "title": "Tes maps Fortnite", "lines": ["Stats indisponibles pour le moment"], "speech": ""},
     {"id": "foot", "icon": "⚽", "title": "Foot",
-     "lines": ["Real : 4-0 Sociedad ; 2e, 9 pts du Barça", "Real à Bilbao aujourd'hui à 16h15", "PSG : 2-0 Toulouse ; 1er, 32 pts", "PSG à Aston Villa mardi 21h ; Bleus le 25 mars"],
-     "speech": "Passons au foot. Le Real est reparti de San Sébastien avec un quatre-zéro, et Arda Güler a été partout : une passe pour Rüdiger, un coup franc dans la lucarne, puis une passe pour Vinícius. Madrid est deuxième avec trente-six points, neuf de moins que Barcelone, et joue cet après-midi à Bilbao à seize heures quinze. Pour Paris, la soirée à Toulouse s'est réglée vite, deux-zéro, avec un but contre son camp puis une volée de Ferran Torres sur un service de Nuno Mendes. Le PSG est toujours en tête avec trente-deux points, et il file à Aston Villa mardi à vingt et une heures. Les Bleus, eux, attendent le vingt-cinq mars pour affronter l'Espagne."},
-    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Téléthon ce week-end : astuce sur les dons", "Nidal Hasan fusillé par l'armée américaine", "Andreas Malm : retour en France refusé"],
-     "speech": "Dans l'actualité, c'est le week-end du Téléthon, et on rappelle qu'un don de cinquante euros ne coûte que dix-sept euros après déduction fiscale, à une condition. Aux États-Unis, Nidal Hasan, l'auteur d'un attentat, a été exécuté par l'armée, une première depuis plus de quatre-vingts ans. Et en France, la justice a refusé que l'universitaire suédois Andreas Malm revienne sur le territoire après son expulsion."}
+     "lines": ["Real : 4-0 à San Sébastien ; 2e, 36 pts", "Real à Bilbao aujourd'hui à 16h15", "PSG : 2-0 à Toulouse ; 1er, 32 pts", "PSG à Aston Villa lundi 21h ; Bleus le 25 mars"],
+     "speech": "Côté foot, le Real a gagné quatre à zéro chez la Real Sociedad. Camavinga ouvre le score sur une passe de Diomande, Rüdiger place une tête sur un service de Güler, puis Güler marque lui-même sur coup franc et offre le dernier but à Vinícius. Madrid est deuxième avec trente-six points, neuf derrière Barcelone, et se déplace à Bilbao cet après-midi à seize heures quinze. Pour le PSG, victoire deux-zéro à Toulouse : un but contre son camp de McKenzie, puis une volée de Ferran Torres sur une passe de Nuno Mendes. Paris reste leader avec trente-deux points et reçoit lundi soir un gros morceau, Aston Villa, en Ligue des champions, à vingt et une heures. Les Bleus, eux, retrouvent l'Espagne le vingt-cinq mars."},
+    {"id": "actus", "icon": "📰", "title": "Actus", "lines": ["Téléthon 2026 : 83,8 millions d'euros promis", "Présidentielle 2027 : la campagne s'installe", "Meloni de retour à la fête de son parti"],
+     "speech": "Pour les infos : le Téléthon vient de se terminer avec quatre-vingt-trois millions huit cent mille euros de promesses de dons. Côté politique, la présidentielle de deux mille vingt-sept occupe déjà le terrain, avec des débats sur les candidats à gauche comme à droite. Et en Italie, Giorgia Meloni est revenue à la grande fête annuelle de son parti."}
   ]
 }
