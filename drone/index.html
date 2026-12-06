@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CielDrone</title>
+<meta name="description" content="Préparation de vol drone : zones de restriction DGAC, zones naturelles, météo et check-list prévol.">
+<meta name="theme-color" content="#0b3d5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CielDrone">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- CARTE -->
+  <section id="v-map" class="view on">
+    <div id="map"></div>
+    <header class="topbar">
+      <form id="search" class="search" autocomplete="off">
+        <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Adresse, commune, lieu…" enterkeyhint="search" aria-label="Rechercher un lieu">
+      </form>
+      <ul id="results" class="results" hidden></ul>
+    </header>
+    <div class="fabs">
+      <button class="fab" id="b-layers" aria-label="Couches"><svg viewBox="0 0 24 24" class="ic"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></button>
+      <button class="fab" id="b-draw" aria-label="Tracer une zone de mission"><svg viewBox="0 0 24 24" class="ic"><path d="M5 19 4 7l9-3 7 9-6 6H5Z"/><circle cx="4" cy="7" r="1.6"/><circle cx="13" cy="4" r="1.6"/><circle cx="20" cy="13" r="1.6"/></svg></button>
+      <button class="fab" id="b-locate" aria-label="Me localiser"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    </div>
+    <div id="drawbar" class="drawbar" hidden>
+      <span id="draw-hint">Touchez la carte pour poser les sommets de la zone</span>
+      <div class="row">
+        <button class="btn ghost" id="d-undo">Annuler</button>
+        <button class="btn ghost" id="d-cancel">Quitter</button>
+        <button class="btn" id="d-done">Analyser</button>
+      </div>
+    </div>
+    <div id="hint" class="hint">Touchez un point de la carte pour connaître la hauteur de vol autorisée</div>
+
+    <!-- Panneau couches -->
+    <aside id="layers" class="sheet" hidden>
+      <div class="grab"></div>
+      <div class="sheet-h"><h2>Cartes et couches</h2><button class="x" data-close="layers" aria-label="Fermer">×</button></div>
+      <div class="sheet-b" id="layers-b"></div>
+    </aside>
+
+    <!-- Panneau analyse -->
+    <aside id="info" class="sheet" hidden>
+      <div class="grab"></div>
+      <div class="sheet-h"><h2 id="info-t">Analyse</h2><button class="x" data-close="info" aria-label="Fermer">×</button></div>
+      <div class="sheet-b" id="info-b"></div>
+    </aside>
+  </section>
+
+  <!-- PRÉVOL -->
+  <section id="v-pre" class="view">
+    <div class="page">
+      <h1>Prévol</h1>
+      <p class="lead">Check-list avant chaque vol. Elle se remet à zéro avec le bouton en bas.</p>
+      <div id="checklist"></div>
+      <label class="field"><span>Notes de vol</span><textarea id="pre-notes" rows="4" placeholder="Pilote, télépilote observateur, numéro de notification, contacts…"></textarea></label>
+      <button class="btn ghost wide" id="pre-reset">Remettre la check-list à zéro</button>
+      <p class="small">Rappel : catégorie ouverte, 120 m maximum au-dessus du sol, drone toujours à vue, jamais au-dessus de personnes rassemblées. Vérifiez toujours la réglementation à jour sur le site du ministère (Alphatango, arrêté « espace »).</p>
+    </div>
+  </section>
+
+  <!-- MISSIONS -->
+  <section id="v-mis" class="view">
+    <div class="page">
+      <h1>Missions</h1>
+      <p class="lead">Les points et zones analysés que vous enregistrez. Stockés uniquement sur ce téléphone.</p>
+      <div id="missions"></div>
+      <button class="btn ghost wide" id="m-export">Copier toutes les missions (GeoJSON)</button>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button data-v="v-map" class="on"><svg viewBox="0 0 24 24" class="ic"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z"/><path d="M9 4v14M15 6v14"/></svg>Carte</button>
+    <button data-v="v-pre"><svg viewBox="0 0 24 24" class="ic"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg>Prévol</button>
+    <button data-v="v-mis"><svg viewBox="0 0 24 24" class="ic"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Missions</button>
+  </nav>
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
