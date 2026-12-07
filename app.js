@@ -467,7 +467,7 @@ function showView(id) {
 }
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) showView(b.dataset.v); });
 const HASH = { carte: 'v-map', prevol: 'v-pre', demande: 'v-req', missions: 'v-mis' };
-setTimeout(() => { const v = HASH[location.hash.slice(1)]; if (v) { showView(v); if (v === 'v-req') document.querySelector('.tabs [data-v="v-req"]').click(); } }, 0);
+setTimeout(() => { if (location.hash === '#ici') { showView('v-map'); $('#b-locate').click(); return; } const v = HASH[location.hash.slice(1)]; if (v) { showView(v); if (v === 'v-req') document.querySelector('.tabs [data-v="v-req"]').click(); } }, 0);
 
 renderCheck(); renderMissions(); renderLayers();
 window.CD = { calc, concerned, esc, store, toast, showView, fmtArea, fmtKm, heightOf, refAlt, ceiling, missions: () => missions, saveMissions: () => store.set('missions', missions) };
