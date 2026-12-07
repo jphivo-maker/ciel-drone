@@ -41,13 +41,55 @@ const NATURE = [
   { t: 'patrinat_pnr:pnr', n: 'Parc naturel régional' }
 ];
 
-async function wfs(type, props, wkt) {
+async function wfs(type, props, wkt, gcol = 'geom', full = false, extra = '') {
   const p = new URLSearchParams({ SERVICE: 'WFS', VERSION: '2.0.0', REQUEST: 'GetFeature', TYPENAMES: type,
-    OUTPUTFORMAT: 'application/json', PROPERTYNAME: props, COUNT: '80', CQL_FILTER: `INTERSECTS(geom,SRID=4326;${wkt})` });
+    OUTPUTFORMAT: 'application/json', PROPERTYNAME: props, COUNT: '80', CQL_FILTER: `INTERSECTS(${gcol},SRID=4326;${wkt})${extra}` });
   const r = await fetch(`${GP}/wfs/ows?${p}`);
   if (!r.ok) throw new Error('WFS ' + r.status);
   const j = await r.json();
-  return (j.features || []).map(f => f.properties || {});
+  return (j.features || []).map(f => full ? f : (f.properties || {}));
+}
+const toRad = d => d * Math.PI / 180;
+function dist(a, b) { // km entre {lat,lng}
+  const dl = toRad(b.lat - a.lat), dg = toRad(b.lng - a.lng);
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dg / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+function bearing(from, to) {
+  const y = Math.sin(toRad(to.lng - from.lng)) * Math.cos(toRad(to.lat));
+  const x = Math.cos(toRad(from.lat)) * Math.sin(toRad(to.lat)) - Math.sin(toRad(from.lat)) * Math.cos(toRad(to.lat)) * Math.cos(toRad(to.lng - from.lng));
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+const fmtKm = d => d < 1 ? Math.round(d * 1000) + ' m' : d.toFixed(1).replace('.', ',') + ' km';
+// Aérodromes proches (BD TOPO IGN, source SIA)
+async function aerodromes(a) {
+  const c = a.center, d = 0.3;
+  const bb = `POLYGON((${c.lng - d} ${c.lat - d},${c.lng + d} ${c.lat - d},${c.lng + d} ${c.lat + d},${c.lng - d} ${c.lat + d},${c.lng - d} ${c.lat - d}))`;
+  const fs = await wfs('BDTOPO_V3:aerodrome', 'toponyme,nature,categorie,code_icao,altitude,usage,etat_de_l_objet,geometrie', bb, 'geometrie', true, " AND etat_de_l_objet='En service'");
+  const pts = a.ring ? a.ring.map(r => ({ lat: r[1], lng: r[0] })) : [c];
+  return fs.map(f => {
+    let ring = f.geometry?.coordinates; while (Array.isArray(ring?.[0]?.[0])) ring = ring[0];
+    const ctr = ring ? { lng: ring.reduce((s, x) => s + x[0], 0) / ring.length, lat: ring.reduce((s, x) => s + x[1], 0) / ring.length } : c;
+    const p = f.properties; const km = Math.min(...pts.map(x => dist(x, ctr)));
+    return { nom: p.toponyme || (p.nature === 'Héliport' ? 'Héliport' : 'Aérodrome'), nature: p.nature, icao: p.code_icao || '', alt: p.altitude, usage: p.usage, km, cap: Math.round(bearing(ctr, c)), lat: ctr.lat, lng: ctr.lng };
+  }).filter(x => x.nature === 'Héliport' ? x.km <= 5 : x.km <= 25).sort((x, y) => (y.icao ? 1 : 0) - (x.icao ? 1 : 0) || x.km - y.km)
+    .filter((x, i, arr) => { const k = n => n.toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); return arr.findIndex(y => k(y.nom) === k(x.nom) && y.nature !== 'Héliport') === i || x.nature === 'Héliport'; })
+    .sort((x, y) => x.km - y.km).slice(0, 5);
+}
+// Altitude du sol (IGN RGE ALTI)
+async function ground(a) {
+  const pts = (a.ring ? a.ring.slice(0, -1).map(r => ({ lng: r[0], lat: r[1] })) : []).concat([a.center]).slice(0, 60);
+  const p = `lon=${pts.map(x => x.lng.toFixed(6)).join('|')}&lat=${pts.map(x => x.lat.toFixed(6)).join('|')}&resource=ign_rge_alti_wld&zonly=true`;
+  const j = await fetch(`${GP}/altimetrie/1.0/calcul/alti/rest/elevation.json?${p}`).then(r => r.json());
+  const e = (j.elevations || []).filter(v => v > -500);
+  if (!e.length) return null;
+  return { centre: Math.round(e[e.length - 1]), min: Math.round(Math.min(...e)), max: Math.round(Math.max(...e)) };
+}
+// Commune et département (ADMIN EXPRESS IGN)
+async function place(a) {
+  const w = `POINT(${a.center.lng.toFixed(6)} ${a.center.lat.toFixed(6)})`;
+  const [c, d] = await Promise.all([wfs('ADMINEXPRESS-COG.LATEST:commune', 'nom_officiel,code_insee,code_insee_du_departement', w, 'geometrie'), wfs('ADMINEXPRESS-COG.LATEST:departement', 'nom_officiel,code_insee', w, 'geometrie')]);
+  return c[0] ? { commune: c[0].nom_officiel, insee: c[0].code_insee, dep: d[0]?.nom_officiel || '', depCode: c[0].code_insee_du_departement } : null;
 }
 
 /* ---------- Carte ---------- */
@@ -162,17 +204,20 @@ async function runAnalysis(a) {
     ? `<p class="coords">${a.center.lat.toFixed(5)}, ${a.center.lng.toFixed(5)}</p>`
     : `<p class="coords">${a.ring.length - 1} sommets · ${fmtArea(a.area)}</p>`;
   $('#info-b').innerHTML = head + `<div class="verdict v-load" id="vd"><div class="big">…</div><p>Interrogation de la carte DGAC</p></div>
-    <div id="r-drone"></div><div id="r-wx" class="card"><h4>Météo au point</h4><p class="small">Chargement…</p></div>
+    <div id="r-drone"></div><div id="r-aero" class="card"><h4>Aérodromes et altitudes</h4><p class="small">Chargement…</p></div><div id="r-wx" class="card"><h4>Météo au point</h4><p class="small">Chargement…</p></div>
     <div id="r-nat" class="card"><h4>Zones naturelles</h4><p class="small">Chargement…</p></div>
     <div id="r-reg" class="card"><h4>Autres contraintes</h4><p class="small">Chargement…</p></div>
-    <div class="actions"><button class="btn" id="a-save">Enregistrer la mission</button></div>
+    <div class="actions"><button class="btn ghost" id="a-save">Enregistrer</button><button class="btn" id="a-req">Préparer une demande</button></div>
     <p class="small">Information indicative issue des données publiques. Elle ne remplace pas la consultation officielle (Géoportail, NOTAM/SUP AIP, arrêtés préfectoraux).</p>`;
   open('info');
   $('#a-save').onclick = () => saveMission(a);
+  $('#a-req').onclick = () => { if (!a.saved) saveMission(a, true); window.CDReq?.openFor(a.saved); };
 
   const q = (t, p) => wfs(t, p, a.wkt).catch(() => null);
   // Restrictions drones
-  q('TRANSPORTS.DRONES.RESTRICTIONS:carte_restriction_drones_lf', 'limite,remarque').then(fs => {
+  const pDgac = q('TRANSPORTS.DRONES.RESTRICTIONS:carte_restriction_drones_lf', 'limite,remarque').then(fs => {
+    a.dgac = fs ? { limits: [...new Set(fs.map(f => f.limite).filter(Boolean))], remarks: [...new Set(fs.map(f => f.remarque).filter(Boolean))] } : null;
+    if (fs) a.height = fs.length ? Math.min(...fs.map(f => heightOf(f.limite))) : 120;
     const vd = $('#vd'); if (!vd || last !== a) return;
     if (!fs) { vd.className = 'verdict v-load'; vd.innerHTML = '<div class="big">—</div><p>Carte DGAC injoignable. Réessayez.</p>'; return; }
     const h = fs.length ? Math.min(...fs.map(f => heightOf(f.limite))) : 120;
@@ -184,22 +229,48 @@ async function runAnalysis(a) {
       $('#r-drone').innerHTML = `<div class="card"><h4>Détail DGAC</h4><ul>${a.kind === 'zone' ? lim.map(x => `<li><b>${esc(x)}</b></li>`).join('') : ''}${rem.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   });
   // Zones naturelles
-  Promise.all(NATURE.map(n => q(n.t, 'nom_site,url_fiche').then(fs => (fs || []).map(f => ({ ...f, n: n.n }))))).then(rs => {
+  const pNat = Promise.all(NATURE.map(n => q(n.t, 'nom_site,url_fiche,gest_site').then(fs => (fs || []).map(f => ({ ...f, n: n.n }))))).then(rs => {
+    const all = rs.flat(); a.nature = all.map(f => `${f.n} : ${f.nom_site}`); a.natureFull = all.map(f => ({ type: f.n, nom: f.nom_site, url: f.url_fiche, gest: f.gest_site }));
     const el = $('#r-nat'); if (!el || last !== a) return;
-    const all = rs.flat(); a.nature = all.map(f => `${f.n} : ${f.nom_site}`);
     el.innerHTML = `<h4>Zones naturelles <span class="tag ${all.length ? 'warn' : 'ok'}">${all.length ? all.length + ' zone' + (all.length > 1 ? 's' : '') : 'aucune'}</span></h4>` +
       (all.length ? `<ul>${all.map(f => `<li><b>${esc(f.n)}</b> — ${f.url_fiche ? `<a href="${esc(f.url_fiche)}" target="_blank" rel="noopener">${esc(f.nom_site)}</a>` : esc(f.nom_site)}</li>`).join('')}</ul><p class="small">Réglementation propre à chaque espace (survol souvent interdit en cœur de parc national et en réserve). Consultez le gestionnaire.</p>` : '<p class="small">Aucun espace protégé recensé ici.</p>');
   });
   // Prise de vue + servitudes
-  Promise.all([q('ORTHOIMAGERY.ORTHOPHOS.RESTRICTEDAREAS:arrete', 'site,comm'), q('dgac_psa_arrete_wfs:dgac_psa_arrete', 'nom,oaci')]).then(([z, p]) => {
+  const pReg = Promise.all([q('ORTHOIMAGERY.ORTHOPHOS.RESTRICTEDAREAS:arrete', 'site,comm,ministere,dateeffet'), q('dgac_psa_arrete_wfs:dgac_psa_arrete', 'nom,oaci')]).then(([z, p]) => {
+    a.zipva = (z || []).map(f => ({ site: f.site || f.comm || '', ministere: f.ministere || '' })); a.psa = (p || []).map(f => ({ nom: f.nom || '', oaci: f.oaci || '' }));
+    a.other = [...(z || []).map(f => 'ZIPVA ' + (f.site || '')), ...(p || []).map(f => 'PSA ' + (f.nom || ''))];
     const el = $('#r-reg'); if (!el || last !== a) return;
     const items = [];
-    (z || []).forEach(f => items.push(`<li><span class="tag bad">Prise de vue interdite</span> ${esc(f.site || f.comm || 'Zone interdite à la prise de vue aérienne')}</li>`));
+    (z || []).forEach(f => items.push(`<li><span class="tag bad">Prise de vue interdite</span> ${esc(f.site || f.comm || 'Zone interdite à la prise de vue aérienne')}${f.ministere ? ` <small>(${esc(f.ministere)})</small>` : ''}</li>`));
     (p || []).forEach(f => items.push(`<li><span class="tag">Servitude aéro.</span> ${esc(f.nom || '')} ${f.oaci ? '(' + esc(f.oaci) + ')' : ''}</li>`));
-    a.other = [...(z || []).map(f => 'ZIPVA ' + (f.site || '')), ...(p || []).map(f => 'PSA ' + (f.nom || ''))];
     el.innerHTML = `<h4>Autres contraintes <span class="tag ${items.length ? 'warn' : 'ok'}">${items.length || 'aucune'}</span></h4>` + (items.length ? `<ul>${items.join('')}</ul>` : '<p class="small">Pas de zone interdite à la prise de vue ni de servitude aéronautique ici.</p>');
   });
+  const pAero = Promise.all([aerodromes(a).catch(() => null), ground(a).catch(() => null), place(a).catch(() => null), pDgac]).then(([ad, gr, pl]) => {
+    a.aero = ad || []; a.ground = gr; a.place = pl;
+    const el = $('#r-aero'); if (!el || last !== a) return;
+    el.innerHTML = aeroHtml(a);
+  });
+  a.ready = Promise.all([pDgac, pNat, pReg, pAero]).then(() => { if (a.saved) updateMission(a); });
   weather(a);
+}
+function refAlt(a) { const m = (a.dgac?.remarks || []).join(' ').match(/altitude de r[ée]f[ée]rence[^:]*:\s*(\d+)/i); return m ? +m[1] : null; }
+function ceiling(a) { // hauteur la plus basse non nulle de la zone
+  const hs = (a.dgac?.limits || []).map(heightOf).filter(h => h > 0); return hs.length ? Math.min(...hs) : null;
+}
+function aeroHtml(a) {
+  const g = a.ground, ref = refAlt(a), h = ceiling(a), pl = a.place;
+  let out = `<h4>Aérodromes et altitudes</h4>`;
+  if (pl) out += `<p class="small" style="margin:0 0 6px">Commune : <b>${esc(pl.commune)}</b> (${esc(pl.dep)} ${esc(pl.depCode)})</p>`;
+  out += a.aero?.length ? `<ul>${a.aero.map(x => `<li><b>${esc(x.nom)}</b>${x.icao ? ` <span class="tag">${esc(x.icao)}</span>` : ''} — ${fmtKm(x.km)}${x.alt != null ? ` · alt. ${Math.round(x.alt)} m` : ''}${x.usage && x.usage !== 'Civil' ? ` · ${esc(x.usage)}` : ''}</li>`).join('')}</ul>` : '<p class="small">Aucun aérodrome recensé à moins de 25 km.</p>';
+  if (g) out += `<p style="margin:8px 0 0;font-size:14px">Altitude du sol : <b>${g.min === g.max ? g.centre + ' m' : g.min + ' à ' + g.max + ' m'}</b></p>`;
+  if (ref != null) {
+    out += `<p style="margin:6px 0 0;font-size:14px">Altitude de référence de l’aérodrome : <b>${ref} m</b>.</p>`;
+    if (h != null && g) {
+      const plaf = ref + h, reste = plaf - g.max;
+      out += `<p style="margin:6px 0 0;font-size:14px">Si la hauteur de ${h} m se compte depuis l’aérodrome : plafond ≈ <b>${plaf} m d’altitude</b> (${Math.round(plaf * 3.2808)} ft), soit ≈ <b>${Math.max(0, reste)} m au-dessus du sol</b> au point le plus haut de la zone.</p><p class="small">Estimation à confirmer auprès de la DSAC ou de l’aérodrome.</p>`;
+    }
+  }
+  return out;
 }
 
 /* ---------- Météo (Open-Meteo) + indice Kp (NOAA) ---------- */
@@ -285,11 +356,21 @@ function fmtArea(m2) { return m2 >= 1e6 ? (m2 / 1e6).toFixed(2) + ' km²' : m2 >
 
 /* ---------- Missions ---------- */
 let missions = store.get('missions', []);
-function saveMission(a) {
-  const name = (a.kind === 'zone' ? 'Zone' : 'Point') + ' du ' + new Date().toLocaleDateString('fr-FR');
-  missions.unshift({ id: Date.now(), name, date: new Date().toISOString(), kind: a.kind, center: [a.center.lat, a.center.lng], ring: a.ring || null,
-    height: a.height ?? null, nature: a.nature || [], other: a.other || [], wx: a.wx || null });
-  store.set('missions', missions); renderMissions(); toast('Mission enregistrée dans l’onglet Missions');
+function snap(a) {
+  return { kind: a.kind, center: [a.center.lat, a.center.lng], ring: a.ring || null, area: a.area || 0, height: a.height ?? null,
+    nature: a.nature || [], natureFull: a.natureFull || [], other: a.other || [], wx: a.wx || null, dgac: a.dgac || null,
+    zipva: a.zipva || [], psa: a.psa || [], aero: a.aero || [], ground: a.ground || null, place: a.place || null };
+}
+function saveMission(a, quiet) {
+  const name = (a.place?.commune ? a.place.commune + ' – ' : '') + (a.kind === 'zone' ? 'zone' : 'point') + ' du ' + new Date().toLocaleDateString('fr-FR');
+  const m = { id: Date.now(), name, date: new Date().toISOString(), ...snap(a) };
+  a.saved = m.id; missions.unshift(m);
+  store.set('missions', missions); renderMissions(); if (!quiet) toast('Mission enregistrée dans l’onglet Missions');
+  return m;
+}
+function updateMission(a) {
+  const m = missions.find(x => x.id === a.saved); if (!m) return;
+  Object.assign(m, snap(a)); store.set('missions', missions); renderMissions(); window.CDReq?.refresh(m.id);
 }
 function colorOf(h) { return h === 0 ? 'var(--red)' : h == null ? 'var(--mute)' : h < 120 ? 'var(--orange)' : 'var(--green)'; }
 function renderMissions() {
@@ -345,5 +426,6 @@ function showView(id) {
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) showView(b.dataset.v); });
 
 renderCheck(); renderMissions(); renderLayers();
+window.CD = { esc, store, toast, showView, fmtArea, fmtKm, heightOf, refAlt, ceiling, missions: () => missions, saveMissions: () => store.set('missions', missions) };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
