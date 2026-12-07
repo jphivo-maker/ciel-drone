@@ -154,3 +154,10 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 .step.bad .cat{color:var(--red)}.step.warn .cat{color:var(--orange)}.step.ok .cat{color:var(--green)}
 .cons .who{color:var(--ink,inherit)!important}.cons .who b{display:inline;font-size:14px}
 .cons .lnk{display:inline-block;margin-top:6px;font:600 14px/1.2 inherit;color:var(--blue,#0b6bcb);background:none;border:0;padding:0;text-decoration:none;cursor:pointer;margin-right:14px}
+.cons .step.tap{cursor:pointer}.cons .step.tap:active{filter:brightness(.96)}
+.card.lvl-bad{border-left:5px solid var(--red);background:#fdecea}.card.lvl-warn{border-left:5px solid var(--orange);background:#fff3e6}.card.lvl-ok{border-left:5px solid var(--green)}
+.hlbar{position:absolute;z-index:1001;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 2px 16px rgb(0 0 0/.22);font-size:14px;border-left:6px solid var(--c)}
+.hlbar .dot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.hlbar #hl-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:600}
+.hlbar .btn{flex:none;padding:8px 12px}
+@media (min-width:760px){.hlbar{left:auto;width:420px}}
