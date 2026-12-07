@@ -215,6 +215,7 @@ async function runAnalysis(a) {
   $('#a-req').onclick = () => { if (!a.saved) saveMission(a, true); window.CDReq?.openFor(a.saved); };
   $('#r-cons').onclick = e => {
     if (e.target.closest('[data-req]')) return $('#a-req').click();
+    if (e.target.closest('[data-notam]')) return copyNotam(a);
     if (e.target.closest('a')) return;
     const st = e.target.closest('[data-i]'); if (!st || !a.cons) return;
     const c = a.cons[+st.dataset.i]; if (c.cat === 'Météo') return $('#r-wx').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -353,12 +354,26 @@ function constraints(a) {
   const order = { bad: 0, warn: 1, ok: 2 };
   out.sort((x, y) => order[x.lvl] - order[y.lvl]);
   if (!out.some(x => x.lvl !== 'ok' && x.cat !== 'Météo')) out.push({ lvl: 'ok', cat: 'Carte DGAC', title: 'Aucune restriction particulière', detail: 'Catégorie ouverte : 120 m max au-dessus du sol, drone à vue, jamais au-dessus de rassemblements.' });
-  out.push({ lvl: 'ok', cat: 'Toujours', title: 'NOTAM et zones temporaires', detail: 'Les zones temporaires (ZRT, NOTAM, SUP AIP, manifestations) ne sont pas sur la carte DGAC : consultez le SIA la veille et le jour du vol.', link: 'https://www.sia.aviation-civile.gouv.fr/', linkTxt: 'Site du SIA' });
+  const icaos = (a.aero || []).filter(x => x.icao).slice(0, 3).map(x => x.icao);
+  out.push({ lvl: 'ok', cat: 'NOTAM', title: 'Vérifier les NOTAM et zones temporaires', detail: `Les zones temporaires (NOTAM, ZRT, SUP AIP, exercices, manifestations) ne sont pas sur la carte DGAC. Touchez « Copier les infos »${icaos.length ? ` (codes ${icaos.join(', ')}, position et date)` : ' (position et date)'}, puis « Ouvrir SOFIA Briefing » (site du SIA) et collez-les dans la recherche.`, link: 'https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html', linkTxt: 'Ouvrir SOFIA Briefing', act: 'notam' });
   return out;
 }
 const DGAC_T = 'TRANSPORTS.DRONES.RESTRICTIONS:carte_restriction_drones_lf';
 const qs = v => `'${String(v).replace(/'/g, "''")}'`;
 const dgacFilter = f => ` AND limite=${qs(f.limite)} AND ` + (f.remarque ? `remarque=${qs(f.remarque)}` : `(remarque IS NULL OR remarque='')`);
+// Infos à coller dans SOFIA Briefing pour consulter les NOTAM de la zone
+const dms = (v, p, n) => { const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = Math.round(((a - d) * 60 - m) * 60);
+  return `${d}°${String(m).padStart(2, '0')}'${String(s).padStart(2, '0')}"${v >= 0 ? p : n}`; };
+async function copyNotam(a) {
+  const c = a.center, ad = (a.aero || []).filter(x => x.icao).slice(0, 3);
+  const day = (a.wxSel || new Date().toISOString()).slice(0, 10).split('-').reverse().join('/');
+  const txt = [`NOTAM – vol drone le ${day}${a.place ? ' à ' + a.place.commune : ''}`,
+    ad.length ? `Aérodromes : ${ad.map(x => `${x.icao} (${x.nom.replace(/^A[ée]rodrome (de |d')?/i, '')}, ${fmtKm(x.km)})`).join(' ; ')}` : 'Aucun aérodrome avec code OACI à proximité',
+    `Position : ${dms(c.lat, 'N', 'S')} ${dms(c.lng, 'E', 'O')} (${c.lat.toFixed(5)}, ${c.lng.toFixed(5)})`,
+    (a.hmax ?? a.height) === 0 ? 'Vol interdit sans autorisation à ce point' : `Hauteur max : ${a.hmax ?? a.height ?? 120} m / sol`].join('\n');
+  try { await navigator.clipboard.writeText(txt); toast(ad.length ? `Copié : ${ad.map(x => x.icao).join(', ')} et la position` : 'Position copiée'); }
+  catch { prompt('Copiez ces informations :', txt); }
+}
 function renderCons(a) { if (!a.done) return; a.cons = constraints(a); const el = $('#r-cons'); if (el && last === a) el.innerHTML = consHtml(a.cons); }
 // Mise en évidence sur la carte de la zone d'une contrainte, dans sa couleur
 const LVLC = { bad: '#d93025', warn: '#f08c00', ok: '#1e9e5a' };
@@ -384,7 +399,7 @@ $('#hl-x').onclick = clearHl;
 function consHtml(L) {
   const n = { bad: L.filter(x => x.lvl === 'bad').length, warn: L.filter(x => x.lvl === 'warn').length };
   return `<h4>Contraintes et démarches ${n.bad ? `<span class="tag bad">${n.bad} interdiction${n.bad > 1 ? 's' : ''}</span>` : ''}${n.warn ? ` <span class="tag warn">${n.warn} limite${n.warn > 1 ? 's' : ''}</span>` : ''}${!n.bad && !n.warn ? '<span class="tag ok">OK</span>' : ''}</h4>
-  <div class="steps cons">${L.map((c, i) => `<div class="step ${c.lvl}${c.geo || c.pt || c.cat === 'Météo' ? ' tap' : ''}" data-i="${i}"><small class="cat">${esc(c.cat)}</small><b>${esc(c.title)}</b><p>${esc(c.detail)}</p>${c.who ? `<p class="who">À contacter : <b>${esc(c.who)}</b></p>` : ''}${c.link ? `<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.linkTxt || 'Lien')} ›</a>` : ''}${c.geo || c.pt ? `<button class="lnk">📍 Voir sur la carte</button>` : c.cat === 'Météo' ? `<button class="lnk">Voir la météo ›</button>` : ''}${c.act === 'demande' ? `<button class="lnk" data-req>Préparer la demande ›</button>` : ''}</div>`).join('')}</div>`;
+  <div class="steps cons">${L.map((c, i) => `<div class="step ${c.lvl}${c.geo || c.pt || c.cat === 'Météo' ? ' tap' : ''}" data-i="${i}"><small class="cat">${esc(c.cat)}</small><b>${esc(c.title)}</b><p>${esc(c.detail)}</p>${c.who ? `<p class="who">À contacter : <b>${esc(c.who)}</b></p>` : ''}${c.link ? `<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.linkTxt || 'Lien')} ›</a>` : ''}${c.geo || c.pt ? `<button class="lnk">📍 Voir sur la carte</button>` : c.cat === 'Météo' ? `<button class="lnk">Voir la météo ›</button>` : ''}${c.act === 'demande' ? `<button class="lnk" data-req>Préparer la demande ›</button>` : ''}${c.act === 'notam' ? `<button class="lnk" data-notam>📋 Copier les infos</button>` : ''}</div>`).join('')}</div>`;
 }
 const ft = m => Math.round(m * 3.2808);
 function aeroHtml(a) {
@@ -606,7 +621,7 @@ $('#m-export').onclick = async () => {
 /* ---------- Prévol ---------- */
 const CHECK = [
   ['Documents', ['Drone enregistré sur AlphaTango (si > 800 g)', 'Numéro d’exploitant UAS apposé sur le drone', 'Attestation / certificat de formation télépilote sur soi', 'Assurance responsabilité civile valide', 'Signalement électronique actif (si > 800 g)']],
-  ['Zone de vol', ['Hauteur max vérifiée sur la carte (onglet Carte)', 'Pas de zone interdite à la prise de vue (si photo/vidéo)', 'Zones naturelles et arrêtés préfectoraux vérifiés', 'NOTAM / zones temporaires consultés', 'Notification préalable faite si requise', 'Accord du propriétaire du terrain']],
+  ['Zone de vol', ['Hauteur max vérifiée sur la carte (onglet Carte)', 'Pas de zone interdite à la prise de vue (si photo/vidéo)', 'Zones naturelles et arrêtés préfectoraux vérifiés', 'NOTAM et zones temporaires consultés la veille et le jour du vol (SOFIA Briefing)', 'Notification préalable faite si requise', 'Accord du propriétaire du terrain']],
   ['Météo', ['Vent et rafales compatibles avec le drone', 'Pas de pluie ni brouillard', 'Visibilité suffisante pour le vol à vue', 'Indice Kp acceptable']],
   ['Matériel', ['Batteries drone et radiocommande chargées', 'Hélices en bon état et bien fixées', 'Carte mémoire insérée et vide', 'Firmware et application à jour', 'Compas / IMU calibrés si demandé', 'Hauteur de retour automatique (RTH) réglée']],
   ['Sur le terrain', ['Zone de décollage dégagée et sécurisée', 'Tiers à distance, pas de rassemblement survolé', 'Signal GPS suffisant (nombre de satellites)', 'Point de retour enregistré']]
