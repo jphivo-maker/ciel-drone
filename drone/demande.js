@@ -67,6 +67,7 @@ function steps(m) {
   if (/agglom/.test(txt))
     out.push(['bad', `Préfecture ${m.place?.dep ? '– ' + m.place.dep : ''}`, 'Le survol de l’espace public en agglomération est interdit en catégorie ouverte, sauf dans les conditions de l’arrêté « espace ». Selon le scénario, la démarche passe par une déclaration préalable sur AlphaTango ou par une demande écrite à la préfecture (cabinet du préfet / SIDPC). Confirmez la procédure auprès de la préfecture. Courrier prêt ci-dessous.']);
   else if (h === 0) out.push(['bad', 'Autorisation préalable', 'Zone où le vol est interdit : une autorisation est nécessaire. Le courrier à la préfecture et la demande d’accord aéronautique sont prêts ci-dessous.']);
+  if (/agglom/.test(txt)) { const pv = window.CDCerfa?.preavis(vol()); out.push(['warn', 'Cerfa 15476*04 à envoyer à la préfecture', pv ? (pv.late ? 'Le préavis de 10 jours ouvrables est dépassé pour la date choisie.' : `Au plus tard le ${window.CDCerfa.fr(pv.dl)} (10 jours ouvrables pleins avant le vol). Il est prérempli plus bas.`) : 'Préavis de 10 jours ouvrables pleins. Indiquez la date du vol : le formulaire est prérempli plus bas.']); }
   if (/notification/.test(txt)) out.push(['warn', 'Notification préalable sur AlphaTango', 'Obligatoire pour les drones de plus de 900 g dans cette zone, sans préjudice des autres règles.']);
   (m.zipva || []).forEach(z => out.push(['bad', 'Prise de vue aérienne interdite', `${z.site || 'Zone interdite à la prise de vue'}${z.ministere ? ' – autorité : ' + z.ministere : ''}. Aucune photo ni vidéo sans autorisation de cette autorité.`]));
   (m.natureFull || []).forEach(n => out.push(['warn', `${n.type} – ${n.nom}`, `Vérifiez la réglementation de l’espace et sollicitez l’avis du gestionnaire${n.gest ? ' (' + n.gest + ')' : ''}. Courrier prêt ci-dessous.`]));
@@ -206,6 +207,7 @@ function render() {
     <details class="blk" ${profil.nom ? '' : 'open'}><summary>Pilote, exploitant et drone <small>${profil.nom ? esc(profil.nom) : 'à remplir une seule fois'}</small></summary>
       ${PROFIL.map(([g, fs]) => `<h3>${g}</h3>${fs.map(f => field(f, profil[f[0]], 'p')).join('')}`).join('')}</details>
     <details class="blk" open><summary>Vol prévu</summary><div class="grid2">${VOL.map(f => field(f, v[f[0]], 'v')).join('')}</div></details>
+    ${window.CDCerfa ? window.CDCerfa.html(cur, v, profil) : ''}
     <h2 class="h2">Courriers</h2>
     <div class="seg">${ds.map(x => `<button data-doc="${x.id}" class="${x.id === docId ? 'on' : ''}">${esc(x.label)}</button>`).join('')}</div>
     <label class="field"><span>Destinataire (e-mail)</span><input id="r-to" type="email" value="${esc(tos[d.id] || '')}" placeholder="adresse du service"></label>
@@ -213,7 +215,7 @@ function render() {
     <label class="field"><span>Texte ${edited[key] ? '<small>(modifié)</small>' : ''}</span><textarea id="r-body" rows="18">${esc(edited[key] ?? d.body)}</textarea></label>
     <div class="actions wrap"><button class="btn" id="r-copy">Copier le texte</button><button class="btn ghost" id="r-mail">Envoyer par e-mail</button><button class="btn ghost" id="r-print">Imprimer / PDF</button>${edited[key] ? '<button class="btn ghost" id="r-reset">Annuler mes modifications</button>' : ''}</div>
     <p class="small">Les adresses des services (préfecture, DSAC interrégionale, gestionnaires) figurent sur leurs sites officiels. Relisez et complétez les champs entre crochets avant l’envoi.</p>`;
-  bind(d, key);
+  bind(d, key); window.CDCerfa?.bind();
 }
 function bind(d, key) {
   $('#r-mis').onchange = e => { cur = CD.missions().find(m => m.id == e.target.value); render(); };
@@ -234,7 +236,7 @@ document.addEventListener('input', e => {
     else profil[t.dataset.k] = t.value;
     store.set('profil', profil);
   } else { const v = vol(); v[t.dataset.k] = t.value; setVol(v); }
-  clearTimeout(saveT); saveT = setTimeout(refreshDocs, 400);
+  clearTimeout(saveT); saveT = setTimeout(/^d[12]$/.test(t.dataset.k) ? render : refreshDocs, 400);
 });
 function refreshDocs() { // met à jour démarches et courrier sans perdre le focus du formulaire
   if (!cur) return;
@@ -247,6 +249,7 @@ function refreshDocs() { // met à jour démarches et courrier sans perdre le fo
 edited = store.get('edited', {});
 
 window.CDReq = {
+  field, render, cur: () => cur, profil: () => profil, vol: () => ({ hauteur: defH(cur), secu: SECU, ...vol() }), setVol: v => setVol(v),
   openFor(id) { CD.showView('v-req'); cur = CD.missions().find(m => m.id === id) || cur; render(); $('#v-req').scrollTop = 0; },
   refresh(id) { if (cur && cur.id === id && $('#v-req').classList.contains('on') && !document.activeElement?.closest('#req')) render(); }
 };
