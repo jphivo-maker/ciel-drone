@@ -1,5 +1,5 @@
 // Cache de l'application (hors données cartographiques, toujours chargées en ligne).
-const V = 'cieldrone-v33';
+const V = 'cieldrone-v34';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'notam.js', 'demande.js', 'cerfa.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
@@ -9,5 +9,5 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const shell = u.origin === location.origin || u.hostname === 'unpkg.com';
   if (!shell) return; // tuiles, WFS, météo : réseau direct
-  e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(V).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
+  e.respondWith(fetch(u.origin === location.origin ? e.request.url : e.request, { cache: 'no-cache' }).then(r => { const c = r.clone(); caches.open(V).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
 });

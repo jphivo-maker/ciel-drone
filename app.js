@@ -3,6 +3,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const APPV = 34;
 const store = {
   get(k, d) { try { const v = localStorage.getItem('cd.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem('cd.' + k, JSON.stringify(v)); } catch {} }
@@ -872,7 +873,7 @@ async function renderNotam() {
     <button class="btn wide" id="n-dec" style="margin-top:8px">Traduire en clair</button>
     <div id="n-out"></div>
     <button class="btn ghost wide" id="n-done">${chk ? `✅ Vérifiés le ${new Date(chk).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · revérifier` : '4. J’ai vérifié les NOTAM'}</button>
-    <p class="small">Pour changer de zone : touchez un autre point sur la carte, puis revenez ici.</p>`;
+    <p class="small">Pour changer de zone : touchez un autre point sur la carte, puis revenez ici.</p><p class="small" style="opacity:.5">Version ${APPV}</p>`;
   el.querySelectorAll('[data-f]').forEach(b => b.onclick = async () => {
     const i = +b.dataset.f, f = F[i];
     if (f.copy !== false) {
@@ -973,5 +974,10 @@ setTimeout(() => { if (location.hash === '#ici') { showView('v-map'); $('#b-loca
 
 renderCheck(); renderMissions(); renderLayers();
 window.CD = { sunTimes, calc, concerned, constraints, refOf, esc, store, toast, showView, fmtArea, fmtKm, heightOf, refAlt, ceiling, missions: () => missions, saveMissions: () => store.set('missions', missions) };
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  // Nouvelle version publiée : on recharge une fois pour l'appliquer tout de suite
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !window.__cdReload) { window.__cdReload = 1; location.reload(); } });
+  navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+}
 })();
