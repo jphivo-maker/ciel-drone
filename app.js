@@ -855,7 +855,7 @@ async function renderNotam() {
       <label class="field"><span>Heure de décollage</span><input type="time" id="n-hr" value="${hr}"></label></div>
     </div>
     <a class="btn wide nopen" id="n-open" href="https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html" target="_blank" rel="noopener">1. Ouvrir SOFIA ›</a>
-    <button class="btn ghost wide" id="n-pip" ${pipOk() ? '' : 'hidden'}>📌 Garder ces infos en petit par-dessus SOFIA</button>
+    <button class="btn ghost wide" id="n-pip" ${pipOk() && matchMedia('(pointer: coarse)').matches ? '' : 'hidden'}>📌 Garder ces infos en petit par-dessus SOFIA</button>
     <h4 class="nh">2. Remplissez SOFIA case par case</h4>
     <p class="small" style="margin-top:0">La case qui clignote est la prochaine à remplir. Touchez-la pour copier, puis collez dans SOFIA dans la case du même nom.</p>
     ${ad.length ? '' : '<p class="small">Aucun aérodrome avec code OACI à moins de 25 km : dans SOFIA, choisissez « Navigation » et recherchez par position.</p>'}
