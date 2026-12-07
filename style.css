@@ -229,3 +229,4 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 .nt-h b { display: block; } .nt-h small { color: var(--mute); }
 .nt-e { margin: 6px 0; font-weight: 600; } .nt-m { margin: 4px 0; font-size: 13.5px; } .nt-v { margin: 6px 0 2px; font-size: 13.5px; }
 .pipbox { margin-top: 10px; } .pipbox video { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: #0f1720; }
+.pipbox img { display: block; width: 100%; border-radius: 12px; -webkit-touch-callout: default; }

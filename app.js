@@ -3,7 +3,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APPV = 35;
+const APPV = 36;
 const store = {
   get(k, d) { try { const v = localStorage.getItem('cd.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem('cd.' + k, JSON.stringify(v)); } catch {} }
@@ -886,8 +886,21 @@ async function renderNotam() {
   $('#n-day').onchange = e => { store.set('notamDay', e.target.value); a.nDone = null; renderNotam(); };
   $('#n-hr').onchange = e => { store.set('notamHr', e.target.value); done.delete(2); renderNotam(); };
   pipDraw(F, done);
-  if (pipV && $('#n-pipbox') && !$('#n-pipbox').hidden) $('#n-pipbox').appendChild(pipV), pipV.play().catch(() => {});
-  $('#n-pip').onclick = () => pipOpen(F, done);
+  const box = $('#n-pipbox');
+  if (box && !box.hidden && pipC) {
+    if (pipNo()) {
+      box.innerHTML = `<img alt="Mémo des valeurs à saisir dans SOFIA" src="${pipC.toDataURL('image/png')}"><p class="small">Astuce : faites une capture d’écran de ce mémo (bouton latéral + volume haut) avant d’ouvrir SOFIA, ou enregistrez-le ci-dessous.</p>`;
+      $('#n-pip').textContent = '📸 Enregistrer le mémo dans Photos';
+      $('#n-pip').onclick = () => pipC.toBlob(async b => {
+        const f = new File([b], 'memo-sofia.png', { type: 'image/png' });
+        try { if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: 'Mémo SOFIA' }); else throw 0; }
+        catch (e) { if (e?.name !== 'AbortError') toast('Faites plutôt une capture d’écran du mémo'); }
+      });
+    } else {
+      if (pipV.parentNode !== box) box.appendChild(pipV); pipV.play().catch(() => {});
+      $('#n-pip').onclick = () => pipOpen(F, done);
+    }
+  }
   const dec = () => { const t = $('#n-txt').value; store.set('notamTxt', t); if (!t.trim()) return; $('#n-out').innerHTML = window.CDNotam.decode(t, { center: a.center, when: new Date(`${day}T${hr}:00`), dist, fmtKm }); };
   $('#n-dec').onclick = () => { dec(); $('#n-out').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   $('#n-txt').addEventListener('paste', () => setTimeout(dec, 50));
@@ -898,6 +911,8 @@ async function renderNotam() {
 /* Mini-fenêtre flottante (image dans l'image) avec les valeurs à saisir dans SOFIA :
    elle reste visible par-dessus Safari ou Chrome pendant qu'on remplit le formulaire */
 let pipC, pipV;
+// iPhone/iPad en appli d'écran d'accueil : iOS refuse la mini-fenêtre (NotSupportedError)
+function pipNo() { return navigator.standalone === true || store.get('pipNo', false); }
 function pipOk() { const v = document.createElement('video'); return !!(HTMLCanvasElement.prototype.captureStream && (document.pictureInPictureEnabled || v.webkitSupportsPresentationMode)); }
 function pipDraw(F, done) {
   if (!pipOk()) return;
@@ -916,7 +931,7 @@ function pipDraw(F, done) {
     x.font = `500 ${Math.round(h * .38)}px system-ui,sans-serif`; x.fillText((done.has(i) ? '✓ ' : '') + f.lbl.replace('Choisissez votre type de vol', 'Type de vol').replace(' ou survolés', ''), 24, y + h * .62);
     x.font = `800 ${Math.round(h * .58)}px system-ui,sans-serif`; x.textAlign = 'right'; x.fillText(f.val, 616, y + h * .68); x.textAlign = 'left';
   });
-  pipRec();
+  if (!pipNo()) pipRec();
 }
 // iPhone : la mini-fenêtre accepte mieux une vraie petite vidéo (enregistrée depuis le dessin) qu'un flux direct
 let pipTok = 0;
@@ -944,6 +959,7 @@ async function pipOpen(F, done) {
     else await pipV.requestPictureInPicture();
     toast('Ouvrez SOFIA : la mini-fenêtre reste visible. Vous pouvez la déplacer ou l’agrandir.');
   } catch (e) {
+    if (e.name === 'NotSupportedError') { store.set('pipNo', true); renderNotam(); return toast('Mini-fenêtre impossible sur ce téléphone : utilisez le mémo en image'); }
     toast(e.message === 'pas prête' ? 'Préparation de la mini-fenêtre… réessayez dans 2 secondes' : `Mini-fenêtre refusée par le téléphone (${e.name || e.message}) : faites une capture d’écran de cette page avant d’ouvrir SOFIA`);
   }
 }
