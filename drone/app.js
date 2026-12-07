@@ -205,7 +205,7 @@ async function runAnalysis(a) {
     : `<p class="coords">${a.ring.length - 1} sommets · ${fmtArea(a.area)}</p>`;
   $('#info-b').innerHTML = head + `<div class="verdict v-load" id="vd"><div class="big">…</div><p>Interrogation de la carte DGAC</p></div>
     <div id="r-cons" class="card"><h4>Contraintes et démarches</h4><p class="small">Analyse en cours…</p></div>
-    <div id="r-aero" class="card"><h4>Hauteur de vol autorisée</h4><p class="small">Calcul en cours…</p></div><div id="r-drone"></div><div id="r-wx" class="card"><h4>Météo au point</h4><p class="small">Chargement…</p></div>
+    <div id="r-aero" class="card"><h4>Hauteur de vol autorisée</h4><p class="small">Calcul en cours…</p></div><div id="r-drone"></div><div id="r-wx" class="card"><h4>Météo</h4><p class="small">Chargement…</p></div>
     <div id="r-nat" class="card"><h4>Zones naturelles</h4><p class="small">Chargement…</p></div>
     <div id="r-reg" class="card"><h4>Autres contraintes</h4><p class="small">Chargement…</p></div>
     <div class="actions"><button class="btn ghost" id="a-save">Enregistrer</button><button class="btn" id="a-req">Préparer une demande</button></div>
@@ -418,41 +418,73 @@ function updVerdict(a) { // affine le bandeau avec la hauteur calculée
 /* ---------- Météo (Open-Meteo) + indice Kp (NOAA) ---------- */
 const WMO = { 0: 'Ciel clair', 1: 'Peu nuageux', 2: 'Partiellement nuageux', 3: 'Couvert', 45: 'Brouillard', 48: 'Brouillard givrant', 51: 'Bruine', 53: 'Bruine', 55: 'Bruine forte', 61: 'Pluie faible', 63: 'Pluie', 65: 'Pluie forte', 71: 'Neige', 73: 'Neige', 75: 'Neige forte', 80: 'Averses', 81: 'Averses', 82: 'Averses fortes', 95: 'Orage', 96: 'Orage grêle', 99: 'Orage grêle' };
 const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'];
+const wxLvl = (v, g, w120) => g >= 40 || v >= 30 || w120 >= 45 ? 'bad' : g >= 28 || v >= 20 || w120 >= 35 ? 'warn' : 'ok';
+const JOURS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const dayLbl = (d, today) => { const dt = new Date(d + 'T12:00'), t0 = new Date(today + 'T12:00'), n = Math.round((dt - t0) / 864e5);
+  return n === 0 ? 'Aujourd’hui' : n === 1 ? 'Demain' : `${JOURS[dt.getDay()]} ${dt.getDate()} ${MOIS[dt.getMonth()]}`; };
 async function weather(a) {
-  const c = a.center;
-  const p = new URLSearchParams({ latitude: c.lat.toFixed(4), longitude: c.lng.toFixed(4), timezone: 'auto', wind_speed_unit: 'kmh', forecast_days: '2',
-    current: 'temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,cloud_cover,visibility,weather_code',
-    hourly: 'wind_speed_120m,wind_gusts_10m,precipitation_probability', daily: 'sunrise,sunset' });
+  const c = a.center, H = 'temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,wind_speed_120m,precipitation_probability,precipitation,visibility,weather_code,cloud_cover';
+  const p = new URLSearchParams({ latitude: c.lat.toFixed(4), longitude: c.lng.toFixed(4), timezone: 'auto', wind_speed_unit: 'kmh', forecast_days: '16',
+    current: 'temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,cloud_cover,visibility,weather_code', hourly: H, daily: 'sunrise,sunset' });
   const el = () => last === a ? $('#r-wx') : null;
   try {
     const [r, kp] = await Promise.all([fetch('https://api.open-meteo.com/v1/forecast?' + p).then(x => x.json()), kpIndex()]);
-    if (!el() || !r.current) throw 0;
-    const w = r.current, hr = r.hourly, now = hr.time.findIndex(t => t >= w.time.slice(0, 13));
-    const i = Math.max(0, now);
-    const w120 = hr.wind_speed_120m?.[i], pp = hr.precipitation_probability?.[i];
-    const g = w.wind_gusts_10m, v10 = w.wind_speed_10m, warn = g >= 40 || v10 >= 30 || w120 >= 45 ? 'bad' : g >= 28 || v10 >= 20 || w120 >= 35 ? 'warn' : 'ok';
-    const t = s => s ? s.slice(11, 16) : '—';
-    const next = [3, 6, 9].map(k => hr.time[i + k] ? `<div><b>${Math.round(hr.wind_gusts_10m[i + k])} km/h</b><span>rafales à ${t(hr.time[i + k])}</span></div>` : '').join('');
-    el().innerHTML = `<h4>Météo au point <span class="tag ${warn}">${warn === 'ok' ? 'Vent faible' : warn === 'warn' ? 'Vent soutenu' : 'Vent fort'}</span></h4>
-      <div class="wx">
-        <div><b>${Math.round(w.wind_speed_10m)} km/h</b><span>vent ${DIRS[Math.round(w.wind_direction_10m / 45) % 8]} (10 m)</span></div>
-        <div><b>${Math.round(g)} km/h</b><span>rafales</span></div>
-        <div><b>${w120 != null ? Math.round(w120) + ' km/h' : '—'}</b><span>vent à 120 m</span></div>
-        <div><b>${Math.round(w.temperature_2m)} °C</b><span>${esc(WMO[w.weather_code] || '')}</span></div>
-        <div><b>${pp != null ? pp + ' %' : w.precipitation + ' mm'}</b><span>risque pluie</span></div>
-        <div><b>${w.visibility != null ? (w.visibility >= 10000 ? '>10 km' : (w.visibility / 1000).toFixed(1) + ' km') : '—'}</b><span>visibilité</span></div>
-        <div><b>${t(r.daily.sunrise[0])}</b><span>lever du soleil</span></div>
-        <div><b>${t(r.daily.sunset[0])}</b><span>coucher du soleil</span></div>
-        <div><b>${kp != null ? 'Kp ' + kp : '—'}</b><span>activité géomagn.${kp >= 5 ? ' ⚠' : ''}</span></div>
-        ${next}
-      </div><p class="small">Prévision Open-Meteo, couverture nuageuse ${w.cloud_cover} %. Kp ≥ 5 : GPS moins fiable.</p>`;
-    a.wx = { vent: Math.round(w.wind_speed_10m), rafales: Math.round(g) };
-    el().classList.remove('lvl-bad', 'lvl-warn', 'lvl-ok'); el().classList.add('lvl-' + warn);
-    const vs = `Vent ${Math.round(v10)} km/h, rafales ${Math.round(g)} km/h${w120 != null ? `, ${Math.round(w120)} km/h à 120 m` : ''}`;
-    a.wxC = { lvl: warn, cat: 'Météo', title: warn === 'bad' ? `Vent trop fort – ${vs}` : warn === 'warn' ? `Rafales importantes – ${vs}` : `Vent faible – ${vs}`,
-      detail: warn === 'bad' ? 'Vol déconseillé : au-delà de ~38 km/h, la plupart des drones C0/C1 ne tiennent plus leur position et peinent à revenir face au vent.' : warn === 'warn' ? 'Vol possible avec prudence : gardez le drone près de vous, surveillez la batterie (le retour face au vent consomme plus) et évitez de monter haut.' : 'Conditions de vent favorables.' };
-    renderCons(a);
+    if (!el() || !r.current || !r.hourly) throw 0;
+    a.wxData = { r, kp };
+    const w = store.get('wxWhen', null); // créneau choisi précédemment, gardé s'il est encore à venir
+    a.wxSel = w && r.hourly.time.includes(w) && w >= r.current.time.slice(0, 13) ? w : null;
+    el().onclick = e => {
+      const h = e.target.closest('[data-h]'); if (h) return setWx(a, h.dataset.h);
+      if (e.target.closest('[data-now]')) setWx(a, null);
+    };
+    el().onchange = e => { if (e.target.id === 'wx-day') { const d = e.target.value, hr = (a.wxSel || r.current.time).slice(11, 13); setWx(a, d === r.current.time.slice(0, 10) && !a.wxSel ? null : `${d}T${+hr < 7 || +hr > 20 ? '10' : hr}:00`); } };
+    renderWx(a);
   } catch { if (el()) el().innerHTML = '<h4>Météo au point</h4><p class="small">Météo indisponible pour le moment.</p>'; }
+}
+function setWx(a, t) { a.wxSel = t; store.set('wxWhen', t); renderWx(a); }
+function renderWx(a) {
+  const el = last === a ? $('#r-wx') : null; if (!el || !a.wxData) return;
+  const { r, kp } = a.wxData, hr = r.hourly, cur = r.current, today = cur.time.slice(0, 10);
+  const nowI = Math.max(0, hr.time.findIndex(t => t >= cur.time.slice(0, 13)));
+  const sel = a.wxSel, i = sel ? hr.time.indexOf(sel) : nowI, day = (sel || cur.time).slice(0, 10);
+  const pick = k => hr[k]?.[i];
+  const v10 = sel ? pick('wind_speed_10m') : cur.wind_speed_10m, g = sel ? pick('wind_gusts_10m') : cur.wind_gusts_10m, w120 = pick('wind_speed_120m');
+  const dir = sel ? pick('wind_direction_10m') : cur.wind_direction_10m, temp = sel ? pick('temperature_2m') : cur.temperature_2m, code = sel ? pick('weather_code') : cur.weather_code;
+  const vis = sel ? pick('visibility') : cur.visibility, pp = pick('precipitation_probability'), cloud = sel ? pick('cloud_cover') : cur.cloud_cover;
+  const lvl = wxLvl(v10, g, w120), t = x => x ? x.slice(11, 16) : '—';
+  const di = r.daily.time.indexOf(day), sr = r.daily.sunrise[di], ss = r.daily.sunset[di];
+  // Frise de la journée : une barre par heure, de 6 h à 21 h
+  const hours = hr.time.map((x, k) => ({ x, k })).filter(o => o.x.startsWith(day) && +o.x.slice(11, 13) >= 6 && +o.x.slice(11, 13) <= 21);
+  const L = hours.map(o => ({ ...o, l: wxLvl(hr.wind_speed_10m[o.k], hr.wind_gusts_10m[o.k], hr.wind_speed_120m?.[o.k]), g: hr.wind_gusts_10m[o.k], past: o.k < nowI, day: (!sr || o.x >= sr.slice(0, 13)) && (!ss || o.x <= ss) }));
+  const maxG = Math.max(45, ...L.map(o => o.g || 0));
+  // Meilleur créneau : plus longue suite d'heures vertes, de jour et à venir
+  let best = null, run = null;
+  for (const o of L) { if (o.l === 'ok' && o.day && !o.past) { run = run ? { ...run, b: o } : { a: o, b: o }; if (!best || run.b.k - run.a.k > best.b.k - best.a.k) best = run; } else run = null; }
+  const H2 = x => +x.slice(11, 13) + ' h';
+  const whenTxt = sel ? `${dayLbl(day, today)} à ${+sel.slice(11, 13)} h` : 'Maintenant';
+  const days = r.daily.time.map(d => `<option value="${d}"${d === day ? ' selected' : ''}>${dayLbl(d, today)}${d > r.daily.time[6] ? ' (indicatif)' : ''}</option>`).join('');
+  el.innerHTML = `<h4>Météo <span class="tag ${lvl}">${lvl === 'ok' ? 'Vent faible' : lvl === 'warn' ? 'Vent soutenu' : 'Vent fort'}</span></h4>
+    <div class="wxwhen"><button class="btn ${sel ? 'ghost' : ''}" data-now>Maintenant</button><select id="wx-day" aria-label="Jour du vol">${days}</select></div>
+    <div class="frise" role="list" aria-label="Vent heure par heure">${L.map(o => `<button data-h="${o.x}" class="f-${o.l}${o.k === i ? ' on' : ''}${o.past ? ' past' : ''}${o.day ? '' : ' nuit'}" aria-label="${H2(o.x)} : rafales ${Math.round(o.g)} km/h"><i style="height:${Math.max(12, Math.round(o.g / maxG * 100))}%"></i><span>${+o.x.slice(11, 13)}</span></button>`).join('')}</div>
+    <p class="small" style="margin:4px 0 8px">${best ? `Créneau le plus calme : <b>${H2(best.a.x)} – ${+best.b.x.slice(11, 13) + 1} h</b>. ` : L.some(o => !o.past) ? '<b>Aucun créneau à vent faible ce jour-là.</b> ' : ''}Touchez une heure pour le détail.</p>
+    <p class="wxsel">${whenTxt}</p>
+    <div class="wx">
+      <div><b>${Math.round(v10)} km/h</b><span>vent ${DIRS[Math.round(dir / 45) % 8]} (10 m)</span></div>
+      <div><b>${Math.round(g)} km/h</b><span>rafales</span></div>
+      <div><b>${w120 != null ? Math.round(w120) + ' km/h' : '—'}</b><span>vent à 120 m</span></div>
+      <div><b>${Math.round(temp)} °C</b><span>${esc(WMO[code] || '')}</span></div>
+      <div><b>${pp != null ? pp + ' %' : '—'}</b><span>risque pluie</span></div>
+      <div><b>${vis != null ? (vis >= 10000 ? '>10 km' : (vis / 1000).toFixed(1) + ' km') : '—'}</b><span>visibilité</span></div>
+      <div><b>${t(sr)}</b><span>lever du soleil</span></div>
+      <div><b>${t(ss)}</b><span>coucher du soleil</span></div>
+      <div><b>${!sel && kp != null ? 'Kp ' + kp : '—'}</b><span>${sel ? 'Kp : à voir le jour même' : 'activité géomagn.' + (kp >= 5 ? ' ⚠' : '')}</span></div>
+    </div><p class="small">Prévision Open-Meteo, couverture nuageuse ${cloud ?? '—'} %. ${day > r.daily.time[6] ? 'Au-delà de 7 jours, la prévision est indicative : revérifiez la veille. ' : ''}Kp ≥ 5 : GPS moins fiable.</p>`;
+  a.wx = { vent: Math.round(v10), rafales: Math.round(g), quand: sel || null };
+  el.classList.remove('lvl-bad', 'lvl-warn', 'lvl-ok'); el.classList.add('lvl-' + lvl);
+  const vs = `vent ${Math.round(v10)} km/h, rafales ${Math.round(g)} km/h${w120 != null ? `, ${Math.round(w120)} km/h à 120 m` : ''}`;
+  a.wxC = { lvl, cat: 'Météo', title: `${whenTxt} : ${lvl === 'bad' ? 'vent trop fort' : lvl === 'warn' ? 'rafales importantes' : 'vent faible'} – ${vs}`,
+    detail: (lvl === 'bad' ? 'Vol déconseillé : au-delà de ~38 km/h, la plupart des drones C0/C1 ne tiennent plus leur position et peinent à revenir face au vent.' : lvl === 'warn' ? 'Vol possible avec prudence : gardez le drone près de vous, surveillez la batterie (le retour face au vent consomme plus) et évitez de monter haut.' : 'Conditions de vent favorables.') + (best && lvl !== 'ok' ? ` Créneau plus calme ce jour-là : ${H2(best.a.x)} – ${+best.b.x.slice(11, 13) + 1} h.` : '') };
+  renderCons(a);
 }
 let kpCache;
 async function kpIndex() {
