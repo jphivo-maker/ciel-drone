@@ -42,7 +42,7 @@ function field([k, label, type = 'text', opts], val, scope) {
   return `<label class="field"><span>${label}</span><input id="${id}" type="${type}" data-s="${scope}" data-k="${k}" value="${esc(v)}" ${type === 'number' ? 'inputmode="numeric"' : ''}></label>`;
 }
 
-const defH = m => m.height > 0 ? Math.min(m.height, 120) : 120;
+const defH = m => m.hmax > 0 ? m.hmax : m.height > 0 ? Math.min(m.height, 120) : 120;
 /* ---------- Format ---------- */
 function dms(v, pos, neg) {
   const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = ((a - d) * 3600 - m * 60).toFixed(1);
@@ -53,7 +53,7 @@ const fdate = s => s ? new Date(s + 'T12:00').toLocaleDateString('fr-FR', { week
 const today = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const CAP = ['au nord', 'au nord-est', 'à l’est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l’ouest', 'au nord-ouest'];
 const rems = m => (m.dgac?.remarks || []).map(x => x.trim().replace(/\.$/, '')).join('. ') + ((m.dgac?.remarks || []).length ? '.' : '');
-const near = m => (m.aero || []).find(x => x.nature !== 'Héliport') || (m.aero || [])[0];
+const near = m => m.aeroRef || (m.height != null && m.height < 120 ? (m.aero || []).find(x => x.nature !== 'Héliport' && x.km <= 10) : null);
 const geoLink = m => `https://www.geoportail.gouv.fr/carte?c=${m.center[1].toFixed(5)},${m.center[0].toFixed(5)}&z=16&l0=ORTHOIMAGERY.ORTHOPHOTOS::GEOPORTAIL:OGC:WMTS(1)&l1=TRANSPORTS.DRONES.RESTRICTIONS::GEOPORTAIL:OGC:WMTS(0.7)&permalink=yes`;
 
 /* ---------- Démarches à prévoir ---------- */
@@ -111,7 +111,7 @@ Coordonnées (WGS 84) :
 ${pts.map((c, i) => `  ${m.kind === 'zone' ? 'P' + (i + 1) : 'Point'} : ${ll(c[1], c[0])}`).join('\n')}
 ${m.kind === 'zone' ? 'Surface : ' + CD.fmtArea(m.area) + '\n' : ''}${g ? `Altitude du sol : ${g.min === g.max ? g.centre + ' m' : g.min + ' à ' + g.max + ' m'} (IGN RGE ALTI)\n` : ''}Carte DGAC des restrictions drones : ${(m.dgac?.limits || []).join(' ; ') || 'aucune restriction particulière'}
 ${(m.dgac?.remarks || []).map(x => '  ' + x).join('\n')}
-${(m.aero || []).length ? 'Aérodromes proches : ' + m.aero.map(x => `${x.nom}${x.icao ? ' (' + x.icao + ')' : ''} à ${CD.fmtKm(x.km)}${x.alt != null ? ', alt. ' + Math.round(x.alt) + ' m' : ''}`).join(' ; ') + '\n' : ''}${(m.natureFull || []).length ? 'Espaces naturels : ' + m.natureFull.map(n => n.type + ' ' + n.nom).join(' ; ') + '\n' : ''}${(m.zipva || []).length ? 'Zone interdite à la prise de vue : ' + m.zipva.map(z => z.site).join(' ; ') + '\n' : ''}Visualisation : ${geoLink(m)}`;
+${near(m) ? `Aérodrome concerné : ${near(m).nom}${near(m).icao ? ' (' + near(m).icao + ')' : ''} à ${CD.fmtKm(near(m).km)}${near(m).alt != null ? ', alt. ' + Math.round(near(m).alt) + ' m' : ''}\n` : ''}${m.H != null && m.refAlt != null ? `Hauteur de la zone : ${m.H} m (altitude de référence de l’aérodrome : ${m.refAlt} m) – hauteur max retenue au-dessus du sol : ${m.hmax} m, altitude max ${m.plaf} m (${Math.round(m.plaf * 3.2808)} ft)\n` : ''}${(m.natureFull || []).length ? 'Espaces naturels : ' + m.natureFull.map(n => n.type + ' ' + n.nom).join(' ; ') + '\n' : ''}${(m.zipva || []).length ? 'Zone interdite à la prise de vue : ' + m.zipva.map(z => z.site).join(' ; ') + '\n' : ''}Visualisation : ${geoLink(m)}`;
   return { exp, pilote, volTxt, annexe, dates, heures, lieu, ad, h, altMax };
 }
 

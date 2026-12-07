@@ -204,7 +204,7 @@ async function runAnalysis(a) {
     ? `<p class="coords">${a.center.lat.toFixed(5)}, ${a.center.lng.toFixed(5)}</p>`
     : `<p class="coords">${a.ring.length - 1} sommets · ${fmtArea(a.area)}</p>`;
   $('#info-b').innerHTML = head + `<div class="verdict v-load" id="vd"><div class="big">…</div><p>Interrogation de la carte DGAC</p></div>
-    <div id="r-drone"></div><div id="r-aero" class="card"><h4>Aérodromes et altitudes</h4><p class="small">Chargement…</p></div><div id="r-wx" class="card"><h4>Météo au point</h4><p class="small">Chargement…</p></div>
+    <div id="r-aero" class="card"><h4>Hauteur de vol autorisée</h4><p class="small">Calcul en cours…</p></div><div id="r-drone"></div><div id="r-wx" class="card"><h4>Météo au point</h4><p class="small">Chargement…</p></div>
     <div id="r-nat" class="card"><h4>Zones naturelles</h4><p class="small">Chargement…</p></div>
     <div id="r-reg" class="card"><h4>Autres contraintes</h4><p class="small">Chargement…</p></div>
     <div class="actions"><button class="btn ghost" id="a-save">Enregistrer</button><button class="btn" id="a-req">Préparer une demande</button></div>
@@ -247,8 +247,9 @@ async function runAnalysis(a) {
   });
   const pAero = Promise.all([aerodromes(a).catch(() => null), ground(a).catch(() => null), place(a).catch(() => null), pDgac]).then(([ad, gr, pl]) => {
     a.aero = ad || []; a.ground = gr; a.place = pl;
+    const c = calc(a); a.hmax = c ? c.hmax : (a.height ?? null); a.plaf = c?.plaf ?? null; a.aeroRef = concerned(a); a.refAlt = refAlt(a); a.H = c?.H ?? null;
     const el = $('#r-aero'); if (!el || last !== a) return;
-    el.innerHTML = aeroHtml(a);
+    el.innerHTML = aeroHtml(a); updVerdict(a);
   });
   a.ready = Promise.all([pDgac, pNat, pReg, pAero]).then(() => { if (a.saved) updateMission(a); });
   weather(a);
@@ -257,20 +258,47 @@ function refAlt(a) { const m = (a.dgac?.remarks || []).join(' ').match(/altitude
 function ceiling(a) { // hauteur la plus basse non nulle de la zone
   const hs = (a.dgac?.limits || []).map(heightOf).filter(h => h > 0); return hs.length ? Math.min(...hs) : null;
 }
+// Aérodrome à l'origine de la restriction : celui dont l'altitude correspond à l'« altitude de référence » de la carte DGAC
+function concerned(a) {
+  const ref = refAlt(a), L = (a.aero || []).filter(x => x.nature !== 'Héliport');
+  if (ref != null) { const m = L.filter(x => x.alt != null && Math.abs(x.alt - ref) <= 3).sort((x, y) => x.km - y.km)[0]; if (m) return m; }
+  if (a.height != null && a.height < 120) return L.find(x => x.km <= 10) || null;
+  return null;
+}
+// Hauteur réelle au-dessus du sol (calcul prudent)
+function calc(a) {
+  const H = ceiling(a), ref = refAlt(a), g = a.ground;
+  if (H == null) return null;
+  if (ref == null || !g) return { H, ref, g, hmax: H, hmin: H, plaf: g ? g.max + H : null };
+  const at = z => Math.max(0, Math.min(H, ref + H - z));
+  const hmax = at(g.max), hmin = at(g.min);
+  return { H, ref, g, hmax, hmin: Math.max(hmax, hmin), plaf: g.max + hmax, plafRef: ref + H };
+}
+const ft = m => Math.round(m * 3.2808);
 function aeroHtml(a) {
-  const g = a.ground, ref = refAlt(a), h = ceiling(a), pl = a.place;
-  let out = `<h4>Aérodromes et altitudes</h4>`;
-  if (pl) out += `<p class="small" style="margin:0 0 6px">Commune : <b>${esc(pl.commune)}</b> (${esc(pl.dep)} ${esc(pl.depCode)})</p>`;
-  out += a.aero?.length ? `<ul>${a.aero.map(x => `<li><b>${esc(x.nom)}</b>${x.icao ? ` <span class="tag">${esc(x.icao)}</span>` : ''} — ${fmtKm(x.km)}${x.alt != null ? ` · alt. ${Math.round(x.alt)} m` : ''}${x.usage && x.usage !== 'Civil' ? ` · ${esc(x.usage)}` : ''}</li>`).join('')}</ul>` : '<p class="small">Aucun aérodrome recensé à moins de 25 km.</p>';
-  if (g) out += `<p style="margin:8px 0 0;font-size:14px">Altitude du sol : <b>${g.min === g.max ? g.centre + ' m' : g.min + ' à ' + g.max + ' m'}</b></p>`;
-  if (ref != null) {
-    out += `<p style="margin:6px 0 0;font-size:14px">Altitude de référence de l’aérodrome : <b>${ref} m</b>.</p>`;
-    if (h != null && g) {
-      const plaf = ref + h, reste = plaf - g.max;
-      out += `<p style="margin:6px 0 0;font-size:14px">Si la hauteur de ${h} m se compte depuis l’aérodrome : plafond ≈ <b>${plaf} m d’altitude</b> (${Math.round(plaf * 3.2808)} ft), soit ≈ <b>${Math.max(0, reste)} m au-dessus du sol</b> au point le plus haut de la zone.</p><p class="small">Estimation à confirmer auprès de la DSAC ou de l’aérodrome.</p>`;
-    }
-  }
+  const c = calc(a), ad = concerned(a), pl = a.place, g = a.ground;
+  let out = `<h4>Hauteur de vol autorisée ${c ? `<span class="tag ${c.hmax === 0 ? 'bad' : c.hmax < 50 ? 'warn' : 'ok'}">${c.hmax} m max</span>` : ''}</h4>`;
+  if (a.height === 0) out += `<p class="small" style="margin:0 0 8px;color:var(--red)">Une partie de la zone est en vol interdit : le calcul ci-dessous vaut pour la partie autorisée.</p>`;
+  if (c) {
+    out += `<div class="wx hcalc">
+      <div><b>${c.H} m</b><span>hauteur de la zone (DGAC)</span></div>
+      <div><b>${c.ref != null ? c.ref + ' m' : '—'}</b><span>altitude de l’aérodrome</span></div>
+      <div><b>${g ? (g.min === g.max ? g.centre : g.min + '–' + g.max) + ' m' : '—'}</b><span>altitude du sol ${a.kind === 'zone' ? '(zone)' : 'au point'}</span></div>
+      <div class="res"><b>${c.hmax} m</b><span>hauteur max au-dessus du sol${a.kind === 'zone' && c.hmin !== c.hmax ? ` (jusqu’à ${c.hmin} m sur le point le plus bas)` : ''}</span></div>
+      <div class="res2"><b>${c.plaf != null ? c.plaf + ' m' : '—'}</b><span>altitude max${c.plaf != null ? ' · ' + ft(c.plaf) + ' ft' : ''}</span></div>
+    </div>`;
+    if (c.ref != null && g) out += `<p class="small">Calcul : ${c.ref} m (aérodrome) + ${c.H} m = plafond de ${c.plafRef} m d’altitude. Sol à ${g.max} m ${c.plafRef - g.max >= c.H ? `→ on reste limité à ${c.H} m au-dessus du sol` : `→ ${c.plafRef} − ${g.max} = <b>${c.hmax} m</b> au-dessus du sol`}. On retient toujours la plus basse des deux valeurs. À confirmer auprès de la DSAC en cas de doute.</p>`;
+  } else if (a.height === 0) out += `<p class="small">Vol interdit sur toute la zone : aucune hauteur autorisée sans dérogation.</p>`;
+  else if (a.height === 120) out += `<p class="small">Pas de limite particulière : 120 m maximum au-dessus du sol (catégorie ouverte).</p>`;
+  if (ad) out += `<p style="margin:10px 0 0;font-size:14px">Aérodrome concerné : <b>${esc(ad.nom)}</b>${ad.icao ? ` <span class="tag">${esc(ad.icao)}</span>` : ''} — ${fmtKm(ad.km)}${ad.alt != null ? ` · alt. ${Math.round(ad.alt)} m` : ''}</p>`;
+  if (pl) out += `<p class="small" style="margin:6px 0 0">Commune : ${esc(pl.commune)} (${esc(pl.dep)} ${esc(pl.depCode)})</p>`;
   return out;
+}
+function updVerdict(a) { // affine le bandeau avec la hauteur calculée
+  const c = calc(a), vd = $('#vd'); if (!c || !vd || last !== a || a.height === 0 || c.hmax >= c.H) return;
+  const v = verdictOf(c.hmax || 0);
+  vd.className = 'verdict ' + v.cls;
+  vd.innerHTML = `<div class="big">${c.hmax ? c.hmax + ' m max' : 'Vol interdit'}</div><p>Zone à ${c.H} m comptés depuis l’aérodrome (${c.ref} m) : il reste ${c.hmax} m au-dessus du sol ici.</p>`;
 }
 
 /* ---------- Météo (Open-Meteo) + indice Kp (NOAA) ---------- */
@@ -359,7 +387,8 @@ let missions = store.get('missions', []);
 function snap(a) {
   return { kind: a.kind, center: [a.center.lat, a.center.lng], ring: a.ring || null, area: a.area || 0, height: a.height ?? null,
     nature: a.nature || [], natureFull: a.natureFull || [], other: a.other || [], wx: a.wx || null, dgac: a.dgac || null,
-    zipva: a.zipva || [], psa: a.psa || [], aero: a.aero || [], ground: a.ground || null, place: a.place || null };
+    zipva: a.zipva || [], psa: a.psa || [], aero: a.aero || [], ground: a.ground || null, place: a.place || null,
+    hmax: a.hmax ?? null, plaf: a.plaf ?? null, aeroRef: a.aeroRef || null, refAlt: a.refAlt ?? null, H: a.H ?? null };
 }
 function saveMission(a, quiet) {
   const name = (a.place?.commune ? a.place.commune + ' – ' : '') + (a.kind === 'zone' ? 'zone' : 'point') + ' du ' + new Date().toLocaleDateString('fr-FR');
@@ -373,11 +402,20 @@ function updateMission(a) {
   Object.assign(m, snap(a)); store.set('missions', missions); renderMissions(); window.CDReq?.refresh(m.id);
 }
 function colorOf(h) { return h === 0 ? 'var(--red)' : h == null ? 'var(--mute)' : h < 120 ? 'var(--orange)' : 'var(--green)'; }
-function renderMissions() {
+function renderPreZone() {
+  const el = $('#pre-zone'); if (!el) return; const m = missions[0];
+  if (!m) { el.innerHTML = '<div class="card"><h4>Zone de vol</h4><p class="small">Analysez un point ou tracez une zone sur la carte et enregistrez-la : sa hauteur autorisée s’affichera ici.</p></div>'; return; }
+  const H = m.H ?? (m.height > 0 && m.height < 120 ? m.height : null), ad = m.aeroRef, g = m.ground;
+  el.innerHTML = `<div class="card"><h4>${esc(m.name)} <span class="tag ${m.hmax === 0 || (m.hmax == null && m.height === 0) ? 'bad' : (m.hmax ?? m.height) < 120 ? 'warn' : 'ok'}">${m.hmax ?? m.height ?? '?'} m max</span></h4>
+    <div class="wx hcalc"><div><b>${H != null ? H + ' m' : m.height === 120 ? '120 m' : '—'}</b><span>hauteur de la zone</span></div><div><b>${m.refAlt != null ? m.refAlt + ' m' : '—'}</b><span>altitude aérodrome</span></div><div><b>${g ? (g.min === g.max ? g.centre : g.min + '–' + g.max) + ' m' : '—'}</b><span>altitude du sol</span></div>
+    <div class="res"><b>${m.hmax ?? m.height ?? '—'} m</b><span>hauteur max au-dessus du sol</span></div><div class="res2"><b>${m.plaf != null ? m.plaf + ' m' : '—'}</b><span>altitude max${m.plaf != null ? ' · ' + ft(m.plaf) + ' ft' : ''}</span></div></div>
+    ${ad ? `<p class="small" style="margin-top:8px">Aérodrome concerné : ${esc(ad.nom)}${ad.icao ? ' (' + esc(ad.icao) + ')' : ''} — ${fmtKm(ad.km)}</p>` : ''}</div>`;
+}
+function renderMissions() { renderPreZone();
   const el = $('#missions');
   if (!missions.length) { el.innerHTML = '<div class="empty">Aucune mission. Analysez un point ou tracez une zone sur la carte, puis « Enregistrer la mission ».</div>'; return; }
   el.innerHTML = missions.map(m => `<div class="mis" data-id="${m.id}"><span class="dot" style="background:${colorOf(m.height)}"></span>
-    <div><b contenteditable="true" spellcheck="false" data-rename="${m.id}">${esc(m.name)}</b><small>${new Date(m.date).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} · ${m.height == null ? '?' : m.height === 0 ? 'Vol interdit' : m.height + ' m max'}${m.nature.length ? ' · ' + m.nature.length + ' zone(s) naturelle(s)' : ''}</small></div>
+    <div><b contenteditable="true" spellcheck="false" data-rename="${m.id}">${esc(m.name)}</b><small>${new Date(m.date).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} · ${m.height == null ? '?' : m.height === 0 && !m.hmax ? 'Vol interdit' : (m.hmax ?? m.height) + ' m max'}${m.nature.length ? ' · ' + m.nature.length + ' zone(s) naturelle(s)' : ''}</small></div>
     <button data-go="${m.id}">Voir</button><button data-del="${m.id}" aria-label="Supprimer">×</button></div>`).join('');
 }
 $('#missions').addEventListener('click', e => {
@@ -426,6 +464,6 @@ function showView(id) {
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) showView(b.dataset.v); });
 
 renderCheck(); renderMissions(); renderLayers();
-window.CD = { esc, store, toast, showView, fmtArea, fmtKm, heightOf, refAlt, ceiling, missions: () => missions, saveMissions: () => store.set('missions', missions) };
+window.CD = { calc, concerned, esc, store, toast, showView, fmtArea, fmtKm, heightOf, refAlt, ceiling, missions: () => missions, saveMissions: () => store.set('missions', missions) };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
