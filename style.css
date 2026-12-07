@@ -161,3 +161,12 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 .hlbar #hl-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:600}
 .hlbar .btn{flex:none;padding:8px 12px}
 @media (min-width:760px){.hlbar{left:auto;width:420px}}
+.wxwhen{display:flex;gap:8px;margin:2px 0 10px}.wxwhen .btn{flex:none;padding:8px 12px}.wxwhen select{flex:1;min-width:0;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit}
+.frise{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;height:78px;align-items:end}
+.frise button{all:unset;cursor:pointer;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-radius:6px;padding-bottom:2px}
+.frise i{display:block;width:100%;border-radius:4px 4px 2px 2px;background:var(--green)}
+.frise .f-warn i{background:var(--orange)}.frise .f-bad i{background:var(--red)}
+.frise span{font-size:10px;color:var(--mute);margin-top:2px}
+.frise .past{opacity:.35}.frise .nuit i{opacity:.55;background-image:repeating-linear-gradient(45deg,rgb(255 255 255/.35) 0 3px,transparent 3px 6px)}
+.frise .on{background:rgb(11 61 92/.12);outline:2px solid var(--ink,#0b3d5c)}.frise .on span{color:inherit;font-weight:700}
+.wxsel{margin:0 0 6px;font-weight:700;font-size:15px}
