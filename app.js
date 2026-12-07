@@ -223,6 +223,8 @@ async function runAnalysis(a) {
     const h = fs.length ? Math.min(...fs.map(f => heightOf(f.limite))) : 120;
     const v = verdictOf(h); a.height = h;
     vd.className = 'verdict ' + v.cls; vd.innerHTML = `<div class="big">${v.big}</div><p>${v.txt}</p>`;
+    const ok = ceiling(a); a.mixed = h === 0 && ok != null;
+    if (a.mixed) { vd.className = 'verdict v-mixed'; vd.innerHTML = `<div class="big">Zone mixte</div><p>Vol interdit sur une partie de la zone · ${ok} m max sur le reste. Redessinez la zone hors de la partie rouge pour voler sans dérogation.</p>`; }
     const rem = [...new Set(fs.map(f => f.remarque).filter(Boolean))];
     const lim = [...new Set(fs.map(f => f.limite).filter(Boolean))];
     if (rem.length || (a.kind === 'zone' && lim.length > 1))
@@ -295,7 +297,9 @@ function aeroHtml(a) {
   return out;
 }
 function updVerdict(a) { // affine le bandeau avec la hauteur calculée
-  const c = calc(a), vd = $('#vd'); if (!c || !vd || last !== a || a.height === 0 || c.hmax >= c.H) return;
+  const c = calc(a), vd = $('#vd'); if (!c || !vd || last !== a) return;
+  if (a.mixed) { vd.innerHTML = `<div class="big">Zone mixte</div><p>Vol interdit sur une partie de la zone · ailleurs ${c.hmax} m max au-dessus du sol${c.hmax < c.H ? ` (zone à ${c.H} m depuis l’aérodrome, ${c.ref} m)` : ''}. Redessinez la zone hors de la partie rouge pour voler sans dérogation.</p>`; return; }
+  if (a.height === 0 || c.hmax >= c.H) return;
   const v = verdictOf(c.hmax || 0);
   vd.className = 'verdict ' + v.cls;
   vd.innerHTML = `<div class="big">${c.hmax ? c.hmax + ' m max' : 'Vol interdit'}</div><p>Zone à ${c.H} m comptés depuis l’aérodrome (${c.ref} m) : il reste ${c.hmax} m au-dessus du sol ici.</p>`;
