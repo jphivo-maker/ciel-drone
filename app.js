@@ -914,15 +914,36 @@ function pipDraw(F, done) {
     x.font = `500 ${Math.round(h * .38)}px system-ui,sans-serif`; x.fillText((done.has(i) ? '✓ ' : '') + f.lbl.replace('Choisissez votre type de vol', 'Type de vol').replace(' ou survolés', ''), 24, y + h * .62);
     x.font = `800 ${Math.round(h * .58)}px system-ui,sans-serif`; x.textAlign = 'right'; x.fillText(f.val, 616, y + h * .68); x.textAlign = 'left';
   });
-  if (!pipV.srcObject) { pipV.srcObject = pipC.captureStream(5); pipV.play().catch(() => {}); }
+  pipRec();
+}
+// iPhone : la mini-fenêtre accepte mieux une vraie petite vidéo (enregistrée depuis le dessin) qu'un flux direct
+let pipTok = 0;
+function pipRec() {
+  const tok = ++pipTok, stream = pipC.captureStream(15);
+  const mt = ['video/mp4', 'video/webm;codecs=vp8', 'video/webm'].find(t => window.MediaRecorder?.isTypeSupported?.(t));
+  if (!mt) { if (!pipV.srcObject) { pipV.srcObject = stream; pipV.play().catch(() => {}); } return; }
+  const x = pipC.getContext('2d'), rec = new MediaRecorder(stream, { mimeType: mt }), parts = [];
+  let f = 0; const tick = () => { if (rec.state !== 'recording') return; x.fillStyle = f++ % 2 ? '#0f1720' : '#101821'; x.fillRect(636, 356, 4, 4); requestAnimationFrame(tick); };
+  rec.ondataavailable = e => e.data.size && parts.push(e.data);
+  rec.onstop = () => {
+    if (tok !== pipTok) return;
+    const url = URL.createObjectURL(new Blob(parts, { type: mt.split(';')[0] })), old = pipV.src, inPip = document.pictureInPictureElement === pipV || pipV.webkitPresentationMode === 'picture-in-picture';
+    pipV.srcObject = null; pipV.loop = true; pipV.src = url; pipV.play().catch(() => {});
+    if (old?.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(old), 3000);
+    if (inPip) pipV.addEventListener('loadeddata', () => pipV.play().catch(() => {}), { once: true });
+  };
+  rec.start(); tick(); setTimeout(() => rec.state === 'recording' && rec.stop(), 1200);
 }
 async function pipOpen(F, done) {
-  pipDraw(F, done);
   try {
-    if (pipV.requestPictureInPicture) await pipV.requestPictureInPicture();
-    else pipV.webkitSetPresentationMode('picture-in-picture');
+    if (pipV.readyState < 2) throw new Error('pas prête');
+    if (pipV.paused) pipV.play().catch(() => {});
+    if (pipV.webkitSupportsPresentationMode?.('picture-in-picture')) pipV.webkitSetPresentationMode('picture-in-picture');
+    else await pipV.requestPictureInPicture();
     toast('Ouvrez SOFIA : la mini-fenêtre reste visible. Vous pouvez la déplacer ou l’agrandir.');
-  } catch { toast('Mini-fenêtre impossible ici : faites une capture d’écran de cette page avant d’ouvrir SOFIA'); }
+  } catch (e) {
+    toast(e.message === 'pas prête' ? 'Préparation de la mini-fenêtre… réessayez dans 2 secondes' : `Mini-fenêtre refusée par le téléphone (${e.name || e.message}) : faites une capture d’écran de cette page avant d’ouvrir SOFIA`);
+  }
 }
 
 /* ---------- Onglets ---------- */
