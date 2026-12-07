@@ -123,10 +123,12 @@ function renderLayers() {
       <div class="lyr"><span class="sw" style="background:${l.color}"></span><label for="l-${l.id}">${l.name}${l.sub ? `<small>${l.sub}</small>` : ''}</label><input type="checkbox" class="tg" id="l-${l.id}" data-l="${l.id}" ${l.on ? 'checked' : ''}></div>
       <input type="range" class="op" min="0.1" max="1" step="0.05" value="${l.op}" data-op="${l.id}" aria-label="Opacité ${l.name}">
       ${l.legend ? `<img class="legend" alt="Légende des restrictions drones" src="${GP}/annexes/ressources/legendes/TRANSPORTS.DRONES.RESTRICTIONS-legend.png">` : ''}`).join('')}</div>`).join('') +
+    `<div class="grp"><h3>Aviation</h3><div class="lyr"><span class="sw" style="background:#2b2f36"></span><label for="l-rwy">Pistes et hélistations<small>Axes d’arrivée et de départ des avions, « H » des hélicoptères (zoom proche)</small></label><input type="checkbox" class="tg" id="l-rwy" ${rwyOn ? 'checked' : ''}></div></div>` +
     `<p class="small">Sources : IGN Géoplateforme, DGAC (carte des restrictions UAS), PatriNat (OFB/MNHN). Les données officielles font foi : vérifiez aussi les NOTAM et zones temporaires.</p>`;
 }
 $('#layers-b').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) setBase(b.dataset.b); });
 $('#layers-b').addEventListener('change', e => {
+  if (e.target.id === 'l-rwy') { rwyOn = e.target.checked; store.set('rwy', rwyOn); return loadRwy(); }
   const id = e.target.dataset.l; if (!id) return; const l = LAYERS.find(x => x.id === id);
   l.on = e.target.checked; l.on ? wms[id].addTo(map) : map.removeLayer(wms[id]); saveLayers();
 });
@@ -134,6 +136,115 @@ $('#layers-b').addEventListener('input', e => {
   const id = e.target.dataset.op; if (!id) return; const l = LAYERS.find(x => x.id === id);
   l.op = +e.target.value; wms[id].setOpacity(l.op); saveLayers();
 });
+
+/* ---------- Pistes d'aérodrome et hélistations (BD TOPO IGN) ---------- */
+let rwyOn = store.get('rwy', true), rwyT, rwySeq = 0;
+const rwyLayer = L.layerGroup().addTo(map);
+const DECL = 2; // déclinaison magnétique moyenne en France (°E) : numéro de piste ≈ cap magnétique / 10
+// Axe principal d'une surface (analyse en composantes principales) : centre, direction, longueur, largeur
+function axisOf(coords) {
+  const lat0 = coords[0][1], kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540;
+  const P = coords.map(c => [(c[0] - coords[0][0]) * kx, (c[1] - lat0) * ky]), n = P.length;
+  const mx = P.reduce((s, p) => s + p[0], 0) / n, my = P.reduce((s, p) => s + p[1], 0) / n;
+  let sxx = 0, syy = 0, sxy = 0; for (const [x, y] of P) { sxx += (x - mx) ** 2; syy += (y - my) ** 2; sxy += (x - mx) * (y - my); }
+  const th = 0.5 * Math.atan2(2 * sxy, sxx - syy), u = [Math.cos(th), Math.sin(th)];
+  const pr = P.map(p => (p[0] - mx) * u[0] + (p[1] - my) * u[1]), w = P.map(p => -(p[0] - mx) * u[1] + (p[1] - my) * u[0]);
+  const a = Math.min(...pr), b = Math.max(...pr), toLL = t => [lat0 + (my + t * u[1]) / ky, coords[0][0] + (mx + t * u[0]) / kx];
+  const hdg = ((90 - th * 180 / Math.PI) % 360 + 360) % 360; // cap vrai de l'extrémité « b »
+  return { len: b - a, wid: Math.max(...w) - Math.min(...w), A: toLL(a), B: toLL(b), at: t => toLL(t < 0 ? a + t : b + t), a, b, hdg };
+}
+const qfu = h => { const n = Math.round((((h - DECL) % 360) + 360) % 360 / 10) || 36; return String(n).padStart(2, '0'); };
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+async function overpass(q) {
+  for (const u of OVERPASS) {
+    try { const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (r.ok) return (await r.json()).elements || []; } catch {}
+  }
+  throw new Error('overpass');
+}
+const brg = (p, q) => bearing({ lat: p[0], lng: p[1] }, { lat: q[0], lng: q[1] });
+const dest = (p, h, m) => { const r = h * Math.PI / 180; return [p[0] + m * Math.cos(r) / 110540, p[1] + m * Math.sin(r) / (111320 * Math.cos(p[0] * Math.PI / 180))]; };
+// Dessin d'une piste : rectangle, axe, numéros aux seuils, flèches d'arrivée sur 3 km
+function drawRunway(A, B, o) {
+  const ctr = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], hAB = brg(A, B), len = dist({ lat: A[0], lng: A[1] }, { lat: B[0], lng: B[1] }) * 1000;
+  const mpp = 156543 * Math.cos(ctr[0] * Math.PI / 180) / 2 ** map.getZoom(), wpx = Math.max(10, Math.round((o.width || (o.herbe ? 60 : 40)) / mpp));
+  const parts = (o.ref || '').split('/').map(x => x.trim()).filter(Boolean);
+  const lab = h => { const q = +qfu(h); const m = parts.find(x => Math.abs(((parseInt(x) - q + 54) % 36) - 18) <= 2); return m || qfu(h); };
+  const nA = lab(hAB), nB = lab((hAB + 180) % 360);
+  const tip = `<b>${esc(o.name || 'Aérodrome')}</b><br>Piste ${esc(o.ref || [nA, nB].sort().join('/'))} · ${Math.round(len / 10) * 10} m${o.herbe ? ' · herbe' : ''}<br><small>Avions alignés sur cet axe à l’arrivée et au départ, à basse hauteur.</small>`;
+  L.polyline([A, B], { color: o.herbe ? '#3d7a3a' : '#2b2f36', weight: wpx, lineCap: 'butt', opacity: .95 }).bindTooltip(tip).addTo(rwyLayer);
+  L.polyline([A, B], { color: '#fff', weight: Math.max(1.5, wpx / 8), dashArray: '10 8', interactive: false }).addTo(rwyLayer);
+  for (const [thr, num, cap] of [[A, nA, hAB], [B, nB, (hAB + 180) % 360]]) {
+    const end = dest(thr, (cap + 180) % 360, 3000), mid = dest(thr, (cap + 180) % 360, 1500);
+    L.polyline([thr, end], { color: '#0b3d5c', weight: 3, opacity: .85, dashArray: '2 8', lineCap: 'round' }).bindTooltip(tip).addTo(rwyLayer);
+    L.marker(mid, { interactive: false, icon: L.divIcon({ className: '', html: `<div class="rwy-arr" style="transform:rotate(${cap - 90}deg)">➤</div>`, iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(rwyLayer);
+    L.marker(thr, { icon: L.divIcon({ className: '', html: `<div class="rwy-num">${esc(num)}</div>`, iconSize: [34, 20], iconAnchor: [17, 10] }) }).bindTooltip(tip).addTo(rwyLayer);
+  }
+}
+function drawHeli(lat, lng, name) {
+  L.marker([lat, lng], { icon: L.divIcon({ className: '', html: '<div class="heli">H</div>', iconSize: [30, 30], iconAnchor: [15, 15] }) })
+    .bindTooltip(`<b>${esc(name || 'Hélistation')}</b><br><small>Hélicoptères en approche dans toutes les directions.</small>`).addTo(rwyLayer);
+}
+const rwyCache = new Map();
+function loadRwy() {
+  clearTimeout(rwyT);
+  rwyT = setTimeout(async () => {
+    const seq = ++rwySeq;
+    if (!rwyOn || map.getZoom() < 11) { rwyLayer.clearLayers(); return; }
+    const bb = map.getBounds().pad(0.3), r2 = x => Math.round(x * 20) / 20; // grille de 0,05° pour réutiliser les résultats
+    const S = r2(bb.getSouth() - .025), W = r2(bb.getWest() - .025), N = r2(bb.getNorth() + .025), E = r2(bb.getEast() + .025), k = [S, W, N, E].join(',');
+    let data = rwyCache.get(k);
+    if (!data) {
+      try {
+        const el = await overpass(`[out:json][timeout:25];(way["aeroway"="runway"](${k});nw["aeroway"~"^(helipad|heliport)$"](${k}););out geom tags;`);
+        data = { osm: el };
+      } catch {
+        const w = `POLYGON((${W} ${S},${E} ${S},${E} ${N},${W} ${N},${W} ${S}))`;
+        const [pist, aer] = await Promise.all([
+          wfs('BDTOPO_V3:piste_d_aerodrome', 'nature,geometrie', w, 'geometrie', true, " AND etat_de_l_objet='En service'").catch(() => []),
+          wfs('BDTOPO_V3:aerodrome', 'toponyme,nature,code_icao,geometrie', w, 'geometrie', true, " AND etat_de_l_objet='En service'").catch(() => [])]);
+        data = { pist, aer };
+      }
+      rwyCache.set(k, data);
+    }
+    if (seq !== rwySeq) return;
+    rwyLayer.clearLayers();
+    // Une seule piste par aérodrome : la plus longue (les autres pistes à moins de 3 km sont ignorées)
+    const cand = [], keep = [];
+    if (data.osm) {
+      for (const e of data.osm) {
+        const t = e.tags || {};
+        if (t.aeroway === 'runway' && e.geometry?.length > 1) {
+          const g = e.geometry.map(p => [p.lat, p.lon]);
+          cand.push([g[0], g[g.length - 1], { ref: t.ref, width: +t.width || null, herbe: /grass|herbe|ground|dirt/i.test(t.surface || ''), name: t['name'] || '' }]);
+        } else if (/heli/.test(t.aeroway)) {
+          const pts = e.geometry || (e.lat ? [{ lat: e.lat, lon: e.lon }] : []); if (!pts.length) continue;
+          drawHeli(pts.reduce((s, p) => s + p.lat, 0) / pts.length, pts.reduce((s, p) => s + p.lon, 0) / pts.length, t.name || (t.aeroway === 'helipad' ? 'Hélistation' : 'Héliport'));
+        }
+      }
+    } else {
+    // Secours IGN : seules les pistes nettes (longues et étroites) sont dessinées
+    const ads = data.aer.map(f => { let r = f.geometry?.coordinates; while (Array.isArray(r?.[0]?.[0])) r = r[0];
+      return r ? { ...f.properties, lat: r.reduce((s, x) => s + x[1], 0) / r.length, lng: r.reduce((s, x) => s + x[0], 0) / r.length } : null; }).filter(Boolean);
+    for (const f of data.pist) {
+      const g = f.geometry; if (!g) continue;
+      const ring = (g.type === 'MultiPolygon' ? g.coordinates.flatMap(p => p[0]) : g.coordinates[0]);
+      const ax = axisOf(ring), area = areaM2(ring);
+      const mw = area / ax.len; if (ax.len < 500 || mw > 120 || ax.len / mw < 8) continue; // largeur moyenne : écarte aires de parking et bretelles
+      const ctr = { lat: (ax.A[0] + ax.B[0]) / 2, lng: (ax.A[1] + ax.B[1]) / 2 };
+      const ad = ads.filter(x => x.nature !== 'Héliport').map(x => ({ ...x, d: dist(ctr, x) })).sort((x, y) => x.d - y.d)[0];
+      cand.push([ax.A, ax.B, { herbe: /herbe/i.test(f.properties.nature || ''), name: ad && ad.d < 3 ? `${ad.toponyme || 'Aérodrome'}${ad.code_icao ? ' (' + ad.code_icao + ')' : ''}` : '' }]);
+    }
+    for (const h of ads.filter(x => x.nature === 'Héliport')) drawHeli(h.lat, h.lng, h.toponyme);
+    }
+    const P = x => ({ lat: x[0], lng: x[1] }), mid = c => ({ lat: (c[0][0] + c[1][0]) / 2, lng: (c[0][1] + c[1][1]) / 2 });
+    cand.map(c => [...c, dist(P(c[0]), P(c[1]))]).sort((x, y) => y[3] - x[3])
+      .forEach(c => { if (!keep.some(k => dist(mid(k), mid(c)) < 3)) keep.push(c); });
+    keep.forEach(c => drawRunway(c[0], c[1], c[2]));
+  }, 400);
+}
+function areaM2(r) { const lat0 = r[0][1], kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540; let A = 0;
+  for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; A += (p[0] - r[0][0]) * kx * (q[1] - lat0) * ky - (q[0] - r[0][0]) * kx * (p[1] - lat0) * ky; } return Math.abs(A) / 2; }
+map.on('moveend', loadRwy); loadRwy();
 
 /* ---------- Panneaux ---------- */
 function open(id) { for (const s of ['layers', 'info']) $('#' + s).hidden = s !== id; $('#b-layers').classList.toggle('on', id === 'layers'); }
@@ -370,7 +481,7 @@ async function copyNotam(a) {
   const txt = [`NOTAM – vol drone le ${day}${a.place ? ' à ' + a.place.commune : ''}`,
     ad.length ? `Aérodromes : ${ad.map(x => `${x.icao} (${x.nom.replace(/^A[ée]rodrome (de |d')?/i, '')}, ${fmtKm(x.km)})`).join(' ; ')}` : 'Aucun aérodrome avec code OACI à proximité',
     `Position : ${dms(c.lat, 'N', 'S')} ${dms(c.lng, 'E', 'O')} (${c.lat.toFixed(5)}, ${c.lng.toFixed(5)})`,
-    (a.hmax ?? a.height) === 0 ? 'Vol interdit sans autorisation à ce point' : `Hauteur max : ${a.hmax ?? a.height ?? 120} m / sol`].join('\n');
+    (a.hmax ?? a.height) == null ? '' : (a.hmax ?? a.height) === 0 ? 'Vol interdit sans autorisation à ce point' : `Hauteur max : ${a.hmax ?? a.height} m / sol`].filter(Boolean).join('\n');
   try { await navigator.clipboard.writeText(txt); toast(ad.length ? `Copié : ${ad.map(x => x.icao).join(', ')} et la position` : 'Position copiée'); }
   catch { prompt('Copiez ces informations :', txt); }
 }
@@ -637,14 +748,47 @@ $('#pre-reset').onclick = () => { ck = {}; store.set('check', ck); renderCheck()
 $('#pre-notes').value = store.get('notes', '');
 $('#pre-notes').addEventListener('input', e => store.set('notes', e.target.value));
 
+/* ---------- Onglet NOTAM ---------- */
+let notamA = null;
+async function renderNotam() {
+  const el = $('#notam');
+  // Zone : le dernier point analysé, sinon le centre de la carte
+  const src = last || { center: map.getCenter() }, key = src.center.lat.toFixed(4) + ',' + src.center.lng.toFixed(4);
+  if (!notamA || notamA.key !== key) {
+    notamA = { key, center: src.center, wxSel: src.wxSel, aero: src.aero, place: src.place, hmax: src.hmax, height: src.height, fromLast: !!last };
+    el.innerHTML = '<p class="small">Recherche des aérodromes proches…</p>';
+    if (!notamA.aero) notamA.aero = await aerodromes(notamA).catch(() => []);
+    if (!notamA.place) notamA.place = await place(notamA).catch(() => null);
+  }
+  const a = notamA, ad = (a.aero || []).filter(x => x.icao).slice(0, 3);
+  const chk = store.get('notamChk', null), day = store.get('notamDay', (a.wxSel || '').slice(0, 10) || new Date().toISOString().slice(0, 10));
+  a.wxSel = day + 'T12:00';
+  el.innerHTML = `<div class="card"><h4>Zone</h4>
+      <p style="margin:0 0 4px;font-size:15px"><b>${esc(a.place?.commune || 'Point')}</b>${a.place ? ` (${esc(a.place.depCode)})` : ''} · <small>${a.fromLast ? 'dernier point analysé' : 'centre de la carte'}</small></p>
+      <p class="small" style="margin:0">${dms(a.center.lat, 'N', 'S')} ${dms(a.center.lng, 'E', 'O')}</p>
+      <label class="field"><span>Date du vol</span><input type="date" id="n-day" value="${day}"></label>
+      <h4 style="margin-top:14px">Aérodromes à vérifier</h4>
+      ${ad.length ? `<div class="icaos">${ad.map(x => `<div><b>${esc(x.icao)}</b><span>${esc(x.nom.replace(/^A[ée]rodrome (de |d')?/i, ''))} · ${fmtKm(x.km)}</span></div>`).join('')}</div>` : '<p class="small">Aucun aérodrome avec code OACI à moins de 25 km : recherchez par position dans SOFIA.</p>'}
+    </div>
+    <button class="btn wide" id="n-copy">📋 1. Copier les infos</button>
+    <a class="btn wide" id="n-open" href="https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html" target="_blank" rel="noopener" style="margin-top:8px;display:block;box-sizing:border-box;line-height:44px;text-align:center;text-decoration:none">2. Ouvrir SOFIA Briefing ›</a>
+    <p class="small">Dans SOFIA : collez les codes (${ad.map(x => esc(x.icao)).join(', ') || 'ou la position'}), choisissez la date, puis lisez les NOTAM et les zones actives.</p>
+    <button class="btn ghost wide" id="n-done">${chk ? `✅ Vérifiés le ${new Date(chk).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · revérifier` : '3. J’ai vérifié les NOTAM'}</button>
+    <p class="small">Pour changer de zone : touchez un autre point sur la carte, puis revenez ici.</p>`;
+  $('#n-copy').onclick = () => copyNotam(a);
+  $('#n-day').onchange = e => { store.set('notamDay', e.target.value); renderNotam(); };
+  $('#n-done').onclick = () => { store.set('notamChk', Date.now()); toast('Vérification enregistrée'); renderNotam(); };
+}
+
 /* ---------- Onglets ---------- */
 function showView(id) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === id));
   if (id === 'v-map') setTimeout(() => map.invalidateSize(), 30);
+  if (id === 'v-notam') renderNotam();
 }
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) showView(b.dataset.v); });
-const HASH = { carte: 'v-map', prevol: 'v-pre', demande: 'v-req', missions: 'v-mis' };
+const HASH = { carte: 'v-map', prevol: 'v-pre', demande: 'v-req', missions: 'v-mis', notam: 'v-notam' };
 // Lien personnel « #profil=… » : importe le profil sur cet appareil. Le fragment d'URL n'est jamais envoyé au serveur, rien n'est publié.
 function importProfil(h) {
   const b = h.slice(h.indexOf('#profil=') + 8).trim().replace(/-/g, '+').replace(/_/g, '/');

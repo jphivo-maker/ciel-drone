@@ -175,3 +175,8 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 .dlbox .dl-in{margin-top:0}.dlbox input{font-size:16px}
 .dl-lbl{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--mute)}.dl-big{margin:2px 0 4px;font-size:21px;font-weight:800}
 .dlbox details summary{font-size:13px;font-weight:600;cursor:pointer;margin-top:4px}
+.rwy-num{background:#fff;color:#2b2f36;border:2px solid #2b2f36;border-radius:6px;font:800 12px/16px system-ui;text-align:center;box-shadow:0 1px 4px rgb(0 0 0/.3)}
+.rwy-arr{color:#0b3d5c;font-size:18px;line-height:22px;text-align:center;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.heli{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #d93025;color:#d93025;font:900 16px/24px system-ui;text-align:center;box-shadow:0 1px 5px rgb(0 0 0/.35)}
+.icaos{display:grid;gap:6px}.icaos div{display:flex;gap:10px;align-items:baseline;background:var(--bg);border-radius:10px;padding:8px 10px}.icaos b{font-size:18px;letter-spacing:.04em}.icaos span{font-size:13px;color:var(--mute)}
+.tabs button{min-width:0}

@@ -14,7 +14,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <div id="app">
@@ -91,18 +91,28 @@
     </div>
   </section>
 
+  <!-- NOTAM -->
+  <section id="v-notam" class="view">
+    <div class="page">
+      <h1>NOTAM</h1>
+      <p class="lead">Les zones temporaires (exercices militaires, hélicoptères, manifestations…) ne sont pas sur la carte. Vérifiez-les la veille et le jour du vol.</p>
+      <div id="notam"></div>
+    </div>
+  </section>
+
   <nav class="tabs">
     <button data-v="v-map" class="on"><svg viewBox="0 0 24 24" class="ic"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z"/><path d="M9 4v14M15 6v14"/></svg>Carte</button>
     <button data-v="v-pre"><svg viewBox="0 0 24 24" class="ic"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg>Prévol</button>
     <button data-v="v-req"><svg viewBox="0 0 24 24" class="ic"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Demande</button>
     <button data-v="v-mis"><svg viewBox="0 0 24 24" class="ic"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Missions</button>
+    <button data-v="v-notam"><svg viewBox="0 0 24 24" class="ic"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17v.5"/></svg>NOTAM</button>
   </nav>
   <div id="toast" class="toast" hidden></div>
 </div>
 <pre id="print"></pre>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="app.js?v=16"></script>
-<script src="demande.js?v=16"></script>
-<script src="cerfa.js?v=16"></script>
+<script src="app.js?v=17"></script>
+<script src="demande.js?v=17"></script>
+<script src="cerfa.js?v=17"></script>
 </body>
 </html>
