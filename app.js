@@ -272,9 +272,9 @@ function calc(a) {
   const H = ceiling(a), ref = refAlt(a), g = a.ground;
   if (H == null) return null;
   if (ref == null || !g) return { H, ref, g, hmax: H, hmin: H, plaf: g ? g.max + H : null };
-  const at = z => Math.max(0, Math.min(H, ref + H - z));
+  const at = z => Math.max(0, Math.min(120, ref + H - z)); // plafond = aérodrome + H, jamais plus de 120 m / sol
   const hmax = at(g.max), hmin = at(g.min);
-  return { H, ref, g, hmax, hmin: Math.max(hmax, hmin), plaf: g.max + hmax, plafRef: ref + H };
+  return { H, ref, g, hmax, hmin, plaf: g.max + hmax, plafRef: ref + H };
 }
 const ft = m => Math.round(m * 3.2808);
 function aeroHtml(a) {
@@ -286,10 +286,10 @@ function aeroHtml(a) {
       <div><b>${c.H} m</b><span>hauteur de la zone (DGAC)</span></div>
       <div><b>${c.ref != null ? c.ref + ' m' : '—'}</b><span>altitude de l’aérodrome</span></div>
       <div><b>${g ? (g.min === g.max ? g.centre : g.min + '–' + g.max) + ' m' : '—'}</b><span>altitude du sol ${a.kind === 'zone' ? '(zone)' : 'au point'}</span></div>
-      <div class="res"><b>${c.hmax} m</b><span>hauteur max au-dessus du sol${a.kind === 'zone' && c.hmin !== c.hmax ? ` (jusqu’à ${c.hmin} m sur le point le plus bas)` : ''}</span></div>
+      <div class="res"><b>${c.hmax} m</b><span>hauteur max au-dessus du sol${a.kind === 'zone' && c.hmin !== c.hmax ? ` (au point le plus haut · jusqu’à ${c.hmin} m au point le plus bas)` : ''}</span></div>
       <div class="res2"><b>${c.plaf != null ? c.plaf + ' m' : '—'}</b><span>altitude max${c.plaf != null ? ' · ' + ft(c.plaf) + ' ft' : ''}</span></div>
     </div>`;
-    if (c.ref != null && g) out += `<p class="small">Calcul : ${c.ref} m (aérodrome) + ${c.H} m = plafond de ${c.plafRef} m d’altitude. Sol à ${g.max} m ${c.plafRef - g.max >= c.H ? `→ on reste limité à ${c.H} m au-dessus du sol` : `→ ${c.plafRef} − ${g.max} = <b>${c.hmax} m</b> au-dessus du sol`}. On retient toujours la plus basse des deux valeurs. À confirmer auprès de la DSAC en cas de doute.</p>`;
+    if (c.ref != null && g) out += `<p class="small">Calcul : ${c.ref} m (aérodrome) + ${c.H} m = plafond de ${c.plafRef} m d’altitude. Sol à ${g.max} m → ${c.plafRef} − ${g.max} = <b>${c.plafRef - g.max} m</b>${c.plafRef - g.max > 120 ? ', limité à <b>120 m</b> (maximum de la catégorie ouverte)' : ''} au-dessus du sol. Terrain plus haut que l’aérodrome : la hauteur diminue ; plus bas : elle augmente.</p>`;
   } else if (a.height === 0) out += `<p class="small">Vol interdit sur toute la zone : aucune hauteur autorisée sans dérogation.</p>`;
   else if (a.height === 120) out += `<p class="small">Pas de limite particulière : 120 m maximum au-dessus du sol (catégorie ouverte).</p>`;
   if (ad) out += `<p style="margin:10px 0 0;font-size:14px">Aérodrome concerné : <b>${esc(ad.nom)}</b>${ad.icao ? ` <span class="tag">${esc(ad.icao)}</span>` : ''} — ${fmtKm(ad.km)}${ad.alt != null ? ` · alt. ${Math.round(ad.alt)} m` : ''}</p>`;
@@ -298,11 +298,11 @@ function aeroHtml(a) {
 }
 function updVerdict(a) { // affine le bandeau avec la hauteur calculée
   const c = calc(a), vd = $('#vd'); if (!c || !vd || last !== a) return;
-  if (a.mixed) { vd.innerHTML = `<div class="big">Zone mixte</div><p>Vol interdit sur une partie de la zone · ailleurs ${c.hmax} m max au-dessus du sol${c.hmax < c.H ? ` (zone à ${c.H} m depuis l’aérodrome, ${c.ref} m)` : ''}. Redessinez la zone hors de la partie rouge pour voler sans dérogation.</p>`; return; }
-  if (a.height === 0 || c.hmax >= c.H) return;
+  if (a.mixed) { vd.innerHTML = `<div class="big">Zone mixte</div><p>Vol interdit sur une partie de la zone · ailleurs ${c.hmax} m max au-dessus du sol${c.ref != null ? ` (${c.H} m comptés depuis l’aérodrome à ${c.ref} m)` : ''}. Redessinez la zone hors de la partie rouge pour voler sans dérogation.</p>`; return; }
+  if (a.height === 0 || c.ref == null || c.hmax === c.H) return;
   const v = verdictOf(c.hmax || 0);
   vd.className = 'verdict ' + v.cls;
-  vd.innerHTML = `<div class="big">${c.hmax ? c.hmax + ' m max' : 'Vol interdit'}</div><p>Zone à ${c.H} m comptés depuis l’aérodrome (${c.ref} m) : il reste ${c.hmax} m au-dessus du sol ici.</p>`;
+  vd.innerHTML = `<div class="big">${c.hmax ? c.hmax + ' m max' : 'Vol interdit'}</div><p>Zone à ${c.H} m comptés depuis l’aérodrome (${c.ref} m). Sol à ${c.g.max} m : ${c.hmax > c.H ? 'terrain plus bas, la hauteur augmente' : 'terrain plus haut, la hauteur diminue'} → ${c.hmax} m au-dessus du sol${a.kind === 'zone' ? ' au point le plus haut' : ''}.</p>`;
 }
 
 /* ---------- Météo (Open-Meteo) + indice Kp (NOAA) ---------- */
