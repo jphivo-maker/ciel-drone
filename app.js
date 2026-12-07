@@ -42,13 +42,22 @@ const NATURE = [
   { t: 'patrinat_pnr:pnr', n: 'Parc naturel régional' }
 ];
 
+// Remet une géométrie en longitude/latitude : inverse l'ordre si le serveur a répondu en latitude/longitude, écarte les coordonnées hors degrés
+function lonLat(g) {
+  let c = g.coordinates; while (Array.isArray(c?.[0])) c = c[0];
+  if (!c || Math.abs(c[0]) > 180 || Math.abs(c[1]) > 90) return null;
+  if (!(c[0] > 38 && c[0] < 53 && c[1] > -6 && c[1] < 10)) return g; // déjà dans l'ordre lon/lat (France métropolitaine)
+  const sw = a => typeof a[0] === 'number' ? [a[1], a[0], ...a.slice(2)] : a.map(sw);
+  return { ...g, coordinates: sw(g.coordinates) };
+}
 async function wfs(type, props, wkt, gcol = 'geom', full = false, extra = '') {
   const p = new URLSearchParams({ SERVICE: 'WFS', VERSION: '2.0.0', REQUEST: 'GetFeature', TYPENAMES: type,
     OUTPUTFORMAT: 'application/json', PROPERTYNAME: props, COUNT: '80', CQL_FILTER: `INTERSECTS(${gcol},SRID=4326;${wkt})${extra}` });
+  if (full) p.set('SRSNAME', 'EPSG:4326'); // géométries en degrés (certaines couches sont stockées en Lambert 93)
   const r = await fetch(`${GP}/wfs/ows?${p}`);
   if (!r.ok) throw new Error('WFS ' + r.status);
   const j = await r.json();
-  return (j.features || []).map(f => full ? f : (f.properties || {}));
+  return (j.features || []).map(f => full ? (f.geometry && (f.geometry = lonLat(f.geometry)), f) : (f.properties || {}));
 }
 const toRad = d => d * Math.PI / 180;
 function dist(a, b) { // km entre {lat,lng}
@@ -474,7 +483,15 @@ function constraints(a) {
   }
   (a.mil || []).forEach((m, i) => add('mil' + m.k[1] + m.nom, { lvl: m.k[3], cat: 'Zone militaire', title: `${m.k[1]}${m.nom ? ' « ' + m.nom.charAt(0) + m.nom.slice(1).toLowerCase() + ' »' : ''}`, detail: m.k[2], who: 'Activité publiée par le SIA (SOFIA Briefing)', link: 'https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html', linkTxt: 'Vérifier l’activité', gj: m.gj }));
   (a.zipva || []).forEach((z, i) => add('z' + i, { lvl: 'bad', cat: 'Prise de vue', title: `Photo / vidéo interdite – ${z.site || 'zone ZIPVA'}`, detail: 'Zone interdite à la prise de vue aérienne : aucune image sans autorisation.', who: z.ministere || 'Ministère concerné', geo: { t: 'ORTHOIMAGERY.ORTHOPHOS.RESTRICTEDAREAS:arrete', wkt: a.wkt } }));
-  (a.natureFull || []).forEach((n, i) => add('n' + i, { lvl: /national|r[ée]serve|biotope/i.test(n.type) ? 'bad' : 'warn', cat: 'Nature', title: `${n.type} – ${n.nom}`, detail: /national|r[ée]serve|biotope/i.test(n.type) ? 'Survol souvent interdit ou très encadré : demandez l’avis du gestionnaire.' : 'Espace protégé : vérifiez sa réglementation et prévenez le gestionnaire.', who: n.gest || 'Gestionnaire de l’espace', link: n.url || null, linkTxt: 'Fiche de l’espace', geo: n.t ? { t: n.t, wkt: a.wkt, f: ` AND nom_site=${qs(n.nom)}` } : null }));
+  (a.natureFull || []).forEach((n, i) => {
+    const strict = /national|r[ée]serve|biotope/i.test(n.type), n2k = /natura/i.test(n.type), oiseaux = /ZPS|oiseaux/i.test(n.type);
+    const type = n2k ? `Site Natura 2000 (${oiseaux ? 'oiseaux' : 'milieux naturels'})` : n.type;
+    add('n' + i, { lvl: strict ? 'bad' : 'warn', soft: !strict, cat: 'Nature', title: `${type} – ${n.nom}`,
+      detail: strict ? 'Survol souvent interdit ou très encadré : demandez l’avis du gestionnaire.'
+        : n2k ? `« Natura 2000 » est le nom du réseau européen d’espaces protégés : ce n’est pas une limite de hauteur. Pas d’interdiction de vol propre à ce site.${oiseaux ? ' Évitez de survoler les oiseaux, surtout au printemps (nidification).' : ' Restez discret avec la faune.'} Pour un événement ou un tournage organisé, une évaluation des incidences peut être demandée.`
+        : 'Espace protégé : vérifiez sa réglementation et prévenez le gestionnaire.',
+      who: n.gest || 'Gestionnaire de l’espace', link: n.url || null, linkTxt: 'Fiche de l’espace', geo: n.t ? { t: n.t, wkt: a.wkt, f: ` AND nom_site=${qs(n.nom)}` } : null });
+  });
   (a.psa || []).forEach((p, i) => add('p' + i, { lvl: 'warn', cat: 'Servitude', title: `Servitude aéronautique – ${p.nom}${p.oaci ? ' (' + p.oaci + ')' : ''}`, detail: 'Plan de servitudes aéronautiques : vérifiez les hauteurs d’obstacles.', who: 'DGAC' }));
   if (a.wxC) out.push(a.wxC);
   const order = { bad: 0, warn: 1, ok: 2 };
@@ -537,7 +554,7 @@ async function highlight(c) {
 const autoLayer = L.layerGroup().addTo(map);
 const AUTO_SKIP = /^(Aérodrome|Hélistation|Agglomération|Notification|Restriction DGAC|Carte DGAC|NOTAM|Météo|Servitude)$/;
 async function autoHl(a) {
-  const list = (a.cons || []).filter(c => (c.geo || c.gj) && c.lvl !== 'ok' && !AUTO_SKIP.test(c.cat));
+  const list = (a.cons || []).filter(c => (c.geo || c.gj) && c.lvl !== 'ok' && !c.soft && !AUTO_SKIP.test(c.cat));
   for (const c of list) {
     const col = LVLC[c.lvl] || LVLC.warn, g = L.featureGroup();
     if (c.geo) {
