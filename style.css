@@ -180,3 +180,8 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 .heli{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #d93025;color:#d93025;font:900 16px/24px system-ui;text-align:center;box-shadow:0 1px 5px rgb(0 0 0/.35)}
 .icaos{display:grid;gap:6px}.icaos div{display:flex;gap:10px;align-items:baseline;background:var(--bg);border-radius:10px;padding:8px 10px}.icaos b{font-size:18px;letter-spacing:.04em}.icaos span{font-size:13px;color:var(--mute)}
 .tabs button{min-width:0}
+.ccalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 6px}
+.ccalc div{background:var(--bg);border-radius:10px;padding:7px 8px}.ccalc b{display:inline!important;font-size:17px!important;white-space:nowrap}.ccalc span{display:block;font-size:11px;color:var(--mute);line-height:1.25}
+.cres{border:3px solid #0b6bcb;background:#e8f1fc;border-radius:12px;padding:8px 12px;text-align:center;margin:2px 0 6px}
+.cres b{display:block;font-size:30px!important;line-height:1.1;color:#0b3d5c}.cres span{font-size:12px;color:var(--mute)}
+.cres.bad{border-color:var(--red);background:#fdecea}.cres.bad b{color:var(--red)}
