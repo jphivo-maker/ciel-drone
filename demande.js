@@ -62,7 +62,7 @@ function steps(m) {
   const ad = near(m), h = m.height;
   const aeroZone = /a[ée]rodrome|h[ée]liport|piste/.test(txt) || (h != null && h < 120 && ad && ad.km < 15);
   if (!m.dgac) out.push(['warn', 'Données DGAC manquantes', 'Relancez l’analyse de la zone depuis l’onglet Missions (bouton « Voir ») pour compléter la demande.']);
-  if (m.cons) m.cons.filter(c => c.lvl !== 'ok').forEach(c => out.push([c.lvl, `${c.cat} – ${c.title}`, c.detail + (c.who ? ` À contacter : ${c.who}.` : '') + (c.cat === 'Aérodrome' || c.cat === 'Hélistation' || c.cat === 'Agglomération' ? ' Courrier prêt ci-dessous.' : '')]));
+  if (m.cons) m.cons.filter(c => c.lvl !== 'ok').forEach(c => out.push([c.lvl, `${c.cat} – ${c.title}`, c.detail + (c.who ? ` À contacter : ${c.who}.` : '') + (c.cat === 'Agglomération' || ((c.cat === 'Aérodrome' || c.cat === 'Hélistation') && c.lvl === 'bad') ? ' Courrier prêt ci-dessous.' : '')]));
   else {
   if (aeroZone && h != null && h < 120)
       out.push(['bad', `Accord aéronautique${ad ? ` – ${ad.nom}${ad.icao ? ' (' + ad.icao + ')' : ''}` : ''}`, `La carte DGAC limite le vol (${lim.join(' ; ') || 'restriction'}). Pour voler au-delà, il faut l’accord de la DSAC interrégionale compétente, qui coordonne avec le contrôle ou l’exploitant de l’aérodrome. Prévoyez plusieurs semaines de délai. Courrier prêt ci-dessous.`]);
