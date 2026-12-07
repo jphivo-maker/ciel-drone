@@ -21,6 +21,7 @@ const BASES = {
 const LAYERS = [
   { g: 'Données aéronautiques', id: 'drone', name: 'Restrictions drones (DGAC)', sub: 'Hauteurs max. catégorie ouverte', ep: 'wms-r', layer: 'TRANSPORTS.DRONES.RESTRICTIONS', color: '#f08a7e', on: true, op: .65, legend: true },
   { g: 'Données aéronautiques', id: 'zipva', name: 'Zones interdites à la prise de vue', sub: 'Photo / vidéo aérienne interdite', ep: 'wms-r', layer: 'ORTHOIMAGERY.ORTHOPHOS.RESTRICTEDAREAS', color: '#7a3db8', on: true, op: .8 },
+  { g: 'Données aéronautiques', id: 'mil', name: 'Zones militaires', sub: 'Très basse altitude (RTBA), vols tactiques, zones D et R, champs de tir', wmts: 'ENR.AERO.MILITAIRE', color: '#a0328c', on: true, op: .45, legendUrl: `${GP}/annexes/ressources/legendes/ENR/ENR.AERO.MILITAIRE-legend.png` },
   { g: 'Données aéronautiques', id: 'psa', name: 'Servitudes aéronautiques (PSA)', sub: 'Plans de servitudes des aérodromes', ep: 'wms-v/ows', layer: 'dgac_psa_plan_wmsv', color: '#2f6fb3', on: false, op: .7 },
   { g: 'Zones naturelles', id: 'pn',  name: 'Parcs nationaux', ep: 'wms-v/ows', layer: 'Patrinat_PN_France', color: '#2e9e4f', on: true, op: .6 },
   { g: 'Zones naturelles', id: 'rnn', name: 'Réserves naturelles nationales', ep: 'wms-v/ows', layer: 'Patrinat_RNN_France', color: '#58a83a', on: true, op: .7 },
@@ -109,7 +110,8 @@ const wms = {};
 for (const l of LAYERS) {
   const st = lyrState[l.id] || { on: l.on, op: l.op };
   l.on = st.on; l.op = st.op;
-  wms[l.id] = L.tileLayer.wms(`${GP}/${l.ep}`, { layers: l.layer, format: 'image/png', transparent: true, version: '1.3.0', opacity: l.op, maxZoom: 19, attribution: ATTR });
+  wms[l.id] = l.wmts ? L.tileLayer(`${GP}/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l.wmts}&STYLE=${l.wmts}&TILEMATRIXSET=PM_6_18&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/png`, { opacity: l.op, minZoom: 6, maxNativeZoom: 18, maxZoom: 19, attribution: ATTR })
+    : L.tileLayer.wms(`${GP}/${l.ep}`, { layers: l.layer, format: 'image/png', transparent: true, version: '1.3.0', opacity: l.op, maxZoom: 19, attribution: ATTR });
   if (l.on) wms[l.id].addTo(map);
 }
 const saveLayers = () => store.set('layers', Object.fromEntries(LAYERS.map(l => [l.id, { on: l.on, op: l.op }])));
@@ -122,6 +124,7 @@ function renderLayers() {
     groups.map(g => `<div class="grp"><h3>${g}</h3>${LAYERS.filter(l => l.g === g).map(l => `
       <div class="lyr"><span class="sw" style="background:${l.color}"></span><label for="l-${l.id}">${l.name}${l.sub ? `<small>${l.sub}</small>` : ''}</label><input type="checkbox" class="tg" id="l-${l.id}" data-l="${l.id}" ${l.on ? 'checked' : ''}></div>
       <input type="range" class="op" min="0.1" max="1" step="0.05" value="${l.op}" data-op="${l.id}" aria-label="Opacité ${l.name}">
+      ${l.legendUrl ? `<details class="small"><summary>Légende</summary><img class="legend" alt="Légende des zones militaires" src="${l.legendUrl}"></details>` : ''}
       ${l.legend ? `<img class="legend" alt="Légende des restrictions drones" src="${GP}/annexes/ressources/legendes/TRANSPORTS.DRONES.RESTRICTIONS-legend.png">` : ''}`).join('')}</div>`).join('') +
     `<div class="grp"><h3>Aviation</h3><div class="lyr"><span class="sw" style="background:#2b2f36"></span><label for="l-rwy">Pistes et hélistations<small>Axes d’arrivée et de départ des avions, « H » des hélicoptères (zoom proche)</small></label><input type="checkbox" class="tg" id="l-rwy" ${rwyOn ? 'checked' : ''}></div></div>` +
     `<p class="small">Sources : IGN Géoplateforme, DGAC (carte des restrictions UAS), PatriNat (OFB/MNHN). Les données officielles font foi : vérifiez aussi les NOTAM et zones temporaires.</p>`;
@@ -330,7 +333,7 @@ async function runAnalysis(a) {
     if (e.target.closest('a')) return;
     const st = e.target.closest('[data-i]'); if (!st || !a.cons) return;
     const c = a.cons[+st.dataset.i]; if (c.cat === 'Météo') return $('#r-wx').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if (c.geo || c.pt) highlight(c);
+    if (c.geo || c.pt || c.gj) highlight(c);
   };
 
   const q = (t, p) => wfs(t, p, a.wkt).catch(() => null);
@@ -389,8 +392,9 @@ async function runAnalysis(a) {
         .then(fs => fs.filter(f => { const g = f.geometry; if (!g) return false; const polys = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates]; return polys.some(pl => inRing(pl[0], c)); }).map(f => ({ ...f.properties, around: true, wkt: `LINESTRING(${c.lng - 0.15} ${c.lat},${c.lng + 0.15} ${c.lat})` })))
     ]).then(([n, e]) => [...n, ...e]);
   }).then(fs => { a.dgacNear = (fs || []).filter(f => /h[ée]li|a[ée]rodrome/i.test(f.remarque || '') && !(a.dgacF || []).some(g => g.remarque === f.remarque)).filter((f, i, r) => r.findIndex(g => g.remarque === f.remarque && g.limite === f.limite) === i).map(f => ({ limite: f.limite || '', remarque: f.remarque, wkt: f.wkt, near: true, around: !!f.around })); });
+  const pMil = milZones(a.center).then(m => { a.mil = m; }).catch(() => { a.mil = []; });
   const pSens = pDgac.then(() => (a.dgacF || []).some(f => heightOf(f.limite) === 0 && !f.remarque) ? sensitive(a).catch(() => []) : []).then(s => { a.sens = s; });
-  a.ready = Promise.all([pDgac, pNat, pReg, pAero, pSens, pNear]).then(() => { a.done = true; renderCons(a); if (a.saved) updateMission(a); });
+  a.ready = Promise.all([pDgac, pNat, pReg, pAero, pSens, pNear, pMil]).then(() => { a.done = true; renderCons(a); if (a.saved) updateMission(a); });
   weather(a);
 }
 function refAlt(a) { const R = a.dgac?.remarks || []; return refOf(R.find(r => /a[ée]rodrome/i.test(r) && refOf(r) != null)) ?? refOf(R.join(' ')); }
@@ -460,6 +464,7 @@ function constraints(a) {
     } else if (r || H < 120)
       add('o' + r + H, { lvl: H === 0 ? 'bad' : 'warn', cat: 'Restriction DGAC', title: H === 0 ? 'Vol interdit' : `Hauteur limitée à ${H} m`, detail: r || 'Restriction de la carte DGAC.', who: 'DSAC', geo });
   }
+  (a.mil || []).forEach((m, i) => add('mil' + m.k[1] + m.nom, { lvl: m.k[3], cat: 'Zone militaire', title: `${m.k[1]}${m.nom ? ' « ' + m.nom.charAt(0) + m.nom.slice(1).toLowerCase() + ' »' : ''}`, detail: m.k[2], who: 'Activité publiée par le SIA (SOFIA Briefing)', link: 'https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html', linkTxt: 'Vérifier l’activité', gj: m.gj }));
   (a.zipva || []).forEach((z, i) => add('z' + i, { lvl: 'bad', cat: 'Prise de vue', title: `Photo / vidéo interdite – ${z.site || 'zone ZIPVA'}`, detail: 'Zone interdite à la prise de vue aérienne : aucune image sans autorisation.', who: z.ministere || 'Ministère concerné', geo: { t: 'ORTHOIMAGERY.ORTHOPHOS.RESTRICTEDAREAS:arrete', wkt: a.wkt } }));
   (a.natureFull || []).forEach((n, i) => add('n' + i, { lvl: /national|r[ée]serve|biotope/i.test(n.type) ? 'bad' : 'warn', cat: 'Nature', title: `${n.type} – ${n.nom}`, detail: /national|r[ée]serve|biotope/i.test(n.type) ? 'Survol souvent interdit ou très encadré : demandez l’avis du gestionnaire.' : 'Espace protégé : vérifiez sa réglementation et prévenez le gestionnaire.', who: n.gest || 'Gestionnaire de l’espace', link: n.url || null, linkTxt: 'Fiche de l’espace', geo: n.t ? { t: n.t, wkt: a.wkt, f: ` AND nom_site=${qs(n.nom)}` } : null }));
   (a.psa || []).forEach((p, i) => add('p' + i, { lvl: 'warn', cat: 'Servitude', title: `Servitude aéronautique – ${p.nom}${p.oaci ? ' (' + p.oaci + ')' : ''}`, detail: 'Plan de servitudes aéronautiques : vérifiez les hauteurs d’obstacles.', who: 'DGAC' }));
@@ -487,6 +492,21 @@ async function copyNotam(a) {
   try { await navigator.clipboard.writeText(txt); toast(ad.length ? `Copié : ${ad.map(x => x.icao).join(', ')} et la position` : 'Position copiée'); }
   catch { prompt('Copiez ces informations :', txt); }
 }
+// Zones militaires au point (couche IGN « contraintes aéronautiques militaires »)
+const MIL = [
+  [/RTBA/i, 'Réseau très basse altitude (RTBA)', 'Itinéraire d’entraînement des avions de chasse, qui volent très près du sol à grande vitesse. Les créneaux d’activité sont publiés chaque jour par le SIA : vérifiez-les (onglet NOTAM / SOFIA Briefing, rubrique RTBA) et ne volez pas pendant les heures actives.', 'bad'],
+  [/VOLTAC|SETBA/i, 'Secteur de vols tactiques à très basse altitude', 'Avions et hélicoptères militaires à très basse hauteur. Vérifiez l’activité du jour (NOTAM) et restez bas, près de vous.', 'bad'],
+  [/ZMT/i, 'Zone de mise à terre militaire', 'Zone d’atterrissage d’entraînement d’hélicoptères militaires : prudence, hélicoptères à basse hauteur.', 'warn'],
+  [/tir/i, 'Champ de tir', 'Terrain militaire de tir : vol interdit pendant les activités. Renseignez-vous auprès de l’autorité militaire.', 'bad'],
+  [/(^|_)(ZDR|D|R)(_|$)|dangereu|r[ée]glement/i, 'Zone dangereuse ou réglementée (D / R)', 'Zone militaire d’activité aérienne : consultez son statut du jour dans SOFIA Briefing (NOTAM).', 'bad']];
+async function milZones(c) {
+  const z = 12, n = 2 ** z, x = (c.lng + 180) / 360 * n, y = (1 - Math.log(Math.tan(c.lat * Math.PI / 180) + 1 / Math.cos(c.lat * Math.PI / 180)) / Math.PI) / 2 * n;
+  const u = `${GP}/wmts?SERVICE=WMTS&REQUEST=GetFeatureInfo&VERSION=1.0.0&LAYER=ENR.AERO.MILITAIRE&STYLE=ENR.AERO.MILITAIRE&TILEMATRIXSET=PM_6_18&TILEMATRIX=${z}&TILEROW=${Math.floor(y)}&TILECOL=${Math.floor(x)}&FORMAT=image/png&INFOFORMAT=application/json&I=${Math.floor((x % 1) * 256)}&J=${Math.floor((y % 1) * 256)}`;
+  const j = await fetch(u).then(r => r.json());
+  const to = ([X, Y]) => [X / 6378137 * 180 / Math.PI, (2 * Math.atan(Math.exp(Y / 6378137)) - Math.PI / 2) * 180 / Math.PI]; // Web Mercator → lng, lat
+  const conv = g => g && ({ type: g.type, coordinates: g.type === 'MultiPolygon' ? g.coordinates.map(p => p.map(r => r.map(to))) : g.type === 'Polygon' ? g.coordinates.map(r => r.map(to)) : null });
+  return (j.features || []).map(f => { const p = f.properties || {}, k = MIL.find(m => m[0].test(p.nature || '')); return k ? { nature: p.nature, nom: p.nom || '', k, gj: conv(f.geometry) } : null; }).filter(Boolean);
+}
 function renderCons(a) { if (!a.done) return; a.cons = constraints(a); const el = $('#r-cons'); if (el && last === a) el.innerHTML = consHtml(a.cons); }
 // Mise en évidence sur la carte de la zone d'une contrainte, dans sa couleur
 const LVLC = { bad: '#d93025', warn: '#f08c00', ok: '#1e9e5a' };
@@ -499,6 +519,7 @@ async function highlight(c) {
     const fs = await wfs(c.geo.t, 'geom', c.geo.wkt, 'geom', true, c.geo.f || '').catch(() => []);
     fs.forEach(f => f.geometry && L.geoJSON(f.geometry, { interactive: false, style: () => ({ color: col, weight: 4, fillColor: col, fillOpacity: .45 }) }).addTo(g));
   }
+  if (c.gj?.coordinates) L.geoJSON(c.gj, { interactive: false, style: () => ({ color: col, weight: 4, fillColor: col, fillOpacity: .3 }) }).addTo(g);
   if (c.pt) L.circleMarker(c.pt, { radius: 9, color: '#fff', weight: 3, fillColor: col, fillOpacity: 1 }).bindTooltip(esc(c.aero?.nom || c.cat), { permanent: true, direction: 'top', offset: [0, -8] }).addTo(g);
   if (hl !== g) return;
   if (!g.getLayers().length) { clearHl(); toast('Zone introuvable sur la carte'); return; }
@@ -517,7 +538,7 @@ function calcHtml(k) {
 function consHtml(L) {
   const n = { bad: L.filter(x => x.lvl === 'bad').length, warn: L.filter(x => x.lvl === 'warn').length };
   return `<h4>Contraintes et démarches ${n.bad ? `<span class="tag bad">${n.bad} interdiction${n.bad > 1 ? 's' : ''}</span>` : ''}${n.warn ? ` <span class="tag warn">${n.warn} limite${n.warn > 1 ? 's' : ''}</span>` : ''}${!n.bad && !n.warn ? '<span class="tag ok">OK</span>' : ''}</h4>
-  <div class="steps cons">${L.map((c, i) => `<div class="step ${c.lvl}${c.geo || c.pt || c.cat === 'Météo' ? ' tap' : ''}" data-i="${i}"><small class="cat">${esc(c.cat)}</small><b>${esc(c.title)}</b>${c.calc ? calcHtml(c.calc) : ''}<p>${esc(c.detail)}</p>${c.who ? `<p class="who">À contacter : <b>${esc(c.who)}</b></p>` : ''}${c.link ? `<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.linkTxt || 'Lien')} ›</a>` : ''}${c.geo || c.pt ? `<button class="lnk">📍 Voir sur la carte</button>` : c.cat === 'Météo' ? `<button class="lnk">Voir la météo ›</button>` : ''}${c.act === 'demande' ? `<button class="lnk" data-req>Préparer la demande ›</button>` : ''}${c.act === 'notam' ? `<button class="lnk" data-notam>📋 Copier les infos</button>` : ''}</div>`).join('')}</div>`;
+  <div class="steps cons">${L.map((c, i) => `<div class="step ${c.lvl}${c.geo || c.pt || c.gj || c.cat === 'Météo' ? ' tap' : ''}" data-i="${i}"><small class="cat">${esc(c.cat)}</small><b>${esc(c.title)}</b>${c.calc ? calcHtml(c.calc) : ''}<p>${esc(c.detail)}</p>${c.who ? `<p class="who">À contacter : <b>${esc(c.who)}</b></p>` : ''}${c.link ? `<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.linkTxt || 'Lien')} ›</a>` : ''}${c.geo || c.pt || c.gj ? `<button class="lnk">📍 Voir sur la carte</button>` : c.cat === 'Météo' ? `<button class="lnk">Voir la météo ›</button>` : ''}${c.act === 'demande' ? `<button class="lnk" data-req>Préparer la demande ›</button>` : ''}${c.act === 'notam' ? `<button class="lnk" data-notam>📋 Copier les infos</button>` : ''}</div>`).join('')}</div>`;
 }
 const ft = m => Math.round(m * 3.2808);
 function aeroHtml(a) {
