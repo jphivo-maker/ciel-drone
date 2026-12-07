@@ -855,6 +855,7 @@ async function renderNotam() {
       <label class="field"><span>Heure de décollage</span><input type="time" id="n-hr" value="${hr}"></label></div>
     </div>
     <a class="btn wide nopen" id="n-open" href="https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html" target="_blank" rel="noopener">1. Ouvrir SOFIA ›</a>
+    <button class="btn ghost wide" id="n-pip" ${pipOk() ? '' : 'hidden'}>📌 Garder ces infos en petit par-dessus SOFIA</button>
     <h4 class="nh">2. Remplissez SOFIA case par case</h4>
     <p class="small" style="margin-top:0">La case qui clignote est la prochaine à remplir. Touchez-la pour copier, puis collez dans SOFIA dans la case du même nom.</p>
     ${ad.length ? '' : '<p class="small">Aucun aérodrome avec code OACI à moins de 25 km : dans SOFIA, choisissez « Navigation » et recherchez par position.</p>'}
@@ -882,11 +883,46 @@ async function renderNotam() {
   });
   $('#n-day').onchange = e => { store.set('notamDay', e.target.value); a.nDone = null; renderNotam(); };
   $('#n-hr').onchange = e => { store.set('notamHr', e.target.value); done.delete(2); renderNotam(); };
+  pipDraw(F, done);
+  $('#n-pip').onclick = () => pipOpen(F, done);
   const dec = () => { const t = $('#n-txt').value; store.set('notamTxt', t); if (!t.trim()) return; $('#n-out').innerHTML = window.CDNotam.decode(t, { center: a.center, when: new Date(`${day}T${hr}:00`), dist, fmtKm }); };
   $('#n-dec').onclick = () => { dec(); $('#n-out').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   $('#n-txt').addEventListener('paste', () => setTimeout(dec, 50));
   if ($('#n-txt').value.trim()) dec();
   $('#n-done').onclick = () => { store.set('notamChk', Date.now()); toast('Vérification enregistrée'); renderNotam(); };
+}
+
+/* Mini-fenêtre flottante (image dans l'image) avec les valeurs à saisir dans SOFIA :
+   elle reste visible par-dessus Safari ou Chrome pendant qu'on remplit le formulaire */
+let pipC, pipV;
+function pipOk() { const v = document.createElement('video'); return !!(HTMLCanvasElement.prototype.captureStream && (document.pictureInPictureEnabled || v.webkitSupportsPresentationMode)); }
+function pipDraw(F, done) {
+  if (!pipOk()) return;
+  if (!pipC) {
+    pipC = document.createElement('canvas'); pipC.width = 640; pipC.height = 360;
+    pipV = document.createElement('video'); pipV.muted = true; pipV.playsInline = true; pipV.autoplay = true; pipV.setAttribute('playsinline', '');
+    pipV.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';
+    document.body.appendChild(pipV);
+  }
+  const x = pipC.getContext('2d'), cur = F.findIndex((_, i) => !done.has(i)), rows = F.slice(0, 6), h = Math.min(56, 300 / rows.length);
+  x.fillStyle = '#0f1720'; x.fillRect(0, 0, 640, 360);
+  x.fillStyle = '#7cc4ec'; x.font = '600 26px system-ui,sans-serif'; x.fillText('CielDrone › à saisir dans SOFIA', 24, 42);
+  rows.forEach((f, i) => {
+    const y = 64 + i * h, on = i === cur;
+    if (on) { x.fillStyle = 'rgba(255,179,0,.22)'; x.fillRect(12, y, 616, h - 6); }
+    x.fillStyle = done.has(i) ? '#6f8291' : on ? '#ffcf4d' : '#e8eef3';
+    x.font = `500 ${Math.round(h * .38)}px system-ui,sans-serif`; x.fillText((done.has(i) ? '✓ ' : '') + f.lbl.replace('Choisissez votre type de vol', 'Type de vol').replace(' ou survolés', ''), 24, y + h * .62);
+    x.font = `800 ${Math.round(h * .58)}px system-ui,sans-serif`; x.textAlign = 'right'; x.fillText(f.val, 616, y + h * .68); x.textAlign = 'left';
+  });
+  if (!pipV.srcObject) { pipV.srcObject = pipC.captureStream(5); pipV.play().catch(() => {}); }
+}
+async function pipOpen(F, done) {
+  pipDraw(F, done);
+  try {
+    if (pipV.requestPictureInPicture) await pipV.requestPictureInPicture();
+    else pipV.webkitSetPresentationMode('picture-in-picture');
+    toast('Ouvrez SOFIA : la mini-fenêtre reste visible. Vous pouvez la déplacer ou l’agrandir.');
+  } catch { toast('Mini-fenêtre impossible ici : faites une capture d’écran de cette page avant d’ouvrir SOFIA'); }
 }
 
 /* ---------- Onglets ---------- */
