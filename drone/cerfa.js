@@ -25,33 +25,52 @@ const SITE = [
   ['autres', 'Autres informations utiles', 'textarea'], ['motifPreavis', 'Motif si préavis de 10 jours impossible', 'textarea']
 ];
 
-/* ---------- Préavis : 10 jours ouvrables pleins ---------- */
+/* ---------- Préavis : 10 jours ouvrés pleins ---------- */
 function easter(y) {
   const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
     h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
   return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
 }
 const key = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-function holidays(y) {
+function holidays(y) { // jours fériés français (métropole) : Map clé → nom
   const e = easter(y), add = n => new Date(y, e.getMonth(), e.getDate() + n);
-  return new Set([[0, 1], [4, 1], [4, 8], [6, 14], [7, 15], [10, 1], [10, 11], [11, 25]].map(([m, d]) => key(new Date(y, m, d))).concat([1, 39, 50].map(n => key(add(n)))));
+  return new Map([[[0, 1], 'Jour de l’an'], [[4, 1], 'Fête du travail'], [[4, 8], 'Victoire 1945'], [[6, 14], 'Fête nationale'], [[7, 15], 'Assomption'], [[10, 1], 'Toussaint'], [[10, 11], 'Armistice'], [[11, 25], 'Noël']]
+    .map(([[m, d], n]) => [key(new Date(y, m, d)), n]).concat([[1, 'Lundi de Pâques'], [39, 'Ascension'], [50, 'Lundi de Pentecôte']].map(([n, l]) => [key(add(n)), l])));
 }
-const ouvrable = d => d.getDay() !== 0 && !holidays(d.getFullYear()).has(key(d));
-function deadline(flight) { // dernier jour pour envoyer la déclaration
-  const d = new Date(flight); let n = 0;
+const ferie = d => holidays(d.getFullYear()).get(key(d)) || null;
+const ouvre = d => d.getDay() !== 0 && d.getDay() !== 6 && !ferie(d); // jour ouvré : du lundi au vendredi, hors fériés
+// Dernier jour pour déposer : 10 jours ouvrés pleins entre le dépôt et le vol (ni le jour du dépôt ni celui du vol ne comptent)
+function deadline(flight) {
+  const d = new Date(flight), counted = [], feries = [];
   d.setDate(d.getDate() - 1);
-  while (n < 10) { if (ouvrable(d)) n++; d.setDate(d.getDate() - 1); }
-  return d;
+  while (counted.length < 10) { if (ouvre(d)) counted.push(new Date(d)); else if (ferie(d)) feries.push({ d: new Date(d), nom: ferie(d) }); d.setDate(d.getDate() - 1); }
+  while (!ouvre(d)) { if (ferie(d)) feries.push({ d: new Date(d), nom: ferie(d) }); d.setDate(d.getDate() - 1); } // le dépôt se fait un jour ouvré
+  return { dl: d, counted: counted.reverse(), feries: feries.reverse() };
 }
 const parseD = s => s ? new Date(s + 'T12:00') : null;
 const fr = d => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
+const court = d => d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
 const jjmm = s => s ? s.split('-').reverse().join('/') : '';
 function preavis(v) {
   const f = parseD(v.d1); if (!f) return null;
-  const dl = deadline(f), today = new Date(); today.setHours(12, 0, 0, 0);
-  return { dl, late: today > dl, days: Math.round((dl - today) / 864e5) };
+  const { dl, counted, feries } = deadline(f), today = new Date(); today.setHours(12, 0, 0, 0);
+  let ouv = 0; for (const d = new Date(today); d < dl; d.setDate(d.getDate() + 1)) if (ouvre(d)) ouv++;
+  return { dl, counted, feries, flight: f, late: today > dl, days: Math.round((dl - today) / 864e5), ouv };
 }
-
+// Encadré « date limite de dépôt » en tête de l'onglet Demande
+function delaiHtml(v) {
+  const pv = preavis(v);
+  const inp = `<label class="field dl-in"><span>Date du vol</span><input type="date" data-s="v" data-k="d1" value="${v.d1 || ''}"></label>`;
+  if (!pv) return `<div class="dlbox warn">${inp}<p class="dl-big">Indiquez la date du vol</p><p class="small">L’application calcule la date limite pour déposer le dossier à la préfecture : 10 jours ouvrés pleins avant le vol (hors samedis, dimanches et jours fériés).</p></div>`;
+  const cls = pv.late ? 'bad' : pv.ouv <= 5 ? 'warn' : 'ok';
+  return `<div class="dlbox ${cls}">${inp}
+    <p class="dl-lbl">${pv.late ? 'Délai dépassé' : 'Déposer le dossier à la préfecture au plus tard le'}</p>
+    <p class="dl-big">${pv.late ? 'Trop tard pour le ' + court(pv.flight) : cap(fr(pv.dl))}</p>
+    <p class="small">${pv.late ? `Il fallait déposer au plus tard le ${fr(pv.dl)}. Choisissez une autre date de vol, ou expliquez l’urgence dans le Cerfa (case « Impossibilité de respecter le préavis »).` : pv.days === 0 ? '<b>C’est aujourd’hui !</b>' : `Dans ${pv.days} jour${pv.days > 1 ? 's' : ''} (${pv.ouv} jour${pv.ouv > 1 ? 's' : ''} ouvré${pv.ouv > 1 ? 's' : ''}).`}</p>
+    <details><summary>Détail du calcul</summary><p class="small">10 jours ouvrés pleins entre le dépôt et le vol du ${fr(pv.flight)}, sans compter ni le jour du dépôt ni le jour du vol : ${pv.counted.map(court).join(', ').replace(/\.$/, '')}.${pv.feries.length ? ` Jours fériés sautés : ${pv.feries.map(x => court(x.d) + ' (' + x.nom + ')').join(', ')}.` : ''} Samedis et dimanches ne comptent pas.</p></details>
+  </div>`;
+}
 /* ---------- Valeurs par défaut ---------- */
 function defaults(m, v, p) {
   const [n1, ...n2] = (p.nom || '').trim().split(/\s+/);
@@ -74,8 +93,8 @@ function html(m, v, p) {
   const ph = (f, o, sc) => F(f, val(o, d, f[0]), sc);
   return `
   <h2 class="h2">Cerfa 15476*04 – préfecture</h2>
-  <div class="step ${pv ? (pv.late ? 'bad' : pv.days <= 3 ? 'warn' : 'ok') : 'warn'}"><b>${pv ? (pv.late ? 'Préavis de 10 jours ouvrables dépassé' : `À envoyer au plus tard le ${fr(pv.dl)}`) : 'Indiquez la date du vol ci-dessus'}</b>
-    <p>${pv ? (pv.late ? 'La case « Impossibilité de respecter le préavis » sera cochée : expliquez le motif ci-dessous.' : `Soit dans ${pv.days} jour${pv.days > 1 ? 's' : ''}. Le préavis compte 10 jours ouvrables pleins, hors dimanches et jours fériés, sans le jour d’envoi ni le premier jour de vol.`) : 'Le préavis minimal est de 10 jours ouvrables pleins avant le premier jour de vol.'}</p></div>
+  <div class="step ${pv ? (pv.late ? 'bad' : pv.days <= 3 ? 'warn' : 'ok') : 'warn'}"><b>${pv ? (pv.late ? 'Préavis de 10 jours ouvrés dépassé' : `À envoyer au plus tard le ${fr(pv.dl)}`) : 'Indiquez la date du vol ci-dessus'}</b>
+    <p>${pv ? (pv.late ? 'La case « Impossibilité de respecter le préavis » sera cochée : expliquez le motif ci-dessous.' : `Soit dans ${pv.days} jour${pv.days > 1 ? 's' : ''}. Le préavis compte 10 jours ouvrés pleins, hors samedis, dimanches et jours fériés, sans le jour d’envoi ni le premier jour de vol.`) : 'Le préavis minimal est de 10 jours ouvrés pleins avant le premier jour de vol.'}</p></div>
   <details class="blk"><summary>Identité pour le Cerfa <small>une seule fois</small></summary><div class="grid2">${PERSO.map(f => ph(f, p, 'p')).join('')}</div></details>
   <details class="blk"><summary>Deuxième télépilote / observateur <small>facultatif</small></summary><div class="grid2">${PILOTE2.map(f => ph(f, p, 'p')).join('')}</div></details>
   <details class="blk" open><summary>Site et description des vols</summary><div class="grid2">${SITE.map(f => ph(f, v, 'v')).join('')}</div></details>
@@ -194,7 +213,7 @@ async function fillAddress(m) {
 }
 
 window.CDCerfa = {
-  html, preavis, fr,
+  html, preavis, fr, delaiHtml,
   bind() { const b = $('#c-gen'); if (b) b.onclick = generate; fillAddress(R.cur()); }
 };
 })();

@@ -70,10 +70,20 @@ function steps(m) {
       out.push(['bad', `Préfecture ${m.place?.dep ? '– ' + m.place.dep : ''}`, 'Le survol de l’espace public en agglomération est interdit en catégorie ouverte, sauf dans les conditions de l’arrêté « espace ». Selon le scénario, la démarche passe par une déclaration préalable sur AlphaTango ou par une demande écrite à la préfecture (cabinet du préfet / SIDPC). Confirmez la procédure auprès de la préfecture. Courrier prêt ci-dessous.']);
     else if (h === 0) out.push(['bad', 'Autorisation préalable', 'Zone où le vol est interdit : une autorisation est nécessaire. Le courrier à la préfecture et la demande d’accord aéronautique sont prêts ci-dessous.']);
   }
-  if (/agglom/.test(txt)) { const pv = window.CDCerfa?.preavis(vol()); out.push(['warn', 'Cerfa 15476*04 à envoyer à la préfecture', pv ? (pv.late ? 'Le préavis de 10 jours ouvrables est dépassé pour la date choisie.' : `Au plus tard le ${window.CDCerfa.fr(pv.dl)} (10 jours ouvrables pleins avant le vol). Il est prérempli plus bas.`) : 'Préavis de 10 jours ouvrables pleins. Indiquez la date du vol : le formulaire est prérempli plus bas.']); }
+  if (/agglom/.test(txt)) { const pv = window.CDCerfa?.preavis(vol()); out.push(['warn', 'Cerfa 15476*04 à envoyer à la préfecture', pv ? (pv.late ? 'Le préavis de 10 jours ouvrés est dépassé pour la date choisie.' : `Au plus tard le ${window.CDCerfa.fr(pv.dl)} (10 jours ouvrés pleins avant le vol, hors week-ends et jours fériés). Il est prérempli plus bas.`) : 'Préavis de 10 jours ouvrés pleins. Indiquez la date du vol : le formulaire est prérempli plus bas.']); }
   if (!m.cons && /notification/.test(txt)) out.push(['warn', 'Notification préalable sur AlphaTango', 'Obligatoire pour les drones de plus de 900 g dans cette zone, sans préjudice des autres règles.']);
   if (!m.cons) (m.zipva || []).forEach(z => out.push(['bad', 'Prise de vue aérienne interdite', `${z.site || 'Zone interdite à la prise de vue'}${z.ministere ? ' – autorité : ' + z.ministere : ''}. Aucune photo ni vidéo sans autorisation de cette autorité.`]));
   if (!m.cons) (m.natureFull || []).forEach(n => out.push(['warn', `${n.type} – ${n.nom}`, `Vérifiez la réglementation de l’espace et sollicitez l’avis du gestionnaire${n.gest ? ' (' + n.gest + ')' : ''}. Courrier prêt ci-dessous.`]));
+  const v0 = vol(), c = m.center;
+  if (v0.d1 && c && window.CD.sunTimes) {
+    const st = CD.sunTimes(v0.d1, c[0], c[1]);
+    if (st) {
+      const a0 = new Date(st.rise - 18e5), a1 = new Date(+st.set + 18e5), hh = d => d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }).replace(':', ' h ');
+      const mn = d => { const [h, mi] = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }).split(':'); return +h * 60 + +mi; }, tm = x => x ? +x.slice(0, 2) * 60 + +x.slice(3, 5) : null;
+      const h1 = tm(v0.h1), h2 = tm(v0.h2), out1 = (h1 != null && h1 < mn(a0)) || (h2 != null && h2 > mn(a1)) || (h1 != null && h1 > mn(a1));
+      out.push([out1 ? 'bad' : 'ok', out1 ? 'Horaires hors des heures de vol' : 'Heures de vol ce jour-là', `Le ${new Date(v0.d1 + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}, le vol est autorisé de ${hh(a0)} à ${hh(a1)} (30 min avant le lever du soleil, ${hh(st.rise)}, jusqu’à 30 min après son coucher, ${hh(st.set)}).${out1 ? ' Modifiez les heures de début et de fin.' : ''}`]);
+    }
+  }
   out.push(['ok', 'Accord du propriétaire', 'Obtenez l’accord écrit du propriétaire du terrain de décollage et d’atterrissage.']);
   out.push(['ok', 'NOTAM et SUP AIP', 'Consultez-les la veille et le jour du vol (site du SIA) : des zones temporaires peuvent s’ajouter.']);
   if (profil.classe === 'C1') out.push(['ok', 'Votre drone C1', 'Il permet la sous-catégorie A1 : survol ponctuel de personnes isolées accepté, jamais de rassemblements.']);
@@ -205,6 +215,7 @@ function render() {
   const tos = store.get('to', {});
   el.innerHTML = `
     <label class="field"><span>Mission</span><select id="r-mis">${ms.map(m => `<option value="${m.id}" ${m.id === cur.id ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
+    ${window.CDCerfa ? window.CDCerfa.delaiHtml(v) : ''}
     <h2 class="h2">Démarches à prévoir</h2>
     <div class="steps">${st.map(([k, t, x]) => `<div class="step ${k}"><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join('')}</div>
     <details class="blk" ${profil.nom ? '' : 'open'}><summary>Pilote, exploitant et drone <small>${profil.nom ? esc(profil.nom) : 'à remplir une seule fois'}</small></summary>
