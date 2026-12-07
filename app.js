@@ -3,7 +3,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const APPV = 34;
+const APPV = 35;
 const store = {
   get(k, d) { try { const v = localStorage.getItem('cd.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem('cd.' + k, JSON.stringify(v)); } catch {} }
@@ -856,6 +856,7 @@ async function renderNotam() {
       <label class="field"><span>Heure de décollage</span><input type="time" id="n-hr" value="${hr}"></label></div>
     </div>
     <a class="btn wide nopen" id="n-open" href="https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html" target="_blank" rel="noopener">1. Ouvrir SOFIA ›</a>
+    <div id="n-pipbox" class="pipbox" ${pipOk() && matchMedia('(pointer: coarse)').matches ? '' : 'hidden'}></div>
     <button class="btn ghost wide" id="n-pip" ${pipOk() && matchMedia('(pointer: coarse)').matches ? '' : 'hidden'}>📌 Garder ces infos en petit par-dessus SOFIA</button>
     <h4 class="nh">2. Remplissez SOFIA case par case</h4>
     <p class="small" style="margin-top:0">La case qui clignote est la prochaine à remplir. Touchez-la pour copier, puis collez dans SOFIA dans la case du même nom.</p>
@@ -885,6 +886,7 @@ async function renderNotam() {
   $('#n-day').onchange = e => { store.set('notamDay', e.target.value); a.nDone = null; renderNotam(); };
   $('#n-hr').onchange = e => { store.set('notamHr', e.target.value); done.delete(2); renderNotam(); };
   pipDraw(F, done);
+  if (pipV && $('#n-pipbox') && !$('#n-pipbox').hidden) $('#n-pipbox').appendChild(pipV), pipV.play().catch(() => {});
   $('#n-pip').onclick = () => pipOpen(F, done);
   const dec = () => { const t = $('#n-txt').value; store.set('notamTxt', t); if (!t.trim()) return; $('#n-out').innerHTML = window.CDNotam.decode(t, { center: a.center, when: new Date(`${day}T${hr}:00`), dist, fmtKm }); };
   $('#n-dec').onclick = () => { dec(); $('#n-out').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -902,8 +904,7 @@ function pipDraw(F, done) {
   if (!pipC) {
     pipC = document.createElement('canvas'); pipC.width = 640; pipC.height = 360;
     pipV = document.createElement('video'); pipV.muted = true; pipV.playsInline = true; pipV.autoplay = true; pipV.setAttribute('playsinline', '');
-    pipV.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';
-    document.body.appendChild(pipV);
+    pipV.setAttribute('aria-label', 'Mémo des valeurs à saisir dans SOFIA');
   }
   const x = pipC.getContext('2d'), cur = F.findIndex((_, i) => !done.has(i)), rows = F.slice(0, 6), h = Math.min(56, 300 / rows.length);
   x.fillStyle = '#0f1720'; x.fillRect(0, 0, 640, 360);
