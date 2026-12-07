@@ -150,3 +150,7 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 .hcalc .res{background:var(--brand);color:#fff}.hcalc .res span{color:#cfe6f3}
 .hcalc .res b{font-size:30px}.hcalc .res2 b{font-size:20px}
 .v-mixed{background:linear-gradient(135deg,var(--red) 0 50%,var(--orange) 50%)}
+.cons .cat{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.step.bad .cat{color:var(--red)}.step.warn .cat{color:var(--orange)}.step.ok .cat{color:var(--green)}
+.cons .who{color:var(--ink,inherit)!important}.cons .who b{display:inline;font-size:14px}
+.cons .lnk{display:inline-block;margin-top:6px;font:600 14px/1.2 inherit;color:var(--blue,#0b6bcb);background:none;border:0;padding:0;text-decoration:none;cursor:pointer;margin-right:14px}
