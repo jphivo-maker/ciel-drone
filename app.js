@@ -865,7 +865,12 @@ async function renderNotam() {
         <span class="nc">${f.copy === false ? (done.has(i) ? 'Fait' : 'Touchez quand c’est fait') : done.has(i) ? 'Copié ✓' : '📋 Copier'}</span></button>`).join('')}</div>
     <div class="nform"><div class="nf nstatic"><span class="nl">Ensuite, plus bas dans SOFIA</span><span class="nv" style="font-size:18px">NOTAM › Trajet</span><span class="nhow">Affiche les NOTAM de votre vol (zones temporaires, manifestations, travaux…). Lisez ceux de votre date et de votre heure.</span></div>
     <div class="nf nstatic"><span class="nl">Puis, dans « Autres »</span><span class="nv" style="font-size:18px">Cartes AZBA</span><span class="nhow">Montre si les zones de vol militaire à très basse altitude (RTBA) sont actives ce jour-là. Si votre secteur est actif : pas de vol.</span></div></div>
-    <button class="btn ghost wide" id="n-done">${chk ? `✅ Vérifiés le ${new Date(chk).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · revérifier` : '3. J’ai vérifié les NOTAM'}</button>
+    <h4 class="nh">3. Collez ici le résultat de SOFIA</h4>
+    <p class="small" style="margin-top:0">Sur la page des NOTAM de SOFIA : Cmd + A (tout sélectionner), Cmd + C (copier), puis collez ci-dessous. Sur téléphone : appui long › Tout sélectionner › Copier.</p>
+    <textarea id="n-txt" class="ntxt" placeholder="Collez ici le texte des NOTAM…">${esc(store.get('notamTxt', ''))}</textarea>
+    <button class="btn wide" id="n-dec" style="margin-top:8px">Traduire en clair</button>
+    <div id="n-out"></div>
+    <button class="btn ghost wide" id="n-done">${chk ? `✅ Vérifiés le ${new Date(chk).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · revérifier` : '4. J’ai vérifié les NOTAM'}</button>
     <p class="small">Pour changer de zone : touchez un autre point sur la carte, puis revenez ici.</p>`;
   el.querySelectorAll('[data-f]').forEach(b => b.onclick = async () => {
     const i = +b.dataset.f, f = F[i];
@@ -877,6 +882,10 @@ async function renderNotam() {
   });
   $('#n-day').onchange = e => { store.set('notamDay', e.target.value); a.nDone = null; renderNotam(); };
   $('#n-hr').onchange = e => { store.set('notamHr', e.target.value); done.delete(2); renderNotam(); };
+  const dec = () => { const t = $('#n-txt').value; store.set('notamTxt', t); if (!t.trim()) return; $('#n-out').innerHTML = window.CDNotam.decode(t, { center: a.center, when: new Date(`${day}T${hr}:00`), dist, fmtKm }); };
+  $('#n-dec').onclick = () => { dec(); $('#n-out').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  $('#n-txt').addEventListener('paste', () => setTimeout(dec, 50));
+  if ($('#n-txt').value.trim()) dec();
   $('#n-done').onclick = () => { store.set('notamChk', Date.now()); toast('Vérification enregistrée'); renderNotam(); };
 }
 

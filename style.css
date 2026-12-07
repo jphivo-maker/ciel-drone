@@ -220,3 +220,11 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 @keyframes nglow { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 179 0 / .55); } 50% { box-shadow: 0 0 0 8px rgb(255 179 0 / 0); } }
 @media (prefers-reduced-motion: reduce) { .nf.go { animation: none; } }
 .nf.nstatic { cursor: default; grid-template-columns: 1fr; }
+
+/* Traduction des NOTAM */
+.ntxt { width: 100%; box-sizing: border-box; min-height: 110px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 10px; font: 13px/1.4 ui-monospace, Menlo, monospace; }
+.nt-sum { margin: 14px 0 6px; } .nt-ok { padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, #1e9e5a 15%, var(--card)); }
+.nt { border-left: 5px solid #9aa7b1; background: var(--card); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+.nt.hi { border-color: #d93025; } .nt.mid { border-color: #f08c00; }
+.nt-h b { display: block; } .nt-h small { color: var(--mute); }
+.nt-e { margin: 6px 0; font-weight: 600; } .nt-m { margin: 4px 0; font-size: 13.5px; } .nt-v { margin: 6px 0 2px; font-size: 13.5px; }
