@@ -33,6 +33,7 @@
     }
   ],
   "shortcuts": [
+    { "name": "NOTAM", "url": "./#notam" },
     {
       "name": "Ma zone ici",
       "url": "./#ici"
