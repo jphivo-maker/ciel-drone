@@ -149,3 +149,4 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 .hcalc .res,.hcalc .res2{grid-column:span 3 / span 3;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .hcalc .res{background:var(--brand);color:#fff}.hcalc .res span{color:#cfe6f3}
 .hcalc .res b{font-size:30px}.hcalc .res2 b{font-size:20px}
+.v-mixed{background:linear-gradient(135deg,var(--red) 0 50%,var(--orange) 50%)}
