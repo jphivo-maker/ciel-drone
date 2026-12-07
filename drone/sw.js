@@ -1,5 +1,5 @@
 // Cache de l'application (hors données cartographiques, toujours chargées en ligne).
-const V = 'cieldrone-v2';
+const V = 'cieldrone-v3';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'demande.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png',
   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
