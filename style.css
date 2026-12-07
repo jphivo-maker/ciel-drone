@@ -170,3 +170,8 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 .frise .past{opacity:.35}.frise .nuit i{opacity:.55;background-image:repeating-linear-gradient(45deg,rgb(255 255 255/.35) 0 3px,transparent 3px 6px)}
 .frise .on{background:rgb(11 61 92/.12);outline:2px solid var(--ink,#0b3d5c)}.frise .on span{color:inherit;font-weight:700}
 .wxsel{margin:0 0 6px;font-weight:700;font-size:15px}
+.dlbox{border-radius:14px;padding:12px 14px;margin:14px 0 4px;border-left:6px solid var(--green);background:#e8f6ee}
+.dlbox.warn{border-color:var(--orange);background:#fff3e6}.dlbox.bad{border-color:var(--red);background:#fdecea}
+.dlbox .dl-in{margin-top:0}.dlbox input{font-size:16px}
+.dl-lbl{margin:10px 0 0;font-size:13px;font-weight:600;color:var(--mute)}.dl-big{margin:2px 0 4px;font-size:21px;font-weight:800}
+.dlbox details summary{font-size:13px;font-weight:600;cursor:pointer;margin-top:4px}
