@@ -631,11 +631,15 @@ function showView(id) {
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) showView(b.dataset.v); });
 const HASH = { carte: 'v-map', prevol: 'v-pre', demande: 'v-req', missions: 'v-mis' };
 // Lien personnel « #profil=… » : importe le profil sur cet appareil. Le fragment d'URL n'est jamais envoyé au serveur, rien n'est publié.
+function importProfil(h) {
+  const b = h.slice(h.indexOf('#profil=') + 8).trim().replace(/-/g, '+').replace(/_/g, '/');
+  const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0))));
+  store.set('profil', { ...store.get('profil', {}), ...j }); return j;
+}
+window.CDImport = importProfil;
 if (location.hash.startsWith('#profil=')) {
   try {
-    const b = location.hash.slice(8).replace(/-/g, '+').replace(/_/g, '/');
-    const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), c => c.charCodeAt(0))));
-    store.set('profil', { ...store.get('profil', {}), ...j });
+    importProfil(location.hash);
     history.replaceState(null, '', location.pathname + '#demande');
     setTimeout(() => toast('Profil enregistré sur cet appareil'), 600);
   } catch { setTimeout(() => toast('Lien de profil illisible'), 600); }

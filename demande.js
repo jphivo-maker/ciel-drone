@@ -219,7 +219,7 @@ function render() {
     <h2 class="h2">Démarches à prévoir</h2>
     <div class="steps">${st.map(([k, t, x]) => `<div class="step ${k}"><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join('')}</div>
     <details class="blk" ${profil.nom ? '' : 'open'}><summary>Pilote, exploitant et drone <small>${profil.nom ? esc(profil.nom) : 'à remplir une seule fois'}</small></summary>
-      ${PROFIL.map(([g, fs]) => `<h3>${g}</h3>${fs.map(f => field(f, profil[f[0]], 'p')).join('')}`).join('')}<button class="btn ghost wide" id="p-link" style="margin-top:14px">Copier le lien de mon profil</button><p class="small">Pour retrouver votre profil sur un autre appareil : ouvrez ce lien dessus. Il contient vos données personnelles, ne le partagez pas.</p></details>
+      ${PROFIL.map(([g, fs]) => `<h3>${g}</h3>${fs.map(f => field(f, profil[f[0]], 'p')).join('')}`).join('')}<button class="btn ghost wide" id="p-link" style="margin-top:14px">Copier le lien de mon profil</button><button class="btn ghost wide" id="p-paste" style="margin-top:8px">Coller un lien de profil</button><p class="small">Pour retrouver votre profil sur un autre appareil : ouvrez ce lien dessus. Il contient vos données personnelles, ne le partagez pas.</p></details>
     <details class="blk" open><summary>Vol prévu</summary><div class="grid2">${VOL.map(f => field(f, v[f[0]], 'v')).join('')}</div></details>
     ${window.CDCerfa ? window.CDCerfa.html(cur, v, profil) : ''}
     <h2 class="h2">Courriers</h2>
@@ -232,6 +232,12 @@ function render() {
   bind(d, key); window.CDCerfa?.bind();
 }
 function bind(d, key) {
+  $('#p-paste').onclick = async () => {
+    let t = ''; try { t = await navigator.clipboard.readText(); } catch {}
+    if (!t.includes('#profil=')) t = prompt('Collez ici le lien de votre profil :') || '';
+    if (!t.includes('#profil=')) return toast('Pas de lien de profil');
+    try { window.CDImport(t); profil = store.get('profil', {}); render(); toast('Profil enregistré sur cet appareil'); } catch { toast('Lien de profil illisible'); }
+  };
   $('#p-link').onclick = async () => {
     const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(profil)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const url = location.origin + location.pathname + '#profil=' + b;
