@@ -219,3 +219,4 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 .nf.go .nv { color: light-dark(#8a5a00, #ffcf4d); }
 @keyframes nglow { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 179 0 / .55); } 50% { box-shadow: 0 0 0 8px rgb(255 179 0 / 0); } }
 @media (prefers-reduced-motion: reduce) { .nf.go { animation: none; } }
+.nf.nstatic { cursor: default; grid-template-columns: 1fr; }

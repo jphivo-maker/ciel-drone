@@ -863,7 +863,8 @@ async function renderNotam() {
         <span class="nv">${esc(f.val)}</span>
         <span class="nhow">${esc(f.how)}</span>
         <span class="nc">${f.copy === false ? (done.has(i) ? 'Fait' : 'Touchez quand c’est fait') : done.has(i) ? 'Copié ✓' : '📋 Copier'}</span></button>`).join('')}</div>
-    <p class="small">Ensuite, en bas de la page SOFIA, lancez la recherche et lisez les NOTAM et les zones actives (RTBA, zones militaires…) sur votre créneau.</p>
+    <div class="nform"><div class="nf nstatic"><span class="nl">Ensuite, plus bas dans SOFIA</span><span class="nv" style="font-size:18px">NOTAM › Trajet</span><span class="nhow">Affiche les NOTAM de votre vol (zones temporaires, manifestations, travaux…). Lisez ceux de votre date et de votre heure.</span></div>
+    <div class="nf nstatic"><span class="nl">Puis, dans « Autres »</span><span class="nv" style="font-size:18px">Cartes AZBA</span><span class="nhow">Montre si les zones de vol militaire à très basse altitude (RTBA) sont actives ce jour-là. Si votre secteur est actif : pas de vol.</span></div></div>
     <button class="btn ghost wide" id="n-done">${chk ? `✅ Vérifiés le ${new Date(chk).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · revérifier` : '3. J’ai vérifié les NOTAM'}</button>
     <p class="small">Pour changer de zone : touchez un autre point sur la carte, puis revenez ici.</p>`;
   el.querySelectorAll('[data-f]').forEach(b => b.onclick = async () => {
