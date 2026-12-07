@@ -337,7 +337,7 @@ async function runAnalysis(a) {
   $('#a-req').onclick = () => { if (!a.saved) saveMission(a, true); window.CDReq?.openFor(a.saved); };
   $('#r-cons').onclick = e => {
     if (e.target.closest('[data-req]')) return $('#a-req').click();
-    if (e.target.closest('[data-notam]')) return copyNotam(a);
+    if (e.target.closest('[data-notam]')) return showView('v-notam');
     if (e.target.closest('a')) return;
     const st = e.target.closest('[data-i]'); if (!st || !a.cons) return;
     const c = a.cons[+st.dataset.i]; if (c.cat === 'Météo') return $('#r-wx').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -481,7 +481,7 @@ function constraints(a) {
   out.sort((x, y) => order[x.lvl] - order[y.lvl]);
   if (!out.some(x => x.lvl !== 'ok' && x.cat !== 'Météo')) out.push({ lvl: 'ok', cat: 'Carte DGAC', title: 'Aucune restriction particulière', detail: 'Catégorie ouverte : 120 m max au-dessus du sol, drone à vue, jamais au-dessus de rassemblements.' });
   const icaos = (a.aero || []).filter(x => x.icao).slice(0, 3).map(x => x.icao);
-  out.push({ lvl: 'ok', cat: 'NOTAM', title: 'Vérifier les NOTAM et zones temporaires', detail: `Les zones temporaires (NOTAM, ZRT, SUP AIP, exercices, manifestations) ne sont pas sur la carte DGAC. Touchez « Copier les infos »${icaos.length ? ` (codes ${icaos.join(', ')}, position et date)` : ' (position et date)'}, puis « Ouvrir SOFIA Briefing » (site du SIA) et collez-les dans la recherche.`, link: 'https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html', linkTxt: 'Ouvrir SOFIA Briefing', act: 'notam' });
+  out.push({ lvl: 'ok', cat: 'NOTAM', title: 'Vérifier les NOTAM et zones temporaires', detail: `Les zones temporaires (NOTAM, ZRT, SUP AIP, exercices, manifestations) ne sont pas sur la carte DGAC. Touchez « Remplir SOFIA pas à pas » : l’appli vous donne, case par case, ce qu’il faut mettre dans SOFIA (site du SIA)${icaos.length ? `, avec le code ${icaos[0]}` : ''}.`, link: 'https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html', linkTxt: 'Ouvrir SOFIA Briefing', act: 'notam' });
   return out;
 }
 const DGAC_T = 'TRANSPORTS.DRONES.RESTRICTIONS:carte_restriction_drones_lf';
@@ -490,15 +490,9 @@ const dgacFilter = f => ` AND limite=${qs(f.limite)} AND ` + (f.remarque ? `rema
 // Infos à coller dans SOFIA Briefing pour consulter les NOTAM de la zone
 const dms = (v, p, n) => { const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = Math.round(((a - d) * 60 - m) * 60);
   return `${d}°${String(m).padStart(2, '0')}'${String(s).padStart(2, '0')}"${v >= 0 ? p : n}`; };
-async function copyNotam(a) {
-  const c = a.center, ad = (a.aero || []).filter(x => x.icao).slice(0, 3);
-  const day = (a.wxSel || new Date().toISOString()).slice(0, 10).split('-').reverse().join('/');
-  const txt = [`NOTAM – vol drone le ${day}${a.place ? ' à ' + a.place.commune : ''}`,
-    ad.length ? `Aérodromes : ${ad.map(x => `${x.icao} (${x.nom.replace(/^A[ée]rodrome (de |d')?/i, '')}, ${fmtKm(x.km)})`).join(' ; ')}` : 'Aucun aérodrome avec code OACI à proximité',
-    `Position : ${dms(c.lat, 'N', 'S')} ${dms(c.lng, 'E', 'O')} (${c.lat.toFixed(5)}, ${c.lng.toFixed(5)})`,
-    (a.hmax ?? a.height) == null ? '' : (a.hmax ?? a.height) === 0 ? 'Vol interdit sans autorisation à ce point' : `Hauteur max : ${a.hmax ?? a.height} m / sol`].filter(Boolean).join('\n');
-  try { await navigator.clipboard.writeText(txt); toast(ad.length ? `Copié : ${ad.map(x => x.icao).join(', ')} et la position` : 'Position copiée'); }
-  catch { prompt('Copiez ces informations :', txt); }
+async function copyNotam(a) { // copie seulement le code OACI (SOFIA refuse tout autre texte)
+  const ad = (a.aero || []).find(x => x.icao), v = ad ? ad.icao : `${a.center.lat.toFixed(5)}, ${a.center.lng.toFixed(5)}`;
+  try { await navigator.clipboard.writeText(v); toast(`« ${v} » copié`); } catch { prompt('Copiez :', v); }
 }
 // Zones militaires au point (couche IGN « contraintes aéronautiques militaires »)
 const MIL = [
@@ -571,7 +565,7 @@ function calcHtml(k) {
 function consHtml(L) {
   const n = { bad: L.filter(x => x.lvl === 'bad').length, warn: L.filter(x => x.lvl === 'warn').length };
   return `<h4>Contraintes et démarches ${n.bad ? `<span class="tag bad">${n.bad} interdiction${n.bad > 1 ? 's' : ''}</span>` : ''}${n.warn ? ` <span class="tag warn">${n.warn} limite${n.warn > 1 ? 's' : ''}</span>` : ''}${!n.bad && !n.warn ? '<span class="tag ok">OK</span>' : ''}</h4>
-  <div class="steps cons">${L.map((c, i) => `<div class="step ${c.lvl}${c.geo || c.pt || c.gj || c.cat === 'Météo' ? ' tap' : ''}" data-i="${i}"><small class="cat">${esc(c.cat)}</small><b>${esc(c.title)}</b>${c.calc ? calcHtml(c.calc) : ''}<p>${esc(c.detail)}</p>${c.who ? `<p class="who">À contacter : <b>${esc(c.who)}</b></p>` : ''}${c.link ? `<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.linkTxt || 'Lien')} ›</a>` : ''}${c.geo || c.pt || c.gj ? `<button class="lnk">📍 Voir sur la carte</button>` : c.cat === 'Météo' ? `<button class="lnk">Voir la météo ›</button>` : ''}${c.act === 'demande' ? `<button class="lnk" data-req>Préparer la demande ›</button>` : ''}${c.act === 'notam' ? `<button class="lnk" data-notam>📋 Copier les infos</button>` : ''}</div>`).join('')}</div>`;
+  <div class="steps cons">${L.map((c, i) => `<div class="step ${c.lvl}${c.geo || c.pt || c.gj || c.cat === 'Météo' ? ' tap' : ''}" data-i="${i}"><small class="cat">${esc(c.cat)}</small><b>${esc(c.title)}</b>${c.calc ? calcHtml(c.calc) : ''}<p>${esc(c.detail)}</p>${c.who ? `<p class="who">À contacter : <b>${esc(c.who)}</b></p>` : ''}${c.link ? `<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.linkTxt || 'Lien')} ›</a>` : ''}${c.geo || c.pt || c.gj ? `<button class="lnk">📍 Voir sur la carte</button>` : c.cat === 'Météo' ? `<button class="lnk">Voir la météo ›</button>` : ''}${c.act === 'demande' ? `<button class="lnk" data-req>Préparer la demande ›</button>` : ''}${c.act === 'notam' ? `<button class="lnk" data-notam>✍️ Remplir SOFIA pas à pas ›</button>` : ''}</div>`).join('')}</div>`;
 }
 const ft = m => Math.round(m * 3.2808);
 function aeroHtml(a) {
@@ -823,21 +817,48 @@ async function renderNotam() {
   }
   const a = notamA, ad = (a.aero || []).filter(x => x.icao).slice(0, 3);
   const chk = store.get('notamChk', null), day = store.get('notamDay', (a.wxSel || '').slice(0, 10) || new Date().toISOString().slice(0, 10));
+  const hr = store.get('notamHr', '10:00');
   a.wxSel = day + 'T12:00';
-  el.innerHTML = `<div class="card"><h4>Zone</h4>
+  // Heure de départ en UTC (format SOFIA : HHMM), calculée depuis l'heure française du jour choisi
+  const utc = (() => { const d = new Date(`${day}T${hr}:00`); return isNaN(d) ? '' : String(d.getUTCHours()).padStart(2, '0') + String(d.getUTCMinutes()).padStart(2, '0'); })();
+  const dmy = day.split('-').reverse().join('/');
+  // Cases du formulaire SOFIA, dans l'ordre où elles apparaissent sur le site
+  const F = [
+    { lbl: 'Choisissez votre type de vol', val: 'Local', how: 'Touchez le bouton « Local »', copy: false },
+    { lbl: 'Date', val: dmy, how: 'Choisissez cette date' },
+    { lbl: 'Heure de départ (UTC)', val: utc, how: `Votre heure : ${hr} (heure française) → ${utc.slice(0, 2)} h ${utc.slice(2)} UTC` },
+    ad[0] ? { lbl: 'Aérodrome de départ/destination', val: ad[0].icao, how: `${ad[0].nom.replace(/^A[ée]rodrome (de |d')?/i, '')} · ${fmtKm(ad[0].km)} — le code seul, 4 lettres` } : null,
+    ...ad.slice(1).map(x => ({ lbl: 'Aérodromes de dégagement ou survolés', val: x.icao, how: `« + Ajouter un Aérodrome », puis collez · ${x.nom.replace(/^A[ée]rodrome (de |d')?/i, '')} · ${fmtKm(x.km)}` }))
+  ].filter(Boolean);
+  const done = a.nDone || (a.nDone = new Set());
+  const cur = F.findIndex((_, i) => !done.has(i));
+  el.innerHTML = `<div class="card"><h4>Votre vol</h4>
       <p style="margin:0 0 4px;font-size:15px"><b>${esc(a.place?.commune || 'Point')}</b>${a.place ? ` (${esc(a.place.depCode)})` : ''} · <small>${a.fromLast ? 'dernier point analysé' : 'centre de la carte'}</small></p>
-      <p class="small" style="margin:0">${dms(a.center.lat, 'N', 'S')} ${dms(a.center.lng, 'E', 'O')}</p>
-      <label class="field"><span>Date du vol</span><input type="date" id="n-day" value="${day}"></label>
-      <h4 style="margin-top:14px">Aérodromes à vérifier</h4>
-      ${ad.length ? `<div class="icaos">${ad.map(x => `<div><b>${esc(x.icao)}</b><span>${esc(x.nom.replace(/^A[ée]rodrome (de |d')?/i, ''))} · ${fmtKm(x.km)}</span></div>`).join('')}</div>` : '<p class="small">Aucun aérodrome avec code OACI à moins de 25 km : recherchez par position dans SOFIA.</p>'}
+      <div class="nrow"><label class="field"><span>Date du vol</span><input type="date" id="n-day" value="${day}"></label>
+      <label class="field"><span>Heure de décollage</span><input type="time" id="n-hr" value="${hr}"></label></div>
     </div>
-    <button class="btn wide" id="n-copy">📋 1. Copier les infos</button>
-    <a class="btn wide" id="n-open" href="https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html" target="_blank" rel="noopener" style="margin-top:8px;display:block;box-sizing:border-box;line-height:44px;text-align:center;text-decoration:none">2. Ouvrir SOFIA Briefing ›</a>
-    <p class="small">Dans SOFIA : collez les codes (${ad.map(x => esc(x.icao)).join(', ') || 'ou la position'}), choisissez la date, puis lisez les NOTAM et les zones actives.</p>
+    <a class="btn wide nopen" id="n-open" href="https://sofia-briefing.aviation-civile.gouv.fr/sofia/pages/prepavol.html" target="_blank" rel="noopener">1. Ouvrir SOFIA ›</a>
+    <h4 class="nh">2. Remplissez SOFIA case par case</h4>
+    <p class="small" style="margin-top:0">La case qui clignote est la prochaine à remplir. Touchez-la pour copier, puis collez dans SOFIA dans la case du même nom.</p>
+    ${ad.length ? '' : '<p class="small">Aucun aérodrome avec code OACI à moins de 25 km : dans SOFIA, choisissez « Navigation » et recherchez par position.</p>'}
+    <div class="nform">${F.map((f, i) => `<button class="nf${done.has(i) ? ' ok' : ''}${i === cur ? ' go' : ''}" data-f="${i}">
+        <span class="nl">${done.has(i) ? '✅' : i + 1}. ${esc(f.lbl)}</span>
+        <span class="nv">${esc(f.val)}</span>
+        <span class="nhow">${esc(f.how)}</span>
+        <span class="nc">${f.copy === false ? (done.has(i) ? 'Fait' : 'Touchez quand c’est fait') : done.has(i) ? 'Copié ✓' : '📋 Copier'}</span></button>`).join('')}</div>
+    <p class="small">Ensuite, en bas de la page SOFIA, lancez la recherche et lisez les NOTAM et les zones actives (RTBA, zones militaires…) sur votre créneau.</p>
     <button class="btn ghost wide" id="n-done">${chk ? `✅ Vérifiés le ${new Date(chk).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · revérifier` : '3. J’ai vérifié les NOTAM'}</button>
     <p class="small">Pour changer de zone : touchez un autre point sur la carte, puis revenez ici.</p>`;
-  $('#n-copy').onclick = () => copyNotam(a);
-  $('#n-day').onchange = e => { store.set('notamDay', e.target.value); renderNotam(); };
+  el.querySelectorAll('[data-f]').forEach(b => b.onclick = async () => {
+    const i = +b.dataset.f, f = F[i];
+    if (f.copy !== false) {
+      try { await navigator.clipboard.writeText(f.val); toast(`« ${f.val} » copié : collez-le dans « ${f.lbl} »`); }
+      catch { prompt('Copiez :', f.val); }
+    }
+    done.add(i); renderNotam();
+  });
+  $('#n-day').onchange = e => { store.set('notamDay', e.target.value); a.nDone = null; renderNotam(); };
+  $('#n-hr').onchange = e => { store.set('notamHr', e.target.value); done.delete(2); renderNotam(); };
   $('#n-done').onclick = () => { store.set('notamChk', Date.now()); toast('Vérification enregistrée'); renderNotam(); };
 }
 

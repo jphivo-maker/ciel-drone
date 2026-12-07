@@ -203,3 +203,19 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 /* Curseur d'intensité générale des zones */
 .zint { display: flex; align-items: center; gap: 10px; font-size: 13px; opacity: .85; }
 .zint input { flex: 1; }
+
+/* Onglet NOTAM : remplissage de SOFIA case par case */
+.nrow { display: flex; gap: 10px; } .nrow .field { flex: 1; min-width: 0; }
+.nopen { display: block; box-sizing: border-box; line-height: 44px; text-align: center; text-decoration: none; }
+.nh { margin: 20px 0 4px; }
+.nform { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.nf { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 2px solid transparent; cursor: pointer; }
+.nf .nl { grid-column: 1 / -1; font-size: 13px; color: var(--mute); font-weight: 600; }
+.nf .nv { font-size: 24px; font-weight: 800; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.nf .nc { align-self: center; grid-row: 2; grid-column: 2; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 10px; background: var(--brand); color: #fff; white-space: nowrap; }
+.nf .nhow { grid-column: 1 / -1; font-size: 12.5px; color: var(--mute); }
+.nf.ok { opacity: .6; } .nf.ok .nc { background: #1e9e5a; }
+.nf.go { border-color: #ffb300; background: color-mix(in srgb, #ffb300 16%, var(--card)); animation: nglow 1.4s ease-in-out infinite; }
+.nf.go .nv { color: light-dark(#8a5a00, #ffcf4d); }
+@keyframes nglow { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 179 0 / .55); } 50% { box-shadow: 0 0 0 8px rgb(255 179 0 / 0); } }
+@media (prefers-reduced-motion: reduce) { .nf.go { animation: none; } }
