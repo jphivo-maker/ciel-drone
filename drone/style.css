@@ -188,3 +188,5 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 .rwy-arr.out{color:#e26a00}
 .rwy-cap{position:absolute;left:24px;top:3px;white-space:nowrap;font:700 11px/16px system-ui;padding:0 5px;border-radius:5px;background:rgb(255 255 255/.9)}
 .rwy-cap.in{color:#0b3d5c}.rwy-cap.out{color:#b35400}
+.cres.ok{border-color:var(--green);background:#e8f6ee}.cres.ok b{color:#135c33}
+.hcalc .res.ok{background:#1e8a50}.hcalc .res.ok span{color:#d4f0de}.hcalc .res.bad{background:var(--red)}.hcalc .res.bad span{color:#fde2e0}

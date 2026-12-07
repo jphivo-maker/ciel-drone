@@ -298,7 +298,7 @@ function heightOf(limite) {
 }
 function verdictOf(h) {
   if (h === 0) return { cls: 'v-red', big: 'Vol interdit', txt: 'Sauf conditions particulières de l’arrêté « espace » (autorisation, scénario spécifique, accord du gestionnaire).' };
-  if (h < 120) return { cls: h <= 30 ? 'v-orange' : 'v-yellow', big: `${h} m max`, txt: 'Hauteur maximale au-dessus du sol en catégorie ouverte.' };
+  if (h < 120) return { cls: 'v-green', big: `${h} m max`, txt: 'Vol possible sans demande en restant sous cette hauteur au-dessus du sol (catégorie ouverte).' };
   return { cls: 'v-green', big: '120 m max', txt: 'Pas de restriction spécifique sur la carte DGAC : règles générales de la catégorie ouverte.' };
 }
 
@@ -440,7 +440,7 @@ function constraints(a) {
   const out = [], g = a.ground, seen = new Set(), dep = a.place ? `${a.place.dep} (${a.place.depCode})` : '';
   const add = (k, o) => { if (seen.has(k)) return; seen.add(k); out.push(o); };
   const hTxt = (H, ref) => H === 0 ? 'vol interdit sans accord' : ref != null && g ? `${H} m comptés depuis ${ref} m → ${clampH(ref, H, g.max)} m max au-dessus du sol ici` : `${H} m max au-dessus du sol`;
-  const lvlH = (H, ref) => H === 0 ? 'bad' : (ref != null && g ? clampH(ref, H, g.max) : H) < 120 ? 'warn' : 'ok';
+  const lvlH = (H, ref) => H === 0 || (ref != null && g && clampH(ref, H, g.max) === 0) ? 'bad' : 'ok'; // sous la hauteur autorisée : vol libre, sans demande
   const aero = a.aero || [];
   if (!a.dgacF) add('nodata', { lvl: 'warn', cat: 'Carte DGAC', title: 'Données DGAC indisponibles', detail: 'Relancez l’analyse pour connaître les restrictions.' });
   for (const f of [...(a.dgacF || []), ...(a.dgacNear || [])]) {
@@ -537,7 +537,7 @@ $('#hl-x').onclick = () => clearHl(true);
 function calcHtml(k) {
   const tile = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
   return `<div class="ccalc">${tile(k.ref != null ? k.ref + ' m' : '—', `altitude de l’${k.lbl}`)}${tile(k.H === 0 ? 'interdit' : k.H + ' m', 'hauteur de la zone')}${tile(k.sol != null ? k.sol + ' m' : '—', 'altitude de votre point')}</div>
-    <div class="cres ${k.hmax === 0 ? 'bad' : ''}"><b>${k.hmax === 0 ? 'Vol interdit' : k.hmax + ' m'}</b><span>${k.hmax === 0 ? 'sans accord de l’' + k.lbl : (k.near ? 'maximum au-dessus du sol, si vous entrez dans la zone' : 'maximum au-dessus du sol ici')}</span></div>`;
+    <div class="cres ${k.hmax === 0 ? 'bad' : 'ok'}"><b>${k.hmax === 0 ? 'Vol interdit' : k.hmax + ' m'}</b><span>${k.hmax === 0 ? 'sans accord de l’' + k.lbl : (k.near ? 'maximum au-dessus du sol si vous entrez dans la zone · sans demande en dessous' : 'maximum au-dessus du sol ici · sans demande en dessous')}</span></div>`;
 }
 function consHtml(L) {
   const n = { bad: L.filter(x => x.lvl === 'bad').length, warn: L.filter(x => x.lvl === 'warn').length };
@@ -547,14 +547,14 @@ function consHtml(L) {
 const ft = m => Math.round(m * 3.2808);
 function aeroHtml(a) {
   const c = calc(a), ad = concerned(a), pl = a.place, g = a.ground;
-  let out = `<h4>Hauteur de vol autorisée ${c ? `<span class="tag ${c.hmax === 0 ? 'bad' : c.hmax < 50 ? 'warn' : 'ok'}">${c.hmax} m max</span>` : ''}</h4>`;
+  let out = `<h4>Hauteur de vol autorisée ${c ? `<span class="tag ${c.hmax === 0 ? 'bad' : 'ok'}">${c.hmax} m max</span>` : ''}</h4>`;
   if (a.mixed) out += `<p class="small" style="margin:0 0 8px;color:var(--red)">Une partie de la zone est en vol interdit : le calcul ci-dessous vaut pour la partie autorisée.</p>`;
   if (c) {
     out += `<div class="wx hcalc">
       <div><b>${c.H} m</b><span>hauteur de la zone (DGAC)</span></div>
       <div><b>${c.ref != null ? c.ref + ' m' : '—'}</b><span>altitude de l’${c.src || 'aérodrome'}</span></div>
       <div><b>${g ? (g.min === g.max ? g.centre : g.min + '–' + g.max) + ' m' : '—'}</b><span>altitude du sol ${a.kind === 'zone' ? '(zone)' : 'au point'}</span></div>
-      <div class="res"><b>${c.hmax} m</b><span>hauteur max au-dessus du sol${a.kind === 'zone' && c.hmin !== c.hmax ? ` (au point le plus haut · jusqu’à ${c.hmin} m au point le plus bas)` : ''}</span></div>
+      <div class="res ${c.hmax === 0 ? 'bad' : 'ok'}"><b>${c.hmax} m</b><span>hauteur max au-dessus du sol${a.kind === 'zone' && c.hmin !== c.hmax ? ` (au point le plus haut · jusqu’à ${c.hmin} m au point le plus bas)` : ''}</span></div>
       <div class="res2"><b>${c.plaf != null ? c.plaf + ' m' : '—'}</b><span>altitude max${c.plaf != null ? ' · ' + ft(c.plaf) + ' ft' : ''}</span></div>
     </div>`;
     if (c.ref != null && g) out += `<p class="small">Calcul : ${c.ref} m (${c.src}) + ${c.H} m = plafond de ${c.plafRef} m d’altitude. Sol à ${g.max} m → ${c.plafRef} − ${g.max} = <b>${c.plafRef - g.max} m</b>${c.plafRef - g.max > 120 ? ', limité à <b>120 m</b> (maximum de la catégorie ouverte)' : ''} au-dessus du sol. Terrain plus haut que la référence : la hauteur diminue ; plus bas : elle augmente.</p>`;
@@ -570,7 +570,7 @@ function updVerdict(a) { // affine le bandeau avec la hauteur calculée
   if (a.height === 0 || c.ref == null || c.hmax === c.H) return;
   const v = verdictOf(c.hmax || 0);
   vd.className = 'verdict ' + v.cls;
-  vd.innerHTML = `<div class="big">${c.hmax ? c.hmax + ' m max' : 'Vol interdit'}</div><p>Zone à ${c.H} m comptés depuis l’aérodrome (${c.ref} m). Sol à ${c.g.max} m : ${c.hmax > c.H ? 'terrain plus bas, la hauteur augmente' : 'terrain plus haut, la hauteur diminue'} → ${c.hmax} m au-dessus du sol${a.kind === 'zone' ? ' au point le plus haut' : ''}.</p>`;
+  vd.innerHTML = `<div class="big">${c.hmax ? c.hmax + ' m max' : 'Vol interdit'}</div><p>Zone à ${c.H} m comptés depuis l’aérodrome (${c.ref} m). Sol à ${c.g.max} m : ${c.hmax > c.H ? 'terrain plus bas, la hauteur augmente' : 'terrain plus haut, la hauteur diminue'} → ${c.hmax} m au-dessus du sol${a.kind === 'zone' ? ' au point le plus haut' : ''}. Pas de demande à faire en restant en dessous.</p>`;
 }
 
 /* ---------- Météo (Open-Meteo) + indice Kp (NOAA) ---------- */
