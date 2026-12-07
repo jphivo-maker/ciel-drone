@@ -173,13 +173,15 @@ function drawRunway(A, B, o) {
   const parts = (o.ref || '').split('/').map(x => x.trim()).filter(Boolean);
   const lab = h => { const q = +qfu(h); const m = parts.find(x => Math.abs(((parseInt(x) - q + 54) % 36) - 18) <= 2); return m || qfu(h); };
   const nA = lab(hAB), nB = lab((hAB + 180) % 360);
-  const tip = `<b>${esc(o.name || 'Aérodrome')}</b><br>Piste ${esc(o.ref || [nA, nB].sort().join('/'))} · ${Math.round(len / 10) * 10} m${o.herbe ? ' · herbe' : ''}<br><small>Avions alignés sur cet axe à l’arrivée et au départ, à basse hauteur.</small>`;
+  const tip = `<b>${esc(o.name || 'Aérodrome')}</b><br>Piste ${esc(o.ref || [nA, nB].sort().join('/'))} · ${Math.round(len / 10) * 10} m${o.herbe ? ' · herbe' : ''}<br><small>Selon le vent, la piste s’utilise dans un sens ou dans l’autre. Flèches bleues : avions qui atterrissent. Flèches orange : avions qui décollent. Tous passent bas dans cet axe.</small>`;
   L.polyline([A, B], { color: o.herbe ? '#3d7a3a' : '#2b2f36', weight: wpx, lineCap: 'butt', opacity: .95 }).bindTooltip(tip).addTo(rwyLayer);
   L.polyline([A, B], { color: '#fff', weight: Math.max(1.5, wpx / 8), dashArray: '10 8', interactive: false }).addTo(rwyLayer);
   for (const [thr, num, cap] of [[A, nA, hAB], [B, nB, (hAB + 180) % 360]]) {
-    const end = dest(thr, (cap + 180) % 360, 3000), mid = dest(thr, (cap + 180) % 360, 1500);
+    const back = (cap + 180) % 360, end = dest(thr, back, 3000), pIn = dest(thr, back, 900), pOut = dest(thr, back, 2100), cap13 = map.getZoom() >= 13;
     L.polyline([thr, end], { color: '#0b3d5c', weight: 3, opacity: .85, dashArray: '2 8', lineCap: 'round' }).bindTooltip(tip).addTo(rwyLayer);
-    L.marker(mid, { interactive: false, icon: L.divIcon({ className: '', html: `<div class="rwy-arr" style="transform:rotate(${cap - 90}deg)">➤</div>`, iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(rwyLayer);
+    // Flèche bleue : atterrissage (vers la piste) · flèche orange : décollage (s'éloigne de la piste)
+    L.marker(pIn, { interactive: false, icon: L.divIcon({ className: '', html: `<div class="rwy-arr in" style="transform:rotate(${cap - 90}deg)">➤</div>${cap13 ? '<span class="rwy-cap in">atterrissage</span>' : ''}`, iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(rwyLayer);
+    L.marker(pOut, { interactive: false, icon: L.divIcon({ className: '', html: `<div class="rwy-arr out" style="transform:rotate(${back - 90}deg)">➤</div>${cap13 ? '<span class="rwy-cap out">décollage</span>' : ''}`, iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(rwyLayer);
     L.marker(thr, { icon: L.divIcon({ className: '', html: `<div class="rwy-num">${esc(num)}</div>`, iconSize: [34, 20], iconAnchor: [17, 10] }) }).bindTooltip(tip).addTo(rwyLayer);
   }
 }
@@ -511,7 +513,8 @@ function renderCons(a) { if (!a.done) return; a.cons = constraints(a); const el 
 // Mise en évidence sur la carte de la zone d'une contrainte, dans sa couleur
 const LVLC = { bad: '#d93025', warn: '#f08c00', ok: '#1e9e5a' };
 let hl = null;
-function clearHl() { if (hl) map.removeLayer(hl); hl = null; $('#hlbar').hidden = true; }
+let hlView = null; // vue de la carte avant la mise en évidence, pour y revenir
+function clearHl(restore) { if (hl) map.removeLayer(hl); hl = null; $('#hlbar').hidden = true; if (restore && hlView) map.setView(hlView[0], hlView[1]); hlView = null; }
 async function highlight(c) {
   clearHl(); const col = LVLC[c.lvl] || LVLC.warn, g = L.featureGroup().addTo(map); hl = g;
   toast('Recherche de la zone…');
@@ -524,12 +527,13 @@ async function highlight(c) {
   if (hl !== g) return;
   if (!g.getLayers().length) { clearHl(); toast('Zone introuvable sur la carte'); return; }
   $('#info').hidden = true;
+  hlView = [map.getCenter(), map.getZoom()];
   map.fitBounds(g.getBounds(), { padding: [40, 40], maxZoom: 16 });
   const b = $('#hlbar'); b.hidden = false; b.style.setProperty('--c', col);
   $('#hl-t').textContent = c.cat + ' – ' + c.title.replace(/^(Zone voisine \(moins de 300 m\)|Ville dans la zone de l’aérodrome) : /, '');
 }
-$('#hl-back').onclick = () => { $('#info').hidden = false; $('#hlbar').hidden = true; };
-$('#hl-x').onclick = clearHl;
+$('#hl-back').onclick = () => { clearHl(true); $('#info').hidden = false; };
+$('#hl-x').onclick = () => clearHl(true);
 function calcHtml(k) {
   const tile = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
   return `<div class="ccalc">${tile(k.ref != null ? k.ref + ' m' : '—', `altitude de l’${k.lbl}`)}${tile(k.H === 0 ? 'interdit' : k.H + ' m', 'hauteur de la zone')}${tile(k.sol != null ? k.sol + ' m' : '—', 'altitude de votre point')}</div>
