@@ -34,6 +34,10 @@
   ],
   "shortcuts": [
     {
+      "name": "Ma zone ici",
+      "url": "./#ici"
+    },
+    {
       "name": "Carte",
       "url": "./#carte"
     },
