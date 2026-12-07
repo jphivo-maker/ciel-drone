@@ -166,6 +166,8 @@ async function overpass(q) {
 }
 const brg = (p, q) => bearing({ lat: p[0], lng: p[1] }, { lat: q[0], lng: q[1] });
 const dest = (p, h, m) => { const r = h * Math.PI / 180; return [p[0] + m * Math.cos(r) / 110540, p[1] + m * Math.sin(r) / (111320 * Math.cos(p[0] * Math.PI / 180))]; };
+// Infobulle compacte (bloc étroit près de la piste au lieu d'une longue ligne)
+const TIP = { className: 'rwy-tip', direction: 'auto', offset: [12, 0] };
 // Dessin d'une piste : rectangle, axe, numéros aux seuils, flèches d'arrivée sur 3 km
 function drawRunway(A, B, o) {
   const ctr = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], hAB = brg(A, B), len = dist({ lat: A[0], lng: A[1] }, { lat: B[0], lng: B[1] }) * 1000;
@@ -174,20 +176,20 @@ function drawRunway(A, B, o) {
   const lab = h => { const q = +qfu(h); const m = parts.find(x => Math.abs(((parseInt(x) - q + 54) % 36) - 18) <= 2); return m || qfu(h); };
   const nA = lab(hAB), nB = lab((hAB + 180) % 360);
   const tip = `<b>${esc(o.name || 'Aérodrome')}</b><br>Piste ${esc(o.ref || [nA, nB].sort().join('/'))} · ${Math.round(len / 10) * 10} m${o.herbe ? ' · herbe' : ''}<br><small>Selon le vent, la piste s’utilise dans un sens ou dans l’autre. Flèches bleues : avions qui atterrissent. Flèches orange : avions qui décollent. Tous passent bas dans cet axe.</small>`;
-  L.polyline([A, B], { color: o.herbe ? '#3d7a3a' : '#2b2f36', weight: wpx, lineCap: 'butt', opacity: .95 }).bindTooltip(tip).addTo(rwyLayer);
+  L.polyline([A, B], { color: o.herbe ? '#3d7a3a' : '#2b2f36', weight: wpx, lineCap: 'butt', opacity: .95 }).bindTooltip(tip, TIP).addTo(rwyLayer);
   L.polyline([A, B], { color: '#fff', weight: Math.max(1.5, wpx / 8), dashArray: '10 8', interactive: false }).addTo(rwyLayer);
   for (const [thr, num, cap] of [[A, nA, hAB], [B, nB, (hAB + 180) % 360]]) {
     const back = (cap + 180) % 360, end = dest(thr, back, 3000), pIn = dest(thr, back, 900), pOut = dest(thr, back, 2100), cap13 = map.getZoom() >= 13;
-    L.polyline([thr, end], { color: '#0b3d5c', weight: 3, opacity: .85, dashArray: '2 8', lineCap: 'round' }).bindTooltip(tip).addTo(rwyLayer);
+    L.polyline([thr, end], { color: '#0b3d5c', weight: 3, opacity: .85, dashArray: '2 8', lineCap: 'round' }).bindTooltip(tip, TIP).addTo(rwyLayer);
     // Flèche bleue : atterrissage (vers la piste) · flèche orange : décollage (s'éloigne de la piste)
     L.marker(pIn, { interactive: false, icon: L.divIcon({ className: '', html: `<div class="rwy-arr in" style="transform:rotate(${cap - 90}deg)">➤</div>${cap13 ? '<span class="rwy-cap in">atterrissage</span>' : ''}`, iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(rwyLayer);
     L.marker(pOut, { interactive: false, icon: L.divIcon({ className: '', html: `<div class="rwy-arr out" style="transform:rotate(${back - 90}deg)">➤</div>${cap13 ? '<span class="rwy-cap out">décollage</span>' : ''}`, iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(rwyLayer);
-    L.marker(thr, { icon: L.divIcon({ className: '', html: `<div class="rwy-num">${esc(num)}</div>`, iconSize: [34, 20], iconAnchor: [17, 10] }) }).bindTooltip(tip).addTo(rwyLayer);
+    L.marker(thr, { icon: L.divIcon({ className: '', html: `<div class="rwy-num">${esc(num)}</div>`, iconSize: [34, 20], iconAnchor: [17, 10] }) }).bindTooltip(tip, TIP).addTo(rwyLayer);
   }
 }
 function drawHeli(lat, lng, name) {
   L.marker([lat, lng], { icon: L.divIcon({ className: '', html: '<div class="heli">H</div>', iconSize: [30, 30], iconAnchor: [15, 15] }) })
-    .bindTooltip(`<b>${esc(name || 'Hélistation')}</b><br><small>Hélicoptères en approche dans toutes les directions.</small>`).addTo(rwyLayer);
+    .bindTooltip(`<b>${esc(name || 'Hélistation')}</b><br><small>Hélicoptères en approche dans toutes les directions.</small>`, TIP).addTo(rwyLayer);
 }
 const rwyCache = new Map();
 function loadRwy() {

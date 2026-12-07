@@ -190,3 +190,7 @@ textarea,.field input{width:100%;font:inherit;font-size:16px;border:1px solid va
 .rwy-cap.in{color:#0b3d5c}.rwy-cap.out{color:#b35400}
 .cres.ok{border-color:var(--green);background:#e8f6ee}.cres.ok b{color:#135c33}
 .hcalc .res.ok{background:#1e8a50}.hcalc .res.ok span{color:#d4f0de}.hcalc .res.bad{background:var(--red)}.hcalc .res.bad span{color:#fde2e0}
+
+/* Infobulle aérodrome : bloc compact au lieu d'une ligne sur toute la largeur */
+.leaflet-tooltip.rwy-tip { white-space: normal; width: 230px; max-width: 60vw; line-height: 1.35; padding: 8px 10px; }
+.leaflet-tooltip.rwy-tip small { display: block; margin-top: 4px; font-size: 11.5px; color: #444; }
