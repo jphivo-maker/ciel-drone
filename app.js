@@ -316,7 +316,7 @@ function analysePoint(ll) {
 }
 
 async function runAnalysis(a) {
-  last = a; $('#hint').classList.add('off'); clearHl();
+  last = a; $('#hint').classList.add('off'); clearHl(); autoLayer.clearLayers();
   $('#info-t').textContent = a.title;
   const head = a.kind === 'point'
     ? `<p class="coords">${a.center.lat.toFixed(5)}, ${a.center.lng.toFixed(5)}</p>`
@@ -398,7 +398,7 @@ async function runAnalysis(a) {
   }).then(fs => { a.dgacNear = (fs || []).filter(f => /h[ée]li|a[ée]rodrome/i.test(f.remarque || '') && !(a.dgacF || []).some(g => g.remarque === f.remarque)).filter((f, i, r) => r.findIndex(g => g.remarque === f.remarque && g.limite === f.limite) === i).map(f => ({ limite: f.limite || '', remarque: f.remarque, wkt: f.wkt, near: true, around: !!f.around })); });
   const pMil = milZones(a.center).then(m => { a.mil = m; }).catch(() => { a.mil = []; });
   const pSens = pDgac.then(() => (a.dgacF || []).some(f => heightOf(f.limite) === 0 && !f.remarque) ? sensitive(a).catch(() => []) : []).then(s => { a.sens = s; });
-  a.ready = Promise.all([pDgac, pNat, pReg, pAero, pSens, pNear, pMil]).then(() => { a.done = true; renderCons(a); if (a.saved) updateMission(a); });
+  a.ready = Promise.all([pDgac, pNat, pReg, pAero, pSens, pNear, pMil]).then(() => { a.done = true; renderCons(a); autoHl(a); if (a.saved) updateMission(a); });
   weather(a);
 }
 function refAlt(a) { const R = a.dgac?.remarks || []; return refOf(R.find(r => /a[ée]rodrome/i.test(r) && refOf(r) != null)) ?? refOf(R.join(' ')); }
@@ -533,6 +533,29 @@ async function highlight(c) {
   map.fitBounds(g.getBounds(), { padding: [40, 40], maxZoom: 16 });
   const b = $('#hlbar'); b.hidden = false; b.style.setProperty('--c', col);
   $('#hl-t').textContent = c.cat + ' – ' + c.title.replace(/^(Zone voisine \(moins de 300 m\)|Ville dans la zone de l’aérodrome) : /, '');
+}
+// Surlignage automatique des zones à problème autour du point analysé (nature, prise de vue, militaire…),
+// avec une étiquette qui dit la problématique. Les zones DGAC (aérodrome, agglo…) sont déjà colorées sur la carte.
+const autoLayer = L.layerGroup().addTo(map);
+const AUTO_SKIP = /^(Aérodrome|Hélistation|Agglomération|Notification|Restriction DGAC|Carte DGAC|NOTAM|Météo|Servitude)$/;
+async function autoHl(a) {
+  const list = (a.cons || []).filter(c => (c.geo || c.gj) && c.lvl !== 'ok' && !AUTO_SKIP.test(c.cat));
+  for (const c of list) {
+    const col = LVLC[c.lvl] || LVLC.warn, g = L.featureGroup();
+    if (c.geo) {
+      const fs = await wfs(c.geo.t, 'geom', c.geo.wkt, 'geom', true, c.geo.f || '').catch(() => []);
+      fs.forEach(f => f.geometry && L.geoJSON(f.geometry, { interactive: false, style: () => ({ color: col, weight: 4, dashArray: '8 6', fillColor: col, fillOpacity: .25 }) }).addTo(g));
+    }
+    if (c.gj?.coordinates) L.geoJSON(c.gj, { interactive: false, style: () => ({ color: col, weight: 4, dashArray: '8 6', fillColor: col, fillOpacity: .2 }) }).addTo(g);
+    if (last !== a) return;
+    if (!g.getLayers().length) continue;
+    g.addTo(autoLayer);
+    // Étiquette au centre de la zone si elle est petite, sinon près du point analysé
+    const b = g.getBounds(), small = b.getNorthEast().distanceTo(b.getSouthWest()) < 4000;
+    const at = small && b.contains(b.getCenter()) ? b.getCenter() : a.center;
+    L.marker(at, { interactive: false, opacity: 0, icon: L.divIcon({ className: '', iconSize: [0, 0] }) })
+      .bindTooltip(`<span class="zl-dot" style="background:${col}"></span><b>${esc(c.cat)}</b><br>${esc(c.title)}`, { permanent: true, direction: 'auto', className: 'zone-lbl', offset: [10, 0] }).addTo(autoLayer);
+  }
 }
 $('#hl-back').onclick = () => { clearHl(true); $('#info').hidden = false; };
 $('#hl-x').onclick = () => clearHl(true);
@@ -677,7 +700,7 @@ let drawing = false, pts = [], drawLayer;
 $('#b-draw').onclick = () => drawing ? stopDraw() : startDraw();
 function startDraw() {
   drawing = true; pts = []; closeAll(); map.doubleClickZoom.disable(); $('#drawbar').hidden = false; $('#b-draw').classList.add('on'); $('#hint').classList.add('off');
-  if (pin) { map.removeLayer(pin); pin = null; } if (poly) { map.removeLayer(poly); poly = null; }
+  if (pin) { map.removeLayer(pin); pin = null; } if (poly) { map.removeLayer(poly); poly = null; } autoLayer.clearLayers();
   redraw();
 }
 function stopDraw() { drawing = false; map.doubleClickZoom.enable(); $('#drawbar').hidden = true; $('#b-draw').classList.remove('on'); if (drawLayer) map.removeLayer(drawLayer); drawLayer = null; }
