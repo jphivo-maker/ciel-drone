@@ -106,12 +106,15 @@ function setBase(id) {
   document.querySelectorAll('.bases button').forEach(x => x.classList.toggle('on', x.dataset.b === id));
 }
 const lyrState = store.get('layers', {});
+// Intensité générale des zones (multiplie l'opacité de chaque couche). Plus discrète par défaut sur téléphone.
+let zInt = store.get('zInt', innerWidth < 760 ? .55 : 1);
+const opOf = l => Math.max(.05, l.op * zInt);
 const wms = {};
 for (const l of LAYERS) {
   const st = lyrState[l.id] || { on: l.on, op: l.op };
   l.on = st.on; l.op = st.op;
-  wms[l.id] = l.wmts ? L.tileLayer(`${GP}/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l.wmts}&STYLE=${l.wmts}&TILEMATRIXSET=PM_6_18&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/png`, { opacity: l.op, minZoom: 6, maxNativeZoom: 18, maxZoom: 19, attribution: ATTR })
-    : L.tileLayer.wms(`${GP}/${l.ep}`, { layers: l.layer, format: 'image/png', transparent: true, version: '1.3.0', opacity: l.op, maxZoom: 19, attribution: ATTR });
+  wms[l.id] = l.wmts ? L.tileLayer(`${GP}/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l.wmts}&STYLE=${l.wmts}&TILEMATRIXSET=PM_6_18&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/png`, { opacity: opOf(l), minZoom: 6, maxNativeZoom: 18, maxZoom: 19, attribution: ATTR })
+    : L.tileLayer.wms(`${GP}/${l.ep}`, { layers: l.layer, format: 'image/png', transparent: true, version: '1.3.0', opacity: opOf(l), maxZoom: 19, attribution: ATTR });
   if (l.on) wms[l.id].addTo(map);
 }
 const saveLayers = () => store.set('layers', Object.fromEntries(LAYERS.map(l => [l.id, { on: l.on, op: l.op }])));
@@ -120,7 +123,7 @@ L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
 
 function renderLayers() {
   const groups = [...new Set(LAYERS.map(l => l.g))];
-  $('#layers-b').innerHTML = `<div class="grp"><h3>Fond de carte</h3><div class="bases">${Object.entries(BASES).map(([k, b]) => `<button data-b="${k}" class="${k === baseId ? 'on' : ''}">${b.name}</button>`).join('')}</div></div>` +
+  $('#layers-b').innerHTML = `<div class="grp"><h3>Intensité des zones</h3><div class="zint"><span>Discret</span><input type="range" id="z-int" min="0.2" max="1" step="0.05" value="${zInt}" aria-label="Intensité des zones"><span>Fort</span></div></div><div class="grp"><h3>Fond de carte</h3><div class="bases">${Object.entries(BASES).map(([k, b]) => `<button data-b="${k}" class="${k === baseId ? 'on' : ''}">${b.name}</button>`).join('')}</div></div>` +
     groups.map(g => `<div class="grp"><h3>${g}</h3>${LAYERS.filter(l => l.g === g).map(l => `
       <div class="lyr"><span class="sw" style="background:${l.color}"></span><label for="l-${l.id}">${l.name}${l.sub ? `<small>${l.sub}</small>` : ''}</label><input type="checkbox" class="tg" id="l-${l.id}" data-l="${l.id}" ${l.on ? 'checked' : ''}></div>
       <input type="range" class="op" min="0.1" max="1" step="0.05" value="${l.op}" data-op="${l.id}" aria-label="Opacité ${l.name}">
@@ -136,8 +139,9 @@ $('#layers-b').addEventListener('change', e => {
   l.on = e.target.checked; l.on ? wms[id].addTo(map) : map.removeLayer(wms[id]); saveLayers();
 });
 $('#layers-b').addEventListener('input', e => {
+  if (e.target.id === 'z-int') { zInt = +e.target.value; store.set('zInt', zInt); for (const l of LAYERS) wms[l.id].setOpacity(opOf(l)); return; }
   const id = e.target.dataset.op; if (!id) return; const l = LAYERS.find(x => x.id === id);
-  l.op = +e.target.value; wms[id].setOpacity(l.op); saveLayers();
+  l.op = +e.target.value; wms[id].setOpacity(opOf(l)); saveLayers();
 });
 
 /* ---------- Pistes d'aérodrome et hélistations (BD TOPO IGN) ---------- */
