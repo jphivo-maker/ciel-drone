@@ -204,6 +204,7 @@ async function runAnalysis(a) {
     ? `<p class="coords">${a.center.lat.toFixed(5)}, ${a.center.lng.toFixed(5)}</p>`
     : `<p class="coords">${a.ring.length - 1} sommets · ${fmtArea(a.area)}</p>`;
   $('#info-b').innerHTML = head + `<div class="verdict v-load" id="vd"><div class="big">…</div><p>Interrogation de la carte DGAC</p></div>
+    <div id="r-cons" class="card"><h4>Contraintes et démarches</h4><p class="small">Analyse en cours…</p></div>
     <div id="r-aero" class="card"><h4>Hauteur de vol autorisée</h4><p class="small">Calcul en cours…</p></div><div id="r-drone"></div><div id="r-wx" class="card"><h4>Météo au point</h4><p class="small">Chargement…</p></div>
     <div id="r-nat" class="card"><h4>Zones naturelles</h4><p class="small">Chargement…</p></div>
     <div id="r-reg" class="card"><h4>Autres contraintes</h4><p class="small">Chargement…</p></div>
@@ -212,11 +213,13 @@ async function runAnalysis(a) {
   open('info');
   $('#a-save').onclick = () => saveMission(a);
   $('#a-req').onclick = () => { if (!a.saved) saveMission(a, true); window.CDReq?.openFor(a.saved); };
+  $('#r-cons').onclick = e => { if (e.target.closest('[data-req]')) $('#a-req').click(); };
 
   const q = (t, p) => wfs(t, p, a.wkt).catch(() => null);
   // Restrictions drones
   const pDgac = q('TRANSPORTS.DRONES.RESTRICTIONS:carte_restriction_drones_lf', 'limite,remarque').then(fs => {
     a.dgac = fs ? { limits: [...new Set(fs.map(f => f.limite).filter(Boolean))], remarks: [...new Set(fs.map(f => f.remarque).filter(Boolean))] } : null;
+    a.dgacF = fs ? fs.map(f => ({ limite: f.limite || '', remarque: (f.remarque || '').trim() })).filter((f, i, r) => r.findIndex(g => g.limite === f.limite && g.remarque === f.remarque) === i) : null;
     if (fs) a.height = fs.length ? Math.min(...fs.map(f => heightOf(f.limite))) : 120;
     const vd = $('#vd'); if (!vd || last !== a) return;
     if (!fs) { vd.className = 'verdict v-load'; vd.innerHTML = '<div class="big">—</div><p>Carte DGAC injoignable. Réessayez.</p>'; return; }
@@ -253,10 +256,26 @@ async function runAnalysis(a) {
     const el = $('#r-aero'); if (!el || last !== a) return;
     el.innerHTML = aeroHtml(a); updVerdict(a);
   });
-  a.ready = Promise.all([pDgac, pNat, pReg, pAero]).then(() => { if (a.saved) updateMission(a); });
+  // La carte DGAC ne superpose pas les zones : en agglomération, celles des aérodromes et hélistations voisins sont masquées. On les cherche à moins de 300 m.
+  const pNear = pDgac.then(() => {
+    if (!(a.dgacF || []).some(f => /agglom/i.test(f.remarque))) return [];
+    const pts = a.ring ? a.ring.map(r => ({ lat: r[1], lng: r[0] })) : [a.center];
+    const dy = 0.0027, dx = dy / Math.cos(a.center.lat * Math.PI / 180);
+    const la = pts.map(p => p.lat), ln = pts.map(p => p.lng), x0 = Math.min(...ln) - dx, x1 = Math.max(...ln) + dx, y0 = Math.min(...la) - dy, y1 = Math.max(...la) + dy;
+    const T = 'TRANSPORTS.DRONES.RESTRICTIONS:carte_restriction_drones_lf', c = a.center;
+    const inRing = (r, p) => { let k = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > p.lat) !== (r[j][1] > p.lat) && p.lng < (r[j][0] - r[i][0]) * (p.lat - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) k = !k; return k; };
+    return Promise.all([
+      wfs(T, 'limite,remarque', `POLYGON((${x0} ${y0},${x1} ${y0},${x1} ${y1},${x0} ${y1},${x0} ${y0}))`).catch(() => []),
+      // zone d'aérodrome qui entoure l'agglomération (le point est dans son contour extérieur)
+      wfs(T, 'limite,remarque,geom', `LINESTRING(${c.lng - 0.15} ${c.lat},${c.lng + 0.15} ${c.lat})`, 'geom', true, " AND remarque LIKE '%rodrome%'").catch(() => [])
+        .then(fs => fs.filter(f => { const g = f.geometry; if (!g) return false; const polys = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates]; return polys.some(pl => inRing(pl[0], c)); }).map(f => ({ ...f.properties, around: true })))
+    ]).then(([n, e]) => [...n, ...e]);
+  }).then(fs => { a.dgacNear = (fs || []).filter(f => /h[ée]li|a[ée]rodrome/i.test(f.remarque || '') && !(a.dgacF || []).some(g => g.remarque === f.remarque)).filter((f, i, r) => r.findIndex(g => g.remarque === f.remarque && g.limite === f.limite) === i).map(f => ({ limite: f.limite || '', remarque: f.remarque.trim(), near: true, around: !!f.around })); });
+  const pSens = pDgac.then(() => (a.dgacF || []).some(f => heightOf(f.limite) === 0 && !f.remarque) ? sensitive(a).catch(() => []) : []).then(s => { a.sens = s; });
+  a.ready = Promise.all([pDgac, pNat, pReg, pAero, pSens, pNear]).then(() => { a.cons = constraints(a); const el = $('#r-cons'); if (el && last === a) el.innerHTML = consHtml(a.cons); if (a.saved) updateMission(a); });
   weather(a);
 }
-function refAlt(a) { const m = (a.dgac?.remarks || []).join(' ').match(/altitude de r[ée]f[ée]rence[^:]*:\s*(\d+)/i); return m ? +m[1] : null; }
+function refAlt(a) { const R = a.dgac?.remarks || []; return refOf(R.find(r => /a[ée]rodrome/i.test(r) && refOf(r) != null)) ?? refOf(R.join(' ')); }
 function ceiling(a) { // hauteur la plus basse non nulle de la zone
   const hs = (a.dgac?.limits || []).map(heightOf).filter(h => h > 0); return hs.length ? Math.min(...hs) : null;
 }
@@ -264,33 +283,92 @@ function ceiling(a) { // hauteur la plus basse non nulle de la zone
 function concerned(a) {
   const ref = refAlt(a), L = (a.aero || []).filter(x => x.nature !== 'Héliport');
   if (ref != null) { const m = L.filter(x => x.alt != null && Math.abs(x.alt - ref) <= 3).sort((x, y) => x.km - y.km)[0]; if (m) return m; }
-  if (a.height != null && a.height < 120) return L.find(x => x.km <= 10) || null;
+  if (a.height != null && a.height < 120 && /a[ée]rodrome|piste/i.test((a.dgac?.remarks || []).join(' '))) return L.find(x => x.km <= 10) || null;
   return null;
 }
-// Hauteur réelle au-dessus du sol (calcul prudent)
+// Altitude de référence d'une remarque DGAC (aérodrome, hélistation, héliport)
+const refOf = r => { const m = (r || '').match(/altitude de r[ée]f[ée]rence[^:]*:\s*(\d+)/i); return m ? +m[1] : null; };
+const clampH = (ref, H, z) => Math.max(0, Math.min(120, ref + H - z));
+// Hauteur réelle au-dessus du sol : calcul pour chaque zone DGAC, on retient la plus contraignante
 function calc(a) {
-  const H = ceiling(a), ref = refAlt(a), g = a.ground;
-  if (H == null) return null;
-  if (ref == null || !g) return { H, ref, g, hmax: H, hmin: H, plaf: g ? g.max + H : null };
-  const at = z => Math.max(0, Math.min(120, ref + H - z)); // plafond = aérodrome + H, jamais plus de 120 m / sol
-  const hmax = at(g.max), hmin = at(g.min);
-  return { H, ref, g, hmax, hmin, plaf: g.max + hmax, plafRef: ref + H };
+  const g = a.ground;
+  const F = (a.dgacF || (a.dgac?.limits || []).map(l => ({ limite: l, remarque: (a.dgac?.remarks || []).join(' ') })))
+    .map(f => ({ H: heightOf(f.limite), ref: refOf(f.remarque), src: /h[ée]li/i.test(f.remarque) ? 'hélistation' : 'aérodrome' })).filter(f => f.H > 0);
+  if (!F.length) return null;
+  const res = F.map(({ H, ref, src }) => (ref == null || !g) ? { H, ref: null, src, g, hmax: H, hmin: H, plaf: g ? g.max + H : null }
+    : { H, ref, src, g, hmax: clampH(ref, H, g.max), hmin: clampH(ref, H, g.min), plaf: g.max + clampH(ref, H, g.max), plafRef: ref + H });
+  return res.sort((x, y) => x.hmax - y.hmax || (y.ref != null) - (x.ref != null))[0];
+}
+// Sites sensibles proches (BD TOPO) pour nommer une zone interdite sans motif
+async function sensitive(a) {
+  const c = a.center, d = 0.04;
+  const bb = `POLYGON((${c.lng - d} ${c.lat - d},${c.lng + d} ${c.lat - d},${c.lng + d} ${c.lat + d},${c.lng - d} ${c.lat + d},${c.lng - d} ${c.lat - d}))`;
+  const N = ['Enceinte militaire', 'Camp militaire', 'Champ de tir', 'Centrale électrique', 'Établissement pénitentiaire', 'Gendarmerie'];
+  const fs = await wfs('BDTOPO_V3:zone_d_activite_ou_d_interet', 'nature,toponyme,geometrie', bb, 'geometrie', true, ` AND nature IN (${N.map(n => `'${n.replace(/'/g, "''")}'`).join(',')})`);
+  return fs.map(f => { let r = f.geometry?.coordinates; while (Array.isArray(r?.[0]?.[0])) r = r[0];
+    const p = r ? { lng: r.reduce((s, x) => s + x[0], 0) / r.length, lat: r.reduce((s, x) => s + x[1], 0) / r.length } : c;
+    return { nature: f.properties.nature, nom: f.properties.toponyme || '', km: dist(c, p), lat: p.lat, lng: p.lng }; })
+    .filter(x => x.nature === 'Gendarmerie' ? x.km < 0.4 : x.km < 3).sort((x, y) => x.km - y.km).slice(0, 3);
+}
+const gmaps = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+// Liste des contraintes, une par motif, avec couleur et interlocuteur
+function constraints(a) {
+  const out = [], g = a.ground, seen = new Set(), dep = a.place ? `${a.place.dep} (${a.place.depCode})` : '';
+  const add = (k, o) => { if (seen.has(k)) return; seen.add(k); out.push(o); };
+  const hTxt = (H, ref) => H === 0 ? 'vol interdit sans accord' : ref != null && g ? `${H} m comptés depuis ${ref} m → ${clampH(ref, H, g.max)} m max au-dessus du sol ici` : `${H} m max au-dessus du sol`;
+  const lvlH = (H, ref) => H === 0 ? 'bad' : (ref != null && g ? clampH(ref, H, g.max) : H) < 120 ? 'warn' : 'ok';
+  const aero = a.aero || [];
+  if (!a.dgacF) add('nodata', { lvl: 'warn', cat: 'Carte DGAC', title: 'Données DGAC indisponibles', detail: 'Relancez l’analyse pour connaître les restrictions.' });
+  for (const f of [...(a.dgacF || []), ...(a.dgacNear || [])]) {
+    const H = heightOf(f.limite), r = f.remarque, ref = refOf(r), nb = f.around ? 'Ville dans la zone de l’aérodrome : ' : f.near ? 'Zone voisine (moins de 300 m) : ' : '';
+    if (/agglom/i.test(r)) {
+      add('agglo', { lvl: 'bad', cat: 'Agglomération', title: 'Survol de l’espace public interdit', detail: 'Vol en agglomération : autorisation préfectorale nécessaire (Cerfa 15476*04, préavis de 10 jours ouvrables pleins). Hors espace public (terrain privé fermé), l’accord du propriétaire suffit en catégorie ouverte.', who: `Préfecture${dep ? ' – ' + dep : ''}`, act: 'demande' });
+    } else if (/h[ée]listation|h[ée]liport/i.test(r)) {
+      const hp = aero.filter(x => x.nature === 'Héliport').sort((x, y) => x.km - y.km)[0];
+      const near = hp && hp.km <= 0.4 ? hp : null;
+      add('heli' + ref, { lvl: f.near && H === 0 ? 'warn' : lvlH(H, ref), cat: 'Hélistation', title: `${nb}Hélistation${near ? ' à ' + fmtKm(near.km) : ''}${ref != null ? ` · alt. ${ref} m` : ''} – ${hTxt(H, ref)}`, detail: `Zone de protection d’une hélistation (souvent un hôpital / SAMU, ou un site de secours). ${H === 0 ? 'Vol interdit sans l’accord de l’exploitant.' : 'Au-delà de cette hauteur, accord de l’exploitant et de la DSAC.'} Les hélicoptères peuvent arriver à tout moment, de jour comme de nuit.`, who: 'Exploitant de l’hélistation (accueil de l’hôpital) + DSAC', link: near ? gmaps(`${near.lat.toFixed(5)},${near.lng.toFixed(5)}`) : `https://www.google.com/maps/search/h%C3%B4pital/@${a.center.lat.toFixed(5)},${a.center.lng.toFixed(5)},15z`, linkTxt: near ? 'Voir l’hélistation' : 'Trouver l’hôpital / l’hélistation à côté' });
+    } else if (/a[ée]rodrome|a[ée]roport|piste/i.test(r)) {
+      const L = aero.filter(x => x.nature !== 'Héliport');
+      const ad = (ref != null && L.filter(x => x.alt != null && Math.abs(x.alt - ref) <= 3).sort((x, y) => x.km - y.km)[0]) || L[0];
+      add('aero' + ref + '-' + H, { lvl: f.near && H === 0 ? 'warn' : lvlH(H, ref), cat: 'Aérodrome', title: `${nb}${ad ? ad.nom + (ad.icao ? ' (' + ad.icao + ')' : '') : 'Aérodrome'} – ${hTxt(H, ref)}`, detail: H === 0 ? 'Zone rouge de l’aérodrome : aucun vol sans l’accord préalable de l’aérodrome (tour de contrôle ou exploitant) et de la DSAC.' : 'Hauteur limitée à cause de l’aérodrome. Pour voler plus haut : accord de l’aérodrome et de la DSAC (protocole).', who: ad ? `${ad.nom}${ad.icao ? ' (' + ad.icao + ')' : ''} · ${fmtKm(ad.km)}${ad.usage ? ' · ' + ad.usage : ''} + DSAC` : 'Aérodrome + DSAC', link: ad ? gmaps(`Aérodrome ${ad.nom}${ad.icao ? ' ' + ad.icao : ''}`) : null, linkTxt: 'Coordonnées de l’aérodrome', aero: ad });
+    } else if (/notification/i.test(r))
+      add('notif', { lvl: 'warn', cat: 'Notification', title: 'Notification préalable (drone > 900 g)', detail: 'Déclarez le vol sur AlphaTango avant de décoller si votre drone dépasse 900 g.', who: 'AlphaTango (DGAC)', link: 'https://alphatango.aviation-civile.gouv.fr/', linkTxt: 'Ouvrir AlphaTango' });
+    else if (H === 0 && !r) {
+      const mil = (a.aero || []).find(x => (/milit/i.test(x.usage || '') || /base a[ée]rienne|^BA \d/i.test(x.nom)) && x.km < 5);
+      const s = mil ? { nature: 'Base aérienne militaire', nom: mil.nom, km: mil.km, lat: mil.lat, lng: mil.lng } : (a.sens || [])[0];
+      add('mil', { lvl: 'bad', cat: 'Zone interdite', title: `Vol interdit – zone militaire, réglementée (P/R) ou site sensible${s ? ' : ' + (s.nom || s.nature) : ''}`, detail: `La carte DGAC interdit le vol ici sans en donner le motif (base militaire, centrale, prison, zone P ou R…).${s ? ` Site sensible le plus proche : ${s.nature}${s.nom ? ' « ' + s.nom + ' »' : ''} à ${fmtKm(s.km)}.` : ''} Aucune dérogation en catégorie ouverte : il faut l’accord de l’autorité gestionnaire de la zone.`, who: 'Autorité de la zone (armée, préfecture) via la DSAC', link: s ? gmaps(`${s.lat.toFixed(5)},${s.lng.toFixed(5)}`) : null, linkTxt: 'Voir le site' });
+    } else if (r || H < 120)
+      add('o' + r + H, { lvl: H === 0 ? 'bad' : 'warn', cat: 'Restriction DGAC', title: H === 0 ? 'Vol interdit' : `Hauteur limitée à ${H} m`, detail: r || 'Restriction de la carte DGAC.', who: 'DSAC' });
+  }
+  (a.zipva || []).forEach((z, i) => add('z' + i, { lvl: 'bad', cat: 'Prise de vue', title: `Photo / vidéo interdite – ${z.site || 'zone ZIPVA'}`, detail: 'Zone interdite à la prise de vue aérienne : aucune image sans autorisation.', who: z.ministere || 'Ministère concerné' }));
+  (a.natureFull || []).forEach((n, i) => add('n' + i, { lvl: /national|r[ée]serve|biotope/i.test(n.type) ? 'bad' : 'warn', cat: 'Nature', title: `${n.type} – ${n.nom}`, detail: /national|r[ée]serve|biotope/i.test(n.type) ? 'Survol souvent interdit ou très encadré : demandez l’avis du gestionnaire.' : 'Espace protégé : vérifiez sa réglementation et prévenez le gestionnaire.', who: n.gest || 'Gestionnaire de l’espace', link: n.url || null, linkTxt: 'Fiche de l’espace' }));
+  (a.psa || []).forEach((p, i) => add('p' + i, { lvl: 'warn', cat: 'Servitude', title: `Servitude aéronautique – ${p.nom}${p.oaci ? ' (' + p.oaci + ')' : ''}`, detail: 'Plan de servitudes aéronautiques : vérifiez les hauteurs d’obstacles.', who: 'DGAC' }));
+  const order = { bad: 0, warn: 1, ok: 2 };
+  out.sort((x, y) => order[x.lvl] - order[y.lvl]);
+  if (!out.some(x => x.lvl !== 'ok')) out.push({ lvl: 'ok', cat: 'Carte DGAC', title: 'Aucune restriction particulière', detail: 'Catégorie ouverte : 120 m max au-dessus du sol, drone à vue, jamais au-dessus de rassemblements.' });
+  out.push({ lvl: 'ok', cat: 'Toujours', title: 'NOTAM et zones temporaires', detail: 'Les zones temporaires (ZRT, NOTAM, SUP AIP, manifestations) ne sont pas sur la carte DGAC : consultez le SIA la veille et le jour du vol.', link: 'https://www.sia.aviation-civile.gouv.fr/', linkTxt: 'Site du SIA' });
+  return out;
+}
+function consHtml(L) {
+  const n = { bad: L.filter(x => x.lvl === 'bad').length, warn: L.filter(x => x.lvl === 'warn').length };
+  return `<h4>Contraintes et démarches ${n.bad ? `<span class="tag bad">${n.bad} interdiction${n.bad > 1 ? 's' : ''}</span>` : ''}${n.warn ? ` <span class="tag warn">${n.warn} limite${n.warn > 1 ? 's' : ''}</span>` : ''}${!n.bad && !n.warn ? '<span class="tag ok">OK</span>' : ''}</h4>
+  <div class="steps cons">${L.map(c => `<div class="step ${c.lvl}"><small class="cat">${esc(c.cat)}</small><b>${esc(c.title)}</b><p>${esc(c.detail)}</p>${c.who ? `<p class="who">À contacter : <b>${esc(c.who)}</b></p>` : ''}${c.link ? `<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.linkTxt || 'Lien')} ›</a>` : ''}${c.act === 'demande' ? `<button class="lnk" data-req>Préparer la demande ›</button>` : ''}</div>`).join('')}</div>`;
 }
 const ft = m => Math.round(m * 3.2808);
 function aeroHtml(a) {
   const c = calc(a), ad = concerned(a), pl = a.place, g = a.ground;
   let out = `<h4>Hauteur de vol autorisée ${c ? `<span class="tag ${c.hmax === 0 ? 'bad' : c.hmax < 50 ? 'warn' : 'ok'}">${c.hmax} m max</span>` : ''}</h4>`;
-  if (a.height === 0) out += `<p class="small" style="margin:0 0 8px;color:var(--red)">Une partie de la zone est en vol interdit : le calcul ci-dessous vaut pour la partie autorisée.</p>`;
+  if (a.mixed) out += `<p class="small" style="margin:0 0 8px;color:var(--red)">Une partie de la zone est en vol interdit : le calcul ci-dessous vaut pour la partie autorisée.</p>`;
   if (c) {
     out += `<div class="wx hcalc">
       <div><b>${c.H} m</b><span>hauteur de la zone (DGAC)</span></div>
-      <div><b>${c.ref != null ? c.ref + ' m' : '—'}</b><span>altitude de l’aérodrome</span></div>
+      <div><b>${c.ref != null ? c.ref + ' m' : '—'}</b><span>altitude de l’${c.src || 'aérodrome'}</span></div>
       <div><b>${g ? (g.min === g.max ? g.centre : g.min + '–' + g.max) + ' m' : '—'}</b><span>altitude du sol ${a.kind === 'zone' ? '(zone)' : 'au point'}</span></div>
       <div class="res"><b>${c.hmax} m</b><span>hauteur max au-dessus du sol${a.kind === 'zone' && c.hmin !== c.hmax ? ` (au point le plus haut · jusqu’à ${c.hmin} m au point le plus bas)` : ''}</span></div>
       <div class="res2"><b>${c.plaf != null ? c.plaf + ' m' : '—'}</b><span>altitude max${c.plaf != null ? ' · ' + ft(c.plaf) + ' ft' : ''}</span></div>
     </div>`;
-    if (c.ref != null && g) out += `<p class="small">Calcul : ${c.ref} m (aérodrome) + ${c.H} m = plafond de ${c.plafRef} m d’altitude. Sol à ${g.max} m → ${c.plafRef} − ${g.max} = <b>${c.plafRef - g.max} m</b>${c.plafRef - g.max > 120 ? ', limité à <b>120 m</b> (maximum de la catégorie ouverte)' : ''} au-dessus du sol. Terrain plus haut que l’aérodrome : la hauteur diminue ; plus bas : elle augmente.</p>`;
-  } else if (a.height === 0) out += `<p class="small">Vol interdit sur toute la zone : aucune hauteur autorisée sans dérogation.</p>`;
+    if (c.ref != null && g) out += `<p class="small">Calcul : ${c.ref} m (${c.src}) + ${c.H} m = plafond de ${c.plafRef} m d’altitude. Sol à ${g.max} m → ${c.plafRef} − ${g.max} = <b>${c.plafRef - g.max} m</b>${c.plafRef - g.max > 120 ? ', limité à <b>120 m</b> (maximum de la catégorie ouverte)' : ''} au-dessus du sol. Terrain plus haut que la référence : la hauteur diminue ; plus bas : elle augmente.</p>`;
+  } else if (a.height === 0) out += `<p class="small">Vol interdit ${a.kind === 'zone' ? 'sur toute la zone' : 'à ce point'} : aucune hauteur autorisée sans dérogation.</p>`;
   else if (a.height === 120) out += `<p class="small">Pas de limite particulière : 120 m maximum au-dessus du sol (catégorie ouverte).</p>`;
   if (ad) out += `<p style="margin:10px 0 0;font-size:14px">Aérodrome concerné : <b>${esc(ad.nom)}</b>${ad.icao ? ` <span class="tag">${esc(ad.icao)}</span>` : ''} — ${fmtKm(ad.km)}${ad.alt != null ? ` · alt. ${Math.round(ad.alt)} m` : ''}</p>`;
   if (pl) out += `<p class="small" style="margin:6px 0 0">Commune : ${esc(pl.commune)} (${esc(pl.dep)} ${esc(pl.depCode)})</p>`;
@@ -389,10 +467,10 @@ function fmtArea(m2) { return m2 >= 1e6 ? (m2 / 1e6).toFixed(2) + ' km²' : m2 >
 /* ---------- Missions ---------- */
 let missions = store.get('missions', []);
 function snap(a) {
-  return { kind: a.kind, center: [a.center.lat, a.center.lng], ring: a.ring || null, area: a.area || 0, height: a.height ?? null,
+  return { dgacNear: a.dgacNear || null, kind: a.kind, center: [a.center.lat, a.center.lng], ring: a.ring || null, area: a.area || 0, height: a.height ?? null,
     nature: a.nature || [], natureFull: a.natureFull || [], other: a.other || [], wx: a.wx || null, dgac: a.dgac || null,
     zipva: a.zipva || [], psa: a.psa || [], aero: a.aero || [], ground: a.ground || null, place: a.place || null,
-    hmax: a.hmax ?? null, plaf: a.plaf ?? null, aeroRef: a.aeroRef || null, refAlt: a.refAlt ?? null, H: a.H ?? null };
+    hmax: a.hmax ?? null, plaf: a.plaf ?? null, aeroRef: a.aeroRef || null, refAlt: a.refAlt ?? null, H: a.H ?? null, dgacF: a.dgacF || null, cons: a.cons || null };
 }
 function saveMission(a, quiet) {
   const name = (a.place?.commune ? a.place.commune + ' – ' : '') + (a.kind === 'zone' ? 'zone' : 'point') + ' du ' + new Date().toLocaleDateString('fr-FR');
@@ -470,6 +548,6 @@ const HASH = { carte: 'v-map', prevol: 'v-pre', demande: 'v-req', missions: 'v-m
 setTimeout(() => { if (location.hash === '#ici') { showView('v-map'); $('#b-locate').click(); return; } const v = HASH[location.hash.slice(1)]; if (v) { showView(v); if (v === 'v-req') document.querySelector('.tabs [data-v="v-req"]').click(); } }, 0);
 
 renderCheck(); renderMissions(); renderLayers();
-window.CD = { calc, concerned, esc, store, toast, showView, fmtArea, fmtKm, heightOf, refAlt, ceiling, missions: () => missions, saveMissions: () => store.set('missions', missions) };
+window.CD = { calc, concerned, constraints, refOf, esc, store, toast, showView, fmtArea, fmtKm, heightOf, refAlt, ceiling, missions: () => missions, saveMissions: () => store.set('missions', missions) };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

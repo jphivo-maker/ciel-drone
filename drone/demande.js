@@ -62,15 +62,18 @@ function steps(m) {
   const ad = near(m), h = m.height;
   const aeroZone = /a[ée]rodrome|h[ée]liport|piste/.test(txt) || (h != null && h < 120 && ad && ad.km < 15);
   if (!m.dgac) out.push(['warn', 'Données DGAC manquantes', 'Relancez l’analyse de la zone depuis l’onglet Missions (bouton « Voir ») pour compléter la demande.']);
+  if (m.cons) m.cons.filter(c => c.lvl !== 'ok').forEach(c => out.push([c.lvl, `${c.cat} – ${c.title}`, c.detail + (c.who ? ` À contacter : ${c.who}.` : '') + (c.cat === 'Aérodrome' || c.cat === 'Hélistation' || c.cat === 'Agglomération' ? ' Courrier prêt ci-dessous.' : '')]));
+  else {
   if (aeroZone && h != null && h < 120)
-    out.push(['bad', `Accord aéronautique${ad ? ` – ${ad.nom}${ad.icao ? ' (' + ad.icao + ')' : ''}` : ''}`, `La carte DGAC limite le vol (${lim.join(' ; ') || 'restriction'}). Pour voler au-delà, il faut l’accord de la DSAC interrégionale compétente, qui coordonne avec le contrôle ou l’exploitant de l’aérodrome. Prévoyez plusieurs semaines de délai. Courrier prêt ci-dessous.`]);
-  if (/agglom/.test(txt))
-    out.push(['bad', `Préfecture ${m.place?.dep ? '– ' + m.place.dep : ''}`, 'Le survol de l’espace public en agglomération est interdit en catégorie ouverte, sauf dans les conditions de l’arrêté « espace ». Selon le scénario, la démarche passe par une déclaration préalable sur AlphaTango ou par une demande écrite à la préfecture (cabinet du préfet / SIDPC). Confirmez la procédure auprès de la préfecture. Courrier prêt ci-dessous.']);
-  else if (h === 0) out.push(['bad', 'Autorisation préalable', 'Zone où le vol est interdit : une autorisation est nécessaire. Le courrier à la préfecture et la demande d’accord aéronautique sont prêts ci-dessous.']);
+      out.push(['bad', `Accord aéronautique${ad ? ` – ${ad.nom}${ad.icao ? ' (' + ad.icao + ')' : ''}` : ''}`, `La carte DGAC limite le vol (${lim.join(' ; ') || 'restriction'}). Pour voler au-delà, il faut l’accord de la DSAC interrégionale compétente, qui coordonne avec le contrôle ou l’exploitant de l’aérodrome. Prévoyez plusieurs semaines de délai. Courrier prêt ci-dessous.`]);
+    if (/agglom/.test(txt))
+      out.push(['bad', `Préfecture ${m.place?.dep ? '– ' + m.place.dep : ''}`, 'Le survol de l’espace public en agglomération est interdit en catégorie ouverte, sauf dans les conditions de l’arrêté « espace ». Selon le scénario, la démarche passe par une déclaration préalable sur AlphaTango ou par une demande écrite à la préfecture (cabinet du préfet / SIDPC). Confirmez la procédure auprès de la préfecture. Courrier prêt ci-dessous.']);
+    else if (h === 0) out.push(['bad', 'Autorisation préalable', 'Zone où le vol est interdit : une autorisation est nécessaire. Le courrier à la préfecture et la demande d’accord aéronautique sont prêts ci-dessous.']);
+  }
   if (/agglom/.test(txt)) { const pv = window.CDCerfa?.preavis(vol()); out.push(['warn', 'Cerfa 15476*04 à envoyer à la préfecture', pv ? (pv.late ? 'Le préavis de 10 jours ouvrables est dépassé pour la date choisie.' : `Au plus tard le ${window.CDCerfa.fr(pv.dl)} (10 jours ouvrables pleins avant le vol). Il est prérempli plus bas.`) : 'Préavis de 10 jours ouvrables pleins. Indiquez la date du vol : le formulaire est prérempli plus bas.']); }
-  if (/notification/.test(txt)) out.push(['warn', 'Notification préalable sur AlphaTango', 'Obligatoire pour les drones de plus de 900 g dans cette zone, sans préjudice des autres règles.']);
-  (m.zipva || []).forEach(z => out.push(['bad', 'Prise de vue aérienne interdite', `${z.site || 'Zone interdite à la prise de vue'}${z.ministere ? ' – autorité : ' + z.ministere : ''}. Aucune photo ni vidéo sans autorisation de cette autorité.`]));
-  (m.natureFull || []).forEach(n => out.push(['warn', `${n.type} – ${n.nom}`, `Vérifiez la réglementation de l’espace et sollicitez l’avis du gestionnaire${n.gest ? ' (' + n.gest + ')' : ''}. Courrier prêt ci-dessous.`]));
+  if (!m.cons && /notification/.test(txt)) out.push(['warn', 'Notification préalable sur AlphaTango', 'Obligatoire pour les drones de plus de 900 g dans cette zone, sans préjudice des autres règles.']);
+  if (!m.cons) (m.zipva || []).forEach(z => out.push(['bad', 'Prise de vue aérienne interdite', `${z.site || 'Zone interdite à la prise de vue'}${z.ministere ? ' – autorité : ' + z.ministere : ''}. Aucune photo ni vidéo sans autorisation de cette autorité.`]));
+  if (!m.cons) (m.natureFull || []).forEach(n => out.push(['warn', `${n.type} – ${n.nom}`, `Vérifiez la réglementation de l’espace et sollicitez l’avis du gestionnaire${n.gest ? ' (' + n.gest + ')' : ''}. Courrier prêt ci-dessous.`]));
   out.push(['ok', 'Accord du propriétaire', 'Obtenez l’accord écrit du propriétaire du terrain de décollage et d’atterrissage.']);
   out.push(['ok', 'NOTAM et SUP AIP', 'Consultez-les la veille et le jour du vol (site du SIA) : des zones temporaires peuvent s’ajouter.']);
   if (profil.classe === 'C1') out.push(['ok', 'Votre drone C1', 'Il permet la sous-catégorie A1 : survol ponctuel de personnes isolées accepté, jamais de rassemblements.']);
